@@ -22,7 +22,7 @@ There's only one thing that can be configured by users of **rcheevos**: `RC_ALIG
 
 If your platform will benefit from a different value, define a new value for it on your compiler flags before compiling the code. It has to be a power of 2, but no checking is done.
 
-## Return values
+### Return values
 
 The functions that compute the amount of memory that something will take will return a positive number, which is that amount, or a negative value from the following enumeration:
 
@@ -48,7 +48,7 @@ enum {
   RC_INVALID_LBOARD_FIELD = -17
 };
 ```
-## rc_operand_t
+### rc_operand_t
 
 An operand is the leaf node of RetroAchievements expressions, and can hold constant integer or floating-point values, the address of a value in the memory of the system being emulated, or a reference to the Lua function that will be called to provide its value.
 
@@ -114,7 +114,7 @@ enum {
 
 The first three values will mean that the anonymous structure in the union is active. `RC_OPERAND_FP` means that `fp_value` is active, and `RC_OPERAND_LUA` means `function_ref` is active.
 
-## rc_condition_t
+### rc_condition_t
 
 A condition compares its two operands according to the defined operator. It also keeps track of other things to make it possible to code more advanced achievements.
 
@@ -173,7 +173,7 @@ enum {
 };
 ```
 
-## rc_condset_t
+### rc_condset_t
 
 Condition sets are an ordered collection of conditions, which are usually and'ed together to help build complex expressions for achievements.
 
@@ -192,7 +192,7 @@ struct rc_condset_t {
 };
 ```
 
-## rc_trigger_t
+### rc_trigger_t
 
 Triggers are the basic blocks of achievements and leaderboards. In fact, achievements are just triggers with some decorations like title, description, and badge, and some state, like whether is has already been awarded or not. All the logic to test if an achievement should be awarded is encapsulated in `rc_trigger_t`.
 
@@ -247,7 +247,7 @@ Finally, `rc_reset_trigger` can be used to reset the internal state of a trigger
 void rc_reset_trigger(rc_trigger_t* self);
 ```
 
-## rc_term_t
+### rc_term_t
 
 A term is the leaf node of expressions used to compute values from operands. A term is evaluated by multipling its two operands. `invert` is used to invert the bits of the second operand of the term, when the unary operator `~` is used.
 
@@ -268,7 +268,7 @@ struct rc_term_t {
 };
 ```
 
-## rc_expression_t
+### rc_expression_t
 
 An expression is a collection of terms. All terms in the collection are added together to give the value of the expression.
 
@@ -284,7 +284,7 @@ struct rc_expression_t {
 };
 ```
 
-## rc_value_t
+### rc_value_t
 
 A value is a collection of expressions. It's used to give the value for a leaderboard, and it evaluates to value of the expression with the greatest value in the collection.
 
@@ -318,7 +318,7 @@ unsigned rc_evaluate_value(rc_value_t* value, rc_peek_t peek, void* ud, lua_Stat
 
 `value` is the value to compute the value of, and `peek`, `ud`, and `L`, are as in `rc_test_trigger`.
 
-## rc_lboard_t
+### rc_lboard_t
 
 Leaderboards track a value over time, starting when a trigger is fired. The leaderboard can be canceled depending on the value of another trigger, and submitted to the RetroAchievements server depending on a third trigger.
 
@@ -376,7 +376,7 @@ The caller must keep track of these values and do the necessary actions:
 void rc_reset_lboard(rc_lboard_t* lboard);
 ```
 
-## Value Formatting
+### Value Formatting
 
 **rcheevos** includes helper functions to parse formatting strings from RetroAchievements, and format values according to them.
 
