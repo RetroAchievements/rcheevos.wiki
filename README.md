@@ -2,9 +2,9 @@
 
 **rcheevos** is a set of C code, or a library if you will, that tries to make it easier for emulators to interface with the RetroAchievements website services and provide achievements and leaderboards for their players.
 
-**rcheevos** is *not* a complete solution in that it doesn't provide HTTP network connections or JSON parsing. The emulator has to implement that by itself, and pass the results down to **rcheevos** for processing.
+**rcheevos** is *not* a complete solution in that it doesn't provide HTTP network connections or JSON parsing. The emulator has to implement that by itself, and pass the results down to **rcheevos** for processing. (**TODO**: document the server API and JSON schema.)
 
-Not all structures defined by **rcheevos** can be created via the public API, but are exposed to allow iteractions beyond just cretion, destruction, and testing, such as the ones required by UI code that helps creating them.
+Not all structures defined by **rcheevos** can be created via the public API, but are exposed to allow interactions beyond just creation, destruction, and testing, such as the ones required by UI code that helps create them.
 
 Finally, **rcheevos** does *not* allocate any memory or manage memory by itself. All structures that can be returned by it have a function that will determine the number of bytes needed to hold the structure, and another that will actually build the structure and that takes a caller-provided buffer to bake the structure. However, calls to **rcheevos** may allocate and/or free memory as part of the Lua runtime, which is a dependency.
 
@@ -50,7 +50,7 @@ enum {
 ```
 ## rc_operand_t
 
-An operand is the leaf node of RetroAchievements expressions, and can hold contant integer or floating point values, the address of a value in the memory of the system being emulated, or a reference to the Lua function that will be called to provide its value.
+An operand is the leaf node of RetroAchievements expressions, and can hold constant integer or floating-point values, the address of a value in the memory of the system being emulated, or a reference to the Lua function that will be called to provide its value.
 
 ```c
 typedef struct {
@@ -175,7 +175,7 @@ enum {
 
 ## rc_condset_t
 
-Condition sets are an ordered collection of conditions, which are usually or'ed toghether to help build complex expressions for achievements.
+Condition sets are an ordered collection of conditions, which are usually and'ed together to help build complex expressions for achievements.
 
 ```c
 typedef struct rc_condset_t rc_condset_t;
@@ -194,7 +194,7 @@ struct rc_condset_t {
 
 ## rc_trigger_t
 
-Triggers are the basic blocks of achievements and leaderboards. In fact, achievements are just triggers with some decoration like title, description, and badge, and some state, like whether is has already been awarded or not. All the logic to test if an achievement should be awarded is encapsulated in `rc_trigger_t`.
+Triggers are the basic blocks of achievements and leaderboards. In fact, achievements are just triggers with some decorations like title, description, and badge, and some state, like whether is has already been awarded or not. All the logic to test if an achievement should be awarded is encapsulated in `rc_trigger_t`.
 
 ```c
 typedef struct {
@@ -239,7 +239,9 @@ typedef unsigned (*rc_peek_t)(unsigned address, unsigned num_bytes, void* ud);
 
 where `address` is the starting address to read from, `num_bytes` the number of bytes to read (1, 2, or 4, little-endian), and `ud` is the same value passed to `rc_test_trigger`.
 
-Finally, `rc_reset_trigger` can be used to reset all the internal state of a trigger.
+> Addresses passed to `peek` do *not* map 1:1 to the emulated memory. (**TODO**: document the mapping from `peek` addresses to emulated memory for each supported system.)
+
+Finally, `rc_reset_trigger` can be used to reset the internal state of a trigger.
 
 ```c
 void rc_reset_trigger(rc_trigger_t* self);
@@ -268,7 +270,7 @@ struct rc_term_t {
 
 ## rc_expression_t
 
-An expression is a collection of terms. All terms in the collection are added toghether to give the value of the expression.
+An expression is a collection of terms. All terms in the collection are added together to give the value of the expression.
 
 ```c
 typedef struct rc_expression_t rc_expression_t;
@@ -320,7 +322,7 @@ unsigned rc_evaluate_value(rc_value_t* value, rc_peek_t peek, void* ud, lua_Stat
 
 Leaderboards track a value over time, starting when a trigger is fired. The leaderboard can be canceled depending on the value of another trigger, and submitted to the RetroAchievements server depending on a third trigger.
 
-The value submitted comes from the `value` field. The value displayed to the player comes from the `progress` field unless it's `NULL`, in which case it's the sabe as `value`.
+The value submitted comes from the `value` field. Values displayed to the player come from the `progress` field unless it's `NULL`, in which case it's the same as `value`.
 
 ```c
 typedef struct {
