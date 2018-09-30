@@ -1,6 +1,6 @@
-RetroArch started supporting RetroAchievements (http://retroachievements.org/) on October 2015 and since then it has become an important feature of the official libretro front-end, bringing achievements for retro games on almost all platforms supported by it.
+RetroArch started supporting RetroAchievements (https://retroachievements.org/) on October 2015 and since then it has become an important feature of the official libretro front-end, bringing achievements for retro games on almost all platforms supported by it.
 
-Being a rewrite of the code used in the official RetroAchievements emulators, the feature had some issues in RetroArch that were not present in those emulators. Thanks to the help of many coders of both projects, these issues had been almost entirely fixed, and new features such as leaderboard support were added to RetroArch.
+Since the RetroArch implementation of RetroAchievements feature is a rewrite of the code used in their official emulators, the feature had some issues in RetroArch that were not present in those emulators. Thanks to the help of many coders from both projects, the issues had been almost entirely fixed and new features, such as leaderboard support, were added to RetroArch.
 
 To finally put an end to these issues, and to avoid duplicate work in maintaining and expanding code that test the achievements on the two platforms, the functionality was rewritten again from scratch, and adopted by both RetroAchievements and RetroArch. With the 1.7.5 release, RetroArch is proud to announce 100% compatibility with RetroAchievements achievements and leaderboards.
 
