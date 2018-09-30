@@ -1,4 +1,4 @@
-RetroArch started supporting RetroAchievements (http://retroachievements.org/) on October 2015 and since them it became an important feature of the official libretro front-end, bringing achievements for retro games on almost all platforms supported by it.
+RetroArch started supporting RetroAchievements (http://retroachievements.org/) on October 2015 and since then it has become an important feature of the official libretro front-end, bringing achievements for retro games on almost all platforms supported by it.
 
 Being a rewrite of the code used in the official RetroAchievements emulators, the feature had some issues in RetroArch that were not present in those emulators. Thanks to the help of many coders of both projects, these issues had been almost entirely fixed, and new features such as leaderboard support were added to RetroArch.
 
@@ -14,6 +14,6 @@ Some other options were considered, including developing an in-house scripting l
 
 However, some platforms supported by RetroArch may *not* be able to run Lua, either because there's not enough CPU or RAM available, or because the increase in the executable size will exceed the space available on these platforms. The libretro team will be working on this, and disabling Lua achievements on a per-platform basis depending on the results.
 
-While this may sound like a drawback, we're confident that most if not all platforms that currently support achievements will be able to run Lua code. That few, if any, that aren't, are likely not powerful enough to run emulate the systems where Lua is necessary to write achievements anyway.
+While this may sound like a drawback, we're confident that most if not all platforms that currently support achievements will be able to run Lua code. The few, if any, that aren't able to run Lua code, are likely not powerful enough to run emulate the systems where Lua is necessary to write achievements anyway.
 
-Enjoy your achievements, and while for now Lua achievements depend on other changes still being worked out, be on the watch for new systems being supported in the future.
+Note that other changes are still necessary before Lua achievements become a reality. Including support now allows us to validate tolerance on those platforms where there are concerns.
