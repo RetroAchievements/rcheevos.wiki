@@ -1,5 +1,20 @@
 ## rcheevos
-* TODO
+* [[rc_console_memory_regions]]
+* [[rc_runtime_activate_achievement]]
+* [[rc_runtime_activate_lboard]]
+* [[rc_runtime_activate_richpresence]]
+* [[rc_runtime_deactivate_achievement]]
+* [[rc_runtime_deactivate_lboard]]
+* [[rc_runtime_destroy]]
+* [[rc_runtime_do_frame]]
+* [[rc_runtime_get_achievement]]
+* [[rc_runtime_get_lboard]]
+* [[rc_runtime_get_richpresence]]
+* [[rc_runtime_init]]
+* [[rc_runtime_progress_size]]
+* [[rc_runtime_reset]]
+* [[rc_runtime_serialize_progress]]
+* [[rc_runtime_deserialize_progress]]
 
 ## rhash
 * [[rc_hash_destroy_iterator]]
