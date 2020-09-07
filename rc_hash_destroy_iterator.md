@@ -1,5 +1,3 @@
-## rc_hash_destroy_iterator
-
 Releases resources allocated by [[rc_hash_initialize_iterator]]. 
 
 ### Syntax
