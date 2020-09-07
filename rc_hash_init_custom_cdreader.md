@@ -1,5 +1,3 @@
-## rc_hash_init_custom_cdreader
-
 Allows the caller to provide their own functionality for reading CDs.
 
 ### Syntax
