@@ -1,5 +1,3 @@
-## rc_hash_generate_from_buffer
-
 Generates a RetroAchievements hash from a block of memory.
 
 ### Syntax
