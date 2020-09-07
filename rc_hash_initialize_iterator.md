@@ -1,5 +1,3 @@
-## rc_hash_initialize_iterator
-
 Initializes an iterator object for use with the [[rc_hash_iterate]] function.
 
 ### Syntax
