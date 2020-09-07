@@ -1,6 +1,6 @@
 ## rc_hash_generate_from_buffer
 
-Generates a hash from a block of memory.
+Generates a RetroAchievements hash from a block of memory.
 
 ### Syntax
 
