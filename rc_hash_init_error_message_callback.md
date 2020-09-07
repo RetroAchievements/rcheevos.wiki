@@ -22,7 +22,7 @@ A function to call when an error occurs. The function will be passed a `const ch
 
 ### See also
 
-[[rc_hash_init_error_message_callback]]
+[[rc_hash_init_verbose_message_callback]]
 
 [[rc_hash_generate_from_buffer]]
 
