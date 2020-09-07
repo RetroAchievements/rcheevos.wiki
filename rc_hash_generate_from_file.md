@@ -1,5 +1,3 @@
-## rc_hash_generate_from_file
-
 Generates a RetroAchievements hash from a file.
 
 ### Syntax
