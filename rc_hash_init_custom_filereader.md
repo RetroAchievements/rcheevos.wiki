@@ -59,6 +59,8 @@ The caller should zero out the structure before assigning its fields in case add
 
 ### See also
 
+[[rc_hash_init_custom_cdreader]]
+
 [[rc_hash_generate_from_file]]
 
 [[rc_hash_iterate]]
