@@ -1,5 +1,6 @@
 ## rcheevos
 * [[rc_console_memory_regions]]
+* [[rc_console_name]]
 * [[rc_runtime_activate_achievement]]
 * [[rc_runtime_activate_lboard]]
 * [[rc_runtime_activate_richpresence]]
