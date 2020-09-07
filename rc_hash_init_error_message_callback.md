@@ -1,5 +1,3 @@
-## rc_hash_init_error_message_callback
-
 Specifies a function to be called when an error occurs.
 
 ### Syntax
