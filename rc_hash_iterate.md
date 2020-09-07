@@ -1,5 +1,3 @@
-## rc_hash_iterate
-
 Generates the next hash associated to an `rc_hash_iterator`.
 
 ### Syntax
