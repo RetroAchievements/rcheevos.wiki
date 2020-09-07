@@ -1,5 +1,3 @@
-## rc_hash_init_verbose_message_callback
-
 Specifies a function to be called for detailed information about the hashing process.
 
 ### Syntax
