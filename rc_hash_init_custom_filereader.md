@@ -14,6 +14,8 @@ void rc_hash_init_custom_filereader(
 
 Pointer to a `rc_hash_filereader` object containing function pointers for overloaded functions.
 
+Can be `NULL` to reset back to the default filereader functions. *(version 9.3+)*
+
 -----
 
 ```c
