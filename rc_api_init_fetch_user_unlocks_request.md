@@ -17,7 +17,7 @@ The `rc_api_request_t` to construct.
 
 `api_params`
 
-Pointer to a `rc_api_fetch_user_unlocks_request_t` object containing the parameters required for the login.
+Pointer to a `rc_api_fetch_user_unlocks_request_t` object containing the parameters for the unlocked achievements request.
 
 -----
 
