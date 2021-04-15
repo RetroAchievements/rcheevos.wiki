@@ -80,11 +80,11 @@ The following process applies to all of the `rc_api_` functions.
     const char* response_body = send_http_request(api_request.url, api_request.post_data, &status_code);
     rc_api_request_destroy(&api_request);
 ```
-4. Handle the response (`handle_error`, `handle_http_error`, and `handle_success` are used for illustrative purposes only and are not provided by rcheevos).
+4. Handle the response (`handle_error` and `handle_success` are used for illustrative purposes only and are not provided by rcheevos).
 ```
     if (response_body == NULL)
     {
-        handle_http_error(status_code, "empty response");
+        handle_error(status_code, "empty response");
     }
     else
     {
@@ -92,11 +92,11 @@ The following process applies to all of the `rc_api_` functions.
         int result = rc_api_process_login_response(&api_response, response_body);
         if (result != RC_OK)
         {
-            handle_error(rc_error_str(result));
+            handle_error(status_code, rc_error_str(result));
         }
         else if (!api_response.response.succeeded)
         {
-            handle_error(api_response.response.error_message);
+            handle_error(status_code, api_response.response.error_message);
         }
         else
         {
