@@ -57,6 +57,57 @@ The `rc_api_request_t` must be destroyed by [[rc_api_destroy_request]] after the
 
 *Minimum version*: 10.0.0
 
+### Example
+
+The following process applies to all of the `rc_api_` functions.
+
+1. Zero out the params object and populate the appropriate fields.
+```
+    rc_api_login_request_t api_params;
+    memset(&api_params, 0, sizeof(api_params));
+
+    api_params.username = "Username";
+    api_params.api_token = "AU6EDN4hASd3rAGi";
+```
+2. Convert the API parameters to an HTTP request.
+```
+    rc_api_request_t api_request;
+    rc_api_init_login_request(&api_request, &api_params);
+```
+3. Send the request to the server (`send_http_request` is used for illustrative purposes and is not provided by rcheevos).
+```
+    int status_code;
+    const char* response_body = send_http_request(api_request.url, api_request.post_data, &status_code);
+    rc_api_request_destroy(&api_request);
+```
+4. Handle the response (`handle_error`, `handle_http_error`, and `handle_success` are used for illustrative purposes only and are not provided by rcheevos).
+```
+    if (response_body == NULL)
+    {
+        handle_http_error(status_code, "empty response");
+    }
+    else
+    {
+        rc_api_login_response_t api_response;
+        int result = rc_api_process_login_response(&api_response, response_body);
+        if (result != RC_OK)
+        {
+            handle_error(rc_error_str(result));
+        }
+        else if (!api_response.response.succeeded)
+        {
+            handle_error(api_response.response.error_message);
+        }
+        else
+        {
+            handle_success(&api_response);
+        }
+
+        rc_api_destroy_login_response(&api_response);
+        free(response_body);
+    }
+```
+
 ### See also
 
 [[rc_api_destroy_request]]
