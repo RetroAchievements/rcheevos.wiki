@@ -157,7 +157,7 @@ The unique identifier of the leaderboard.
 
 `format`
 
-The format to pass to [[rc_format_value]] to display values from the leaderboard.
+The format to pass to [[rc_runtime_format_lboard_value]] to display values from the leaderboard.
 
 `title`
 
