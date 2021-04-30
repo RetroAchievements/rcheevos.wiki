@@ -75,7 +75,7 @@ The type of event.
 | Event Type | Description |
 | ---------- | ----------- |
 | RC_RUNTIME_EVENT_ACHIEVEMENT_TRIGGERED | The requirements for the achievement have been met. |
-| RC_RUNTIME_EVENT_ACHIEVEMENT_PRIMED | All non-trigger conditions on a challenge achievement have been met indicating the challenge has begun. If the challenge is not completed successfully, an RC_RUNTIME_EVENT_ACHIEVEMENT_ACTIVATED event will be raised for the achievement. |
+| RC_RUNTIME_EVENT_ACHIEVEMENT_PRIMED³ | All non-trigger conditions on a challenge achievement have been met indicating the challenge has begun. If the challenge is not completed successfully, an RC_RUNTIME_EVENT_ACHIEVEMENT_ACTIVATED event will be raised for the achievement. |
 | RC_RUNTIME_EVENT_ACHIEVEMENT_ACTIVATED¹ | The achievement is applicable to trigger. Raised when transitioning from "waiting", "paused", or "primed" to "active". |
 | RC_RUNTIME_EVENT_ACHIEVEMENT_PAUSED² | The core condition or all alt conditions of the achievement are paused. |
 | RC_RUNTIME_EVENT_ACHIEVEMENT_RESET² | One or more reset conditions has caused all hit counts on the achievement to be reset. |
@@ -87,3 +87,5 @@ The type of event.
 ¹ This event only really needs to be handled if RC_RUNTIME_EVENT_ACHIEVEMENT_PRIMED causes an on-screen indicator to be displayed.
 
 ² These events are used by the toolkit for debugging. Most clients won't need to respond to them.
+
+³ This event may fire more than once for a given achievement. It is raised whenever the state changes to PRIMED, which may also occur when a PRIMED achievement transitions to PAUSED and back. The challenge indicator should remain on-screen while the achievement is PAUSED. It should only be removed when the achievement is ACTIVATED (no longer primed) or TRIGGERED. It should also be removed if the achievement is manually deactivated via a call to [[rc_runtime_deactivate_achievement]]
