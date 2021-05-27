@@ -75,17 +75,16 @@ The type of event.
 | Event Type | Description |
 | ---------- | ----------- |
 | RC_RUNTIME_EVENT_ACHIEVEMENT_TRIGGERED | The requirements for the achievement have been met. |
-| RC_RUNTIME_EVENT_ACHIEVEMENT_PRIMED³ | All non-trigger conditions on a challenge achievement have been met indicating the challenge has begun. If the challenge is not completed successfully, an RC_RUNTIME_EVENT_ACHIEVEMENT_ACTIVATED event will be raised for the achievement. |
-| RC_RUNTIME_EVENT_ACHIEVEMENT_ACTIVATED¹ | The achievement is applicable to trigger. Raised when transitioning from "waiting", "paused", or "primed" to "active". |
-| RC_RUNTIME_EVENT_ACHIEVEMENT_PAUSED² | The core condition or all alt conditions of the achievement are paused. |
-| RC_RUNTIME_EVENT_ACHIEVEMENT_RESET² | One or more reset conditions has caused all hit counts on the achievement to be reset. |
+| RC_RUNTIME_EVENT_ACHIEVEMENT_PRIMED² | All non-trigger conditions on a challenge achievement have been met indicating the challenge has begun. A challenge indicator should be shown by the client |
+| RC_RUNTIME_EVENT_ACHIEVEMENT_UNPRIMED² | A challenge achievement is no longer about to trigger. The challenge indicator for the achievement should no longer be shown by the client |
+| RC_RUNTIME_EVENT_ACHIEVEMENT_ACTIVATED¹ | The achievement is applicable to trigger. Raised when transitioning from "waiting" or "paused" to "active". |
+| RC_RUNTIME_EVENT_ACHIEVEMENT_PAUSED¹ | The core condition or all alt conditions of the achievement are paused. |
+| RC_RUNTIME_EVENT_ACHIEVEMENT_RESET¹ | One or more reset conditions has caused all hit counts on the achievement to be reset. |
 | RC_RUNTIME_EVENT_LBOARD_STARTED | A leaderboard attempt has started. |
 | RC_RUNTIME_EVENT_LBOARD_TRIGGERED | A leaderboard attempt has been completed. |
 | RC_RUNTIME_EVENT_LBOARD_CANCELED | A leaderboard attempt has failed. |
 | RC_RUNTIME_EVENT_LBOARD_UPDATED | The value being tracked by the leaderboard has changed. |
 
-¹ This event only really needs to be handled if RC_RUNTIME_EVENT_ACHIEVEMENT_PRIMED causes an on-screen indicator to be displayed.
+¹ These events are used by the toolkit for debugging. Most clients won't need to respond to them.
 
-² These events are used by the toolkit for debugging. Most clients won't need to respond to them.
-
-³ This event may fire more than once for a given achievement. It is raised whenever the state changes to PRIMED, which may also occur when a PRIMED achievement transitions to PAUSED and back. The challenge indicator should remain on-screen while the achievement is PAUSED. It should only be removed when the achievement is ACTIVATED (no longer primed) or TRIGGERED. It should also be removed if the achievement is manually deactivated via a call to [[rc_runtime_deactivate_achievement]]
+² These events are notifications from the runtime to hide/show the challenge indicator. If an achievement is manually deactivated by [[rc_runtime_deactivate_achievement]], the event will not be raised and the caller will be responsible for hiding the indicator (if present).
