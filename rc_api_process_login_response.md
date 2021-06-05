@@ -61,6 +61,8 @@ If the function succeeds, the return value is `RC_OK`. Otherwise, the error code
 
 ### Remarks
 
+**NOTE**: It is important to capture the case-corrected username as returned by this API. Some API calls will fail if passed an incorrectly cased username.
+
 The `rc_api_login_response_t` must be destroyed by [[rc_api_destroy_login_response]] when the caller is done with it.
 
 *Minimum version*: 10.0.0
