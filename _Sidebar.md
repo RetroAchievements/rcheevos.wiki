@@ -7,6 +7,7 @@
 * [[rc_runtime_activate_richpresence]]
 * [[rc_runtime_deactivate_achievement]]
 * [[rc_runtime_deactivate_lboard]]
+* [[rc_runtime_deserialize_progress]]
 * [[rc_runtime_destroy]]
 * [[rc_runtime_do_frame]]
 * [[rc_runtime_format_lboard_value]]
@@ -19,7 +20,7 @@
 * [[rc_runtime_progress_size]]
 * [[rc_runtime_reset]]
 * [[rc_runtime_serialize_progress]]
-* [[rc_runtime_deserialize_progress]]
+* [[rc_runtime_validate_addresses]]
 
 ## rhash
 * [[rc_hash_destroy_iterator]]
