@@ -17,7 +17,7 @@ The `rc_api_request_t` to construct.
 
 `api_params`
 
-Pointer to a `rc_api_fetch_achievement_info_request_t` object containing the parameters for the fetch game list request.
+Pointer to a `rc_api_fetch_achievement_info_request_t` object containing the parameters for the fetch achievement info request.
 
 -----
 
