@@ -1,4 +1,4 @@
-Parses the response for etching the achievement information for a game.
+Parses the response for fetching the achievement information for a game.
 
 ### Syntax
 
