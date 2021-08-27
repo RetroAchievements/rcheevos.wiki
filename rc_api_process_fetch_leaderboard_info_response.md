@@ -3,8 +3,8 @@ Parses the response for fetching the achievement information for a game.
 ### Syntax
 
 ```c
-int rc_api_process_leaderboard_info_response(
-    rc_api_leaderboard_info_response_t* response,
+int rc_api_process_fetch_leaderboard_info_response(
+    rc_api_fetch_leaderboard_info_response_t* response,
     const char* server_response
 );
 ```
@@ -13,7 +13,7 @@ int rc_api_process_leaderboard_info_response(
 
 `response`
 
-The `rc_api_leaderboard_info_response_t` to construct.
+The `rc_api_fetch_leaderboard_info_response_t` to construct.
 
 `server_response`
 
@@ -22,7 +22,7 @@ The body of the HTTP response received from the server.
 -----
 
 ```c
-struct rc_api_leaderboard_info_response_t
+struct rc_api_fetch_leaderboard_info_response_t
 {
   unsigned id;
   int format;
@@ -133,12 +133,12 @@ If the function succeeds, the return value is `RC_OK`. Otherwise, the error code
 
 ### Remarks
 
-The `rc_api_leaderboard_info_response_t` must be destroyed by [[rc_api_destroy_leaderboard_info_response]] when the caller is done with it.
+The `rc_api_fetch_leaderboard_info_response_t` must be destroyed by [[rc_api_destroy_fetch_leaderboard_info_response]] when the caller is done with it.
 
 *Minimum version*: 10.2.0
 
 ### See also
 
-[[rc_api_init_leaderboard_info_request]]
+[[rc_api_init_fetch_leaderboard_info_request]]
 
-[[rc_api_destroy_leaderboard_info_response]]
+[[rc_api_destroy_fetch_leaderboard_info_response]]
