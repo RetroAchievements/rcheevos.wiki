@@ -50,7 +50,7 @@ struct rc_api_game_list_entry_t
 {
   unsigned id;
   const char* name;
-}
+};
 ```
 
 `id`
