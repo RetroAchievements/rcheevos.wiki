@@ -46,3 +46,5 @@ If the achievement is not found, is not active, or does not have Measured condit
 [[rc_runtime_deactivate_achievement]]
 
 [[rc_runtime_do_frame]]
+
+[[rc_runtime_format_achievement_measured]]
