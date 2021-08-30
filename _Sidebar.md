@@ -10,6 +10,7 @@
 * [[rc_runtime_deserialize_progress]]
 * [[rc_runtime_destroy]]
 * [[rc_runtime_do_frame]]
+* [[rc_runtime_format_achievement_measured]]
 * [[rc_runtime_format_lboard_value]]
 * [[rc_runtime_get_achievement]]
 * [[rc_runtime_get_achievement_measured]]
