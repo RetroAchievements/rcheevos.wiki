@@ -19,9 +19,10 @@ Pointer to a `rc_hash_cdreader` object containing function pointers for overload
 ```c
 struct rc_hash_cdreader
 {
-    rc_hash_cdreader_open_track_handler      open_track;
-    rc_hash_cdreader_read_sector_handler     read_sector;
-    rc_hash_cdreader_close_track_handler     close_track;
+    rc_hash_cdreader_open_track_handler           open_track;
+    rc_hash_cdreader_read_sector_handler          read_sector;
+    rc_hash_cdreader_close_track_handler          close_track;
+    rc_hash_cdreader_first_track_sector_handler   first_track_sector;
 };
 ```
  
@@ -38,6 +39,10 @@ Reads the specified number of bytes from the CD starting at the beginning of the
 `close_track`
 
 Closes the track.
+
+`first_track_sector` (Minimum version 10.3.0)
+
+Returns the absolute sector index for the first sector of a track.
 
 ### Remarks
 
