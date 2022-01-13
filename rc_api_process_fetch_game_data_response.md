@@ -148,6 +148,8 @@ struct rc_api_leaderboard_definition_t
   const char* title;
   const char* description;
   const char* definition;
+  int lower_is_better;
+  int hidden;
 }
 ```
 
@@ -170,6 +172,14 @@ The description of the leaderboard.
 `definition`
 
 The definition of the leaderboardto be passed to [[rc_runtime_activate_lboard]].
+
+`lower_is_better` (Minimum version: 10.3.0)
+
+If non-zero, lower scores are ranked higher for this leaderboard.
+
+`hidden` (Minimum version: 10.3.0)
+
+If non-zero, this leaderboard should not be browsable in the client.
 
 ### Return value
 
