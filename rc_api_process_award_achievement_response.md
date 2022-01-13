@@ -26,6 +26,7 @@ struct rc_api_award_achievement_response_t
 {
   unsigned awarded_achievement_id;
   unsigned new_player_score;
+  unsigned achievements_remaining;
   rc_api_response_t response;
 };
 ```
@@ -37,6 +38,10 @@ The unique identifier of the achievement that was awarded.
 `new_player_score`
 
 The new value of the player's RetroAchievements score.
+
+`achievements_remaining` (Minimum version: 10.3.0)
+
+The number of achievements the user has yet to unlock before completing (non-hardcore) or mastering (hardcore) the game.
 
 `response`
 
