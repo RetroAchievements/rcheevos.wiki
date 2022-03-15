@@ -28,6 +28,7 @@ struct rc_api_login_response_t
   const char* api_token;
   unsigned score;
   unsigned num_unread_messages;
+  const char* display_name;
   rc_api_response_t response;
 };
 ```
@@ -47,6 +48,10 @@ The player's current score.
 `num_unread_messages`
 
 The number of unread messages in the player's inbox on the website.
+
+`display_name`(Minimum version: 10.3.3)
+
+The preferred display name of the user that was logged in. This should be used whenever the user's name is shown by the client.
 
 `response`
 
