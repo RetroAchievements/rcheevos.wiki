@@ -22,7 +22,7 @@ The body of the HTTP response received from the server.
 -----
 
 ```c
-struct rc_api_fetch_game_data_response_t
+struct rc_api_fetch_games_list_response_t
 {
   rc_api_game_list_entry_t* entries;
   unsigned num_entries;
