@@ -3,8 +3,13 @@ Gets a brief description of what the player is currently doing.
 ### Syntax
 
 ```c
-const char* rc_runtime_get_richpresence(
-    rc_runtime_t* runtime
+int rc_runtime_get_richpresence(
+    rc_runtime_t* runtime,
+    char* buffer,
+    unsigned buffersize,
+    rc_peek_t peek,
+    void* peek_ud,
+    lua_State* L
 );
 ```
 
@@ -14,15 +19,33 @@ const char* rc_runtime_get_richpresence(
 
 Pointer to the `rc_runtime_t` state.
 
+`buffer`
+
+Pointer to a buffer where the current rich presence display string should be written.
+
+`buffersize`
+
+Maximum number of characters (including null terminator) that `buffer` can hold.
+
+`peek`
+
+Pointer to a function that will be called to read memory from the emulator.
+
+`ud`
+
+Caller provided data to pass to the `peek` function.
+
+`L` **(NOT USED)**
+
 ### Return value
 
-Pointer to a string that can be displayed or logged.
+Number of characters written to `buffer`.
 
 ### Remarks
 
-The rich presence string is only updated by [[rc_runtime_do_frame]] every 60 frames (roughly once per second).
+*Minimum version*: 10.0.0
 
-*Minimum version*: 9.0.0
+A simplified version of this function was available in 9.0.0 that just returned the value calculated every 60 frames. The function was modified in 10.0.0 to only evaluate the rich presence when requested.
 
 ### See also
 
