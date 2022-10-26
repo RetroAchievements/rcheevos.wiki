@@ -31,7 +31,7 @@ The format to apply to the value. This is provided by the server in the [`rc_api
 
 ### Return value
 
-If the function succeeds, the return value is `RC_OK`. Otherwise, the error code can be converted to a string using [[rc_error_str]].
+Number of characters written to `buffer`.
 
 *Minimum version*: 10.0.0
 
