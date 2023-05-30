@@ -29,7 +29,7 @@ Path to the file containing the game data.
 
 If `console_id` is RC_CONSOLE_UNKNOWN, the file extension will be used to help determine how to generate the game's hash, even if `data` is provided.
 
-For files extracted from a zip file, it is recommended to append the extracted file to generate a virtual path (i.e. `C:\games.zip#game.nes`) so the correct extension will be found. When this occurs, `data` must be provided. The zip file itself will not be processed.
+For files extracted from a zip file into memory, it is recommended to append the extracted file to generate a virtual path (i.e. `C:\games.zip#game.nes`) so the correct extension will be found. When this occurs, `data` must be provided. The zip file itself will not be processed.
 
 `data`
 
