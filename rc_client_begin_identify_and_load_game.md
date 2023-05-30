@@ -88,6 +88,8 @@ If the game could not be identified, [[rc_client_get_game_info]] will return a d
 
 ### See also
 
+[[rc_client_begin_change_media]]
+
 [[rc_client_begin_load_game]]
 
 [[rc_client_get_game_info]]
