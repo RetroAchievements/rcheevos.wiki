@@ -3,7 +3,7 @@ Gets whether spectator mode is enabled (off by default).
 ### Syntax
 
 ```c
-void rc_client_get_spectator_mode_enabled(
+int rc_client_get_spectator_mode_enabled(
     rc_client_t* client
 );
 ```
