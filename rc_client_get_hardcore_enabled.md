@@ -3,7 +3,7 @@ Gets whether hardcore mode is enabled (on by default).
 ### Syntax
 
 ```c
-void rc_client_get_hardcore_enabled(
+int rc_client_get_hardcore_enabled(
     rc_client_t* client
 );
 ```
