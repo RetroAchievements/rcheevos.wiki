@@ -12,7 +12,7 @@ int rc_client_game_get_badge_url(
 
 ### Parameters
 
-`user`
+`game`
 
 The `rc_client_game_t` retrieved from [[rc_client_get_game_info]].
 
