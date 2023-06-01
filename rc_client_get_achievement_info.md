@@ -54,7 +54,7 @@ A short summary of the requirements for unlocking the achievement.
 
 `badge_name`
 
-The unique identifier of the image associated to the achievement. See also [[rc_client_achievement_get_badge_url]].
+The unique identifier of the image associated to the achievement. See also [[rc_client_achievement_get_image_url]].
 
 `measured_progress`
 
@@ -74,7 +74,7 @@ The number of points the achievement is worth.
 
 `unlock_time`
 
-The time when the achievement was unlocked (if known).
+The time when the achievement was unlocked (if known), otherwise 0.
 
 `state`
 
@@ -104,19 +104,19 @@ A secondary classification of the achievement for [[rc_client_create_achievement
 
 `unlocked`
 
-Bitflags representing whether the user has unlocked the achievement in hardcore (`RC_CLIENT_ACHIEVEMENT_UNLOCKED_SOFTCORE`), softcore (`RC_CLIENT_ACHIEVEMENT_UNLOCKED_HARDCORE`), or both.
+Bitflags representing whether the user has unlocked the achievement in hardcore (`RC_CLIENT_ACHIEVEMENT_UNLOCKED_HARDCORE`), softcore (`RC_CLIENT_ACHIEVEMENT_UNLOCKED_SOFTCORE`), or both.
 
 To detect if the user has unlocked the achievement for the currently specified hardcore state (see [[rc_client_set_hardcore_enabled]]), check for `state == RC_CLIENT_ACHIEVEMENT_STATE_UNLOCKED`.
 
 ### Remarks
 
-`measured_progress`, `measured_percent`, and `bucket` are recalculated on demand (when `rc_client_get_achievement_info` is called, or when the achievement is passed to an event handler). If you store a reference to the `rc_client_achievement_t`, they may become stale.
+`measured_progress`, `measured_percent`, and `bucket` are recalculated on demand (when [[rc_client_get_achievement_info]] or [[rc_client_create_achievement_list]] is called, or when the achievement is passed to an event handler). If you store a reference to the `rc_client_achievement_t`, those fields may become stale.
 
 *Minimum version*: 11.0.0
 
 ### See also
 
-[[rc_client_achievement_get_badge_url]]
+[[rc_client_achievement_get_image_url]]
 
 [[rc_client_create_achievement_list]]
 
