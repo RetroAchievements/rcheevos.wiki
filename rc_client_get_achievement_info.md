@@ -121,3 +121,6 @@ To detect if the user has unlocked the achievement for the currently specified h
 [[rc_client_create_achievement_list]]
 
 [[rc_client_get_game_info]]
+
+[[rc_client_get_leaderboard_info]]
+
