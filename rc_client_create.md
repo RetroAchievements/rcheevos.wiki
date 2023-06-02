@@ -100,6 +100,6 @@ The `rc_client_t` instance created by this function must be released by calling 
 
 [[rc_client_set_test_unofficial]]
 
-[[rc_client_set_user_data]]
+[[rc_client_set_userdata]]
 
 
