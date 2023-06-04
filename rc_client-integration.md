@@ -84,7 +84,7 @@ At this point, you should be able to create and destroy an `rc_client_t` instanc
 
 ## Login
 
-The first thing we need to do is [log in the user](rc_client_begin_login_with_password). 
+The first thing we need to do is [log in the user](rc_client_begin_login_with_password). This will trigger the `server_call` callback to make a server request and validate a full end-to-end server interaction.
 
 ```
 static void login_callback(int result, const char* error_message, rc_client_t* client)
@@ -110,11 +110,71 @@ void login_retroachievements_user(const char* username, const char* password)
   // Eventually, login_callback will be called to let us know if the login was successful.
   rc_client_begin_login_with_password(g_client, username, password, login_callback);
 }
+
+void login_remembered_retroachievements_user(const char* username, const char* token)
+{
+  // This is exactly the same functionality as rc_client_begin_login_with_password, but
+  // uses the token captured from the first login instead of a password.
+  // Note that it uses the same callback.
+  rc_client_begin_login_with_token(g_client, username, token, login_callback);
+}
 ```
 It's up to you how you want to show the user's information on successful login. Here are some examples:
 
 **RALibretro**
 
+![image](https://github.com/RetroAchievements/rcheevos/assets/32680403/47e21d9a-c2f1-45b0-9107-f0d4dfcf28b3)
+
 **RetroArch**
 
+![image](https://github.com/RetroAchievements/rcheevos/assets/32680403/f6b21271-e729-49b5-9539-701d35d6874c)
+
 **PCSX2**
+
+PCSX2 does not announce the user login.
+
+## Starting a game session
+
+Now that we have working server communication, we're ready to [start a game session](rc_client_begin_identify_and_load_game). Much like login, this process is asynchronous and will involve communicating with the server.
+
+```
+static void load_game_callback(int result, const char* error_message, rc_client_t* client)
+{
+   if (result != RC_OK)
+   {
+      show_message("RetroAchievements game load failed: %s", error_message);
+      return;
+   }
+
+   // announce that the game is ready. we'll cover this in the next section.
+   show_game_placard();
+}
+
+void load_game(const uint8_t* rom, size_t rom_size)
+{
+   // this example is hard-coded to identify a Super Nintendo game already loaded in memory.
+   // it will use the rhash library to generate a hash, then make a server call to resolve
+   // the hash to a game_id. If found, it will then fetch the game data and start a session
+   // for the user. By the time load_game_callback is called, the achievements for the game are
+   // ready to be processed (unless an error occurs, like not being able to identify the game).
+   rc_client_begin_identify_and_load_game(g_client, RC_CONSOLE_SUPER_NINTENDO, 
+         NULL, rom, rom_size, load_game_callback);
+}
+
+void load_game_from_file(const char* path)
+{
+   // this example uses RC_CONSOLE_UNKNOWN, which tells the rc_client to attempt to determine
+   // the system associated to the game from the filename and contents of the file. If the
+   // console is known, it's always preferred to pass it in.
+   rc_client_begin_identify_and_load_game(g_client, RC_CONSOLE_UNKNOWN, 
+         path, NULL, 0, load_game_callback);
+}
+```
+
+### Showing the game placard
+
+You should always inform the user when achievements become active. The amount of detail provided is up to you.
+
+Some games have logic that requires seeing the user at the title screen, and if the user starts the game before the achievements see that, the achievements will fail to work as expected.
+
+
