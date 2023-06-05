@@ -341,7 +341,7 @@ static uint32_t read_memory(uint32_t address, uint8_t* buffer, uint32_t num_byte
   // of memory for the system. Normally, an emulator stores it's RAM in a singular contiguous buffer,
   // which makes reading from a RetroAchievements address simple:
   //
-  //   if (address + num_bytes > RAM_size)
+  //   if (address + num_bytes >= RAM_size)
   //     return 0; 
   //   memcpy(buffer, &RAM[address], num_bytes);
   //   return num_bytes;
