@@ -11,7 +11,7 @@ rc_client_t* g_client = NULL;
 
 // This is the function the rc_client will use to read memory for the emulator. we don't need it yet,
 // so just provide a dummy function that returns "no memory read".
-static uint32_t read_memory(uint32_t address,  uint8_t* buffer, uint32_t num_bytes, rc_client_t* client)
+static uint32_t read_memory(uint32_t address, uint8_t* buffer, uint32_t num_bytes, rc_client_t* client)
 {
   // TODO: implement later
   return 0;
@@ -92,8 +92,8 @@ static void login_callback(int result, const char* error_message, rc_client_t* c
   // If not successful, just report the error and bail.
   if (result != RC_OK)
   {
-     show_message("Login failed: %s", message);
-     return;
+    show_message("Login failed: %s", message);
+    return;
   }
 
   // Login was successful. Capture the token for future logins so we don't have to store the password anywhere.
@@ -140,34 +140,34 @@ Now that we have working server communication, we're ready to [start a game sess
 ```
 static void load_game_callback(int result, const char* error_message, rc_client_t* client)
 {
-   if (result != RC_OK)
-   {
-      show_message("RetroAchievements game load failed: %s", error_message);
-      return;
-   }
+  if (result != RC_OK)
+  {
+    show_message("RetroAchievements game load failed: %s", error_message);
+    return;
+  }
 
-   // announce that the game is ready. we'll cover this in the next section.
-   show_game_placard();
+  // announce that the game is ready. we'll cover this in the next section.
+  show_game_placard();
 }
 
 void load_game(const uint8_t* rom, size_t rom_size)
 {
-   // this example is hard-coded to identify a Super Nintendo game already loaded in memory.
-   // it will use the rhash library to generate a hash, then make a server call to resolve
-   // the hash to a game_id. If found, it will then fetch the game data and start a session
-   // for the user. By the time load_game_callback is called, the achievements for the game are
-   // ready to be processed (unless an error occurs, like not being able to identify the game).
-   rc_client_begin_identify_and_load_game(g_client, RC_CONSOLE_SUPER_NINTENDO, 
-         NULL, rom, rom_size, load_game_callback);
+  // this example is hard-coded to identify a Super Nintendo game already loaded in memory.
+  // it will use the rhash library to generate a hash, then make a server call to resolve
+  // the hash to a game_id. If found, it will then fetch the game data and start a session
+  // for the user. By the time load_game_callback is called, the achievements for the game are
+  // ready to be processed (unless an error occurs, like not being able to identify the game).
+  rc_client_begin_identify_and_load_game(g_client, RC_CONSOLE_SUPER_NINTENDO, 
+      NULL, rom, rom_size, load_game_callback);
 }
 
 void load_game_from_file(const char* path)
 {
-   // this example uses RC_CONSOLE_UNKNOWN, which tells the rc_client to attempt to determine
-   // the system associated to the game from the filename and contents of the file. If the
-   // console is known, it's always preferred to pass it in.
-   rc_client_begin_identify_and_load_game(g_client, RC_CONSOLE_UNKNOWN, 
-         path, NULL, 0, load_game_callback);
+  // this example uses RC_CONSOLE_UNKNOWN, which tells the rc_client to attempt to determine
+  // the system associated to the game from the filename and contents of the file. If the
+  // console is known, it's always preferred to pass it in.
+  rc_client_begin_identify_and_load_game(g_client, RC_CONSOLE_UNKNOWN, 
+      path, NULL, 0, load_game_callback);
 }
 ```
 
@@ -177,4 +177,184 @@ You should always inform the user when achievements become active. The amount of
 
 Some games have logic that requires seeing the user at the title screen, and if the user starts the game before the achievements see that, the achievements will fail to work as expected.
 
+```
+static void show_game_placard(void)
+{
+  char message[128], url[128];
+  async_image_data* image_data = NULL;
+  const rc_client_game_t* game = rc_client_get_game_info(g_client);
+  rc_client_user_game_summary_t summary;
+  rc_client_get_user_game_summary(g_client, &summary);
 
+  // Construct a message indicating the number of achievements unlocked by the user.
+  if (summary.num_core_achievements == 0)
+  {
+    snprintf(message, sizeof(message), "This game has no achievements.");
+  }
+  else if (summary.num_unsupported_achievements)
+  {
+    snprintf(message, sizeof(message), "You have %u of %u achievements unlocked (%d unsupported).",
+        summary.num_unlocked_achievements, summary.num_core_achievements,
+        summary.num_unsupported_achievements);
+  }
+  else
+  {
+    snprintf(message, sizeof(message), "You have %u of %u achievements unlocked.",
+        summary.num_unlocked_achievements, summary.num_core_achievements);
+  }
+
+  // The emulator is responsible for managing images. This uses rc_client to build
+  // the URL where the image should be downloaded from.
+  if (rc_client_game_get_image_url(game, url, sizeof(url)) == RC_OK)
+  {
+    // Generate a local filename to store the downloaded image.
+    char game_badge[64];
+    snprintf("game_%s.png", game->badge_name);
+
+    // This function will download and cache the game image. It is up to the emulator
+    // to implement this logic. Similarly, the emulator has to use image_data to
+    // display the game badge in the placard, or a placeholder until the image is
+    // downloaded. None of that logic is provided in this example.
+    image_data = download_and_cache_image(game_badge, url);
+  } 
+
+  show_popup_message(image_data, game->title, message);
+}
+```
+Here are some examples of game placards:
+
+**RALibretro**
+
+![image](https://github.com/RetroAchievements/rcheevos/assets/32680403/74228fe2-8236-4594-9671-5e87c13a6f93)
+
+**RetroArch**
+
+![image](https://github.com/RetroAchievements/rcheevos/assets/32680403/689d99b0-7fa1-40df-a13f-2f07c7e8793e)
+
+**PCSX2**
+
+![image](https://github.com/RetroAchievements/rcheevos/assets/32680403/f04e98d5-f47e-44b8-85be-fc995107130b)
+
+## Viewing the Achievement List
+
+After getting the game loaded, the next thing you should do is show the achievement list.
+
+```
+void show_achievements_menu()
+{
+  char url[128];
+  const char* progress;
+
+  // This will return a list of lists. Each top-level item is an achievement category
+  // (Active Challenge, Unlocked, etc). Empty categories are not returned, so we can
+  // just display everything that is returned.
+  rc_client_achievement_list_t* list = rc_client_create_achievement_list(g_client,
+      RC_CLIENT_ACHIEVEMENT_CATEGORY_CORE_AND_UNOFFICIAL,
+      RC_CLIENT_ACHIEVEMENT_LIST_GROUPING_PROGRESS);
+
+  // Clear any previously loaded menu items
+  menu_reset();
+
+  for (int i = 0; i < list->num_buckets; i++)
+  {
+    // Create a header item for the achievement category
+    menu_append_item(NULL, list->buckets[i].label, "");
+
+    for (int j = 0; j < list->buckets[i].num_achievements; j++)
+    {
+      const rc_client_achievement_t* achievement = list->buckets[i].achievements[j];
+      async_image_data* image_data = NULL;
+
+      if (rc_client_achievement_get_image_url(achievement, achievement->state, url, sizeof(url)) == RC_OK)
+      {
+         // Generate a local filename to store the downloaded image.
+         char achievement_badge[64];
+         snprintf("ach_%s%s.png", achievement->badge_name, 
+                  (state == RC_CLIENT_ACHIEVEMENT_STATE_UNLOCKED) ? "" : "_lock");
+         image_data = download_and_cache_image(game_badge, url);
+      } 
+
+      // Determine the "progress" of the achievement. This can also be used to show
+      // locked/unlocked icons and progress bars.
+      if (list->buckets[i].id == RC_CLIENT_ACHIEVEMENT_BUCKET_UNSUPPORTED)
+        progress = "Unsupported";
+      else if (achievement->unlocked)
+        progress = "Unlocked";
+      else if (achievement->measured_percent)
+        progress = achievement->measured_progress;
+      else
+        progress = "Locked";
+
+      menu_append_item(image_data, achievement->title, achievement->description, progress);
+    }
+  }
+
+  rc_client_destroy_achievement_list(list);
+}
+```
+
+Here are some examples of portions of achievement lists illustrating separation headers:
+
+**RALibretro**
+
+![image](https://github.com/RetroAchievements/rcheevos/assets/32680403/137f13c6-23d5-4ca7-9741-f7302c6ae29b)
+
+**RetroArch**
+
+![image](https://github.com/RetroAchievements/rcheevos/assets/32680403/60f0e155-48ae-4569-bf5c-7e0ad6726b71)
+
+**PCSX2**
+
+![image](https://github.com/RetroAchievements/rcheevos/assets/32680403/1fda3f88-3341-454b-a80d-5ec3229fb43f)
+
+## Logic Processing
+
+Now that we can see the achievement information, let's start processing them.
+
+First, we need to register an event handler with the client. The easiest place to do that is in the constructor code we wrote earlier. The event handler will just log the event for now.
+
+```
+static void event_handler(const rc_client_event_t* event)
+{
+  printf("Event! (%d)\n", event->type);
+}
+
+void initialize_retroachievements_client()
+{
+  g_client = rc_client_create(read_memory, server_call);
+
+  rc_client_enable_logging(g_client, RC_CLIENT_LOG_LEVEL_VERBOSE, log_message);
+
+  // Provide an event handler
+  rc_client_set_event_handler(g_client, event_handler);
+
+  rc_client_set_hardcore_enabled(g_client, 0);
+}
+```
+
+We also need to implement the read_memory function we stubbed in earlier.
+
+```
+static uint32_t read_memory(uint32_t address, uint8_t* buffer, uint32_t num_bytes, rc_client_t* client)
+{
+  // RetroAchievements addresses start at $00000000, which normally represents the first physical byte
+  // of memory for the system. Normally, an emulator stores it's RAM in a singular contiguous buffer,
+  // which makes reading from a RetroAchievements address simple:
+  //
+  //   if (address + num_bytes > RAM_size)
+  //     return 0; 
+  //   memcpy(buffer, &RAM[address], num_bytes);
+  //   return num_bytes;
+  //
+  // Sometimes an emulator only exposes a virtual BUS. In that case, it may be necessary to translate
+  // the RetroAchievements address to a real address.
+  uint32_t real_address = convert_retroachievements_address_to_read_address;
+  return emulator_read_memory(real_address, buffer, num_bytes);
+}
+```
+
+Then, after each frame is rendered, we need to process achievements:
+
+```
+  rc_client_do_frame(g_client);
+```
