@@ -1,5 +1,9 @@
 This page should help guide you through integrating the RetroAchievements runtime into an emulator. It's not meant to provide a 100% solution.
 
+If you're working on a system that is not yet supported by RetroAchievements, you'll need to [integrate with the toolkit](https://github.com/RetroAchievements/RAInterface/wiki/Creating-a-new-emulator), not just the runtime. The toolkit provides the additional functionality necessary to create achievements, but is currently Windows-only.
+
+The runtime documented here should work on any platform, but does not provide any capabilities for creating/editing achievements. Additionally, it does not provide any UI or networking code. The emulator is is being integrated into must provide those.
+
 ## Creating the client object
 
 Before you can do anything, you need to [create](rc_client_create) a client object that can communicate with the server. Since the constructor requires a [read_memory](rc_client_set_read_memory_function) function too, we'll just provide a dummy.
@@ -357,4 +361,159 @@ Then, after each frame is rendered, we need to process achievements:
 
 ```
   rc_client_do_frame(g_client);
+```
+
+At this point, the runtime should be fully functional. You should be able to unlock achievements, submit leaderboard entries, and track rich presence (though you'll only see a log message instead of any sort of on-screen message).
+
+Next, we need to start hooking up the UI.
+
+### Unlocking Achievements
+
+When an achievement is unlocked, the registered event handler will be called with a `RC_CLIENT_EVENT_ACHIEVEMENT_TRIGGERED` message. Here's the relevant expanded event_handler code and the unlock handler:
+
+```
+static void achievement_triggered(const rc_client_achievement_t* achievement)
+{
+  char url[128];
+  async_image_data* image_data = NULL;
+
+  // the runtime already took care of dispatching the server request to notify the
+  // server, we just have to tell the player.
+
+  if (rc_client_achievement_get_image_url(achievement, achievement->state, url, sizeof(url)) == RC_OK)
+  {
+     // Generate a local filename to store the downloaded image.
+     char achievement_badge[64];
+     snprintf("ach_%s.png", achievement->badge_name);
+     image_data = download_and_cache_image(game_badge, url);
+  }
+
+  show_popup_message(image_data, "Achievement Unlocked", achievement->title);
+
+  // it's nice to also give an audio chime when an achievement is unlocked
+  play_sound("unlock.wav");
+}
+
+static void event_handler(const rc_client_event_t* event)
+{
+  switch (event->type)
+  {
+    case RC_CLIENT_EVENT_ACHIEVEMENT_TRIGGERED:
+      achievement_triggered(event->achievement);
+      break;
+
+    default:
+      printf("Unhandled event %d\n", event->type);
+      break;
+  }
+}
+```
+
+Here are some examples of achievement unlock popups:
+
+**RALibretro**
+
+![image](https://github.com/RetroAchievements/rcheevos/assets/32680403/2860a346-fbe2-426e-bff1-8097a9662b28)
+
+**RetroArch**
+
+![image](https://github.com/RetroAchievements/rcheevos/assets/32680403/4e41a7df-d78d-4bce-b95a-06883a27baae)
+
+**PCSX2**
+
+TODO
+
+### Submitting Leaderboard Entries
+
+Similar to unlocking achievements, when leaderboards are submitted the registered event handler is called with a `RC_CLIENT_EVENT_LEADERBOARD_SUBMITTED` event.
+
+Let's go ahead and hook up the started (`RC_CLIENT_EVENT_LEADERBOARD_STARTED`) and failed (`RC_CLIENT_EVENT_LEADERBOARD_FAILED`) messages while we're here.
+
+You can decide which of these messages you want to display, or add configuration toggles to let the user decide. The events will always be raised, it's up to you to decide how to handle them.
+
+```
+static void leaderboard_started(const rc_client_leaderboard_t* leaderboard)
+{
+  show_message("Leaderboard attempt started: %s - %s", leaderboard->title, leaderboard->description);
+}
+
+static void leaderboard_failed(const rc_client_leaderboard_t* leaderboard)
+{
+  show_message("Leaderboard attempt failed: %s", leaderboard->title);
+}
+
+static void leaderboard_submitted(const rc_client_leaderboard_t* leaderboard)
+{
+  show_message("Submitted %s for %s", leaderboard->tracker_value, leaderboard->title);
+}
+
+static void event_handler(const rc_client_event_t* event)
+{
+  switch (event->type)
+  {
+    // ...
+    case RC_CLIENT_EVENT_LEADERBOARD_STARTED:
+      leaderboard_started(event->leaderboard);
+      break;
+    case RC_CLIENT_EVENT_LEADERBOARD_FAILED:
+      leaderboard_failed(event->leaderboard);
+      break;
+    case RC_CLIENT_EVENT_LEADERBOARD_SUBMITTED:
+      leaderboard_submitted(event->leaderboard);
+      break;
+    // ...
+  }
+}
+```
+
+### Leaderboard Trackers
+
+The first widget you should implement is the on-screen tracker for the leaderboard. There are three events associated to it.
+
+```
+static void leaderboard_tracker_update(const rc_client_leaderboard_tracker_t* tracker)
+{
+  // Find the currently visible tracker by ID and update what's being displayed.
+  tracker_data* data = find_tracker(tracker->id);
+  if (data)
+  {
+    // The display text buffer is guaranteed to live for as long as the game is loaded,
+    // but it may be updated in a non-thread safe manner within rc_client_do_frame.
+    strcpy(data->value, tracker->display);
+  }
+}
+
+static void leaderboard_tracker_show(const rc_client_leaderboard_tracker_t* tracker)
+{
+  // The actual implementation of converting an rc_client_leaderboard_tracker_t to
+  // an on-screen widget is going to be client-specific. The provided tracker object
+  // has a unique identifier for the tracker and a string to be displayed on-screen.
+  // The string should be displayed using a fixed-width font to eliminate jittering
+  // when timers are updated several times a second.
+  create_tracker(tracker->id, tracker->display);
+}
+
+static void leaderboard_tracker_hide(const rc_client_leaderboard_tracker_t* tracker)
+{
+  // This tracker is no longer needed
+  destroy_tracker(tracker->id);
+}
+
+static void event_handler(const rc_client_event_t* event)
+{
+  switch (event->type)
+  {
+    // ...
+    case RC_CLIENT_EVENT_LEADERBOARD_TRACKER_UPDATE:
+      leaderboard_tracker_update(event->leaderboard_tracker);
+      break;
+    case RC_CLIENT_EVENT_LEADERBOARD_TRACKER_SHOW:
+      leaderboard_tracker_show(event->leaderboard_tracker);
+      break;
+    case RC_CLIENT_EVENT_LEADERBOARD_TRACKER_HIDE:
+      leaderboard_tracker_hide(event->leaderboard_tracker);
+      break;
+    // ...
+  }
+}
 ```
