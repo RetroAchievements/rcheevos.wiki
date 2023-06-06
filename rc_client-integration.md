@@ -10,7 +10,7 @@ Before you can do anything, you need to [create](rc_client_create) a client obje
 
 This provides a simple implementation of the [rc_client_server_call](rc_client_create#rc_client_server_call_t) callback wrapping a non-existant HTTP library. The emulator is responsible for providing the actual HTTP/HTTPS code.
 
-```
+```c
 rc_client_t* g_client = NULL;
 
 // This is the function the rc_client will use to read memory for the emulator. we don't need it yet,
@@ -90,7 +90,7 @@ At this point, you should be able to create and destroy an `rc_client_t` instanc
 
 The first thing we need to do is [log in the user](rc_client_begin_login_with_password). This will trigger the `server_call` callback to make a server request and validate a full end-to-end server interaction.
 
-```
+```c
 static void login_callback(int result, const char* error_message, rc_client_t* client)
 {
   // If not successful, just report the error and bail.
@@ -141,7 +141,7 @@ PCSX2 does not announce the user login.
 
 Now that we have working server communication, we're ready to [start a game session](rc_client_begin_identify_and_load_game). Much like login, this process is asynchronous and will involve communicating with the server.
 
-```
+```c
 static void load_game_callback(int result, const char* error_message, rc_client_t* client)
 {
   if (result != RC_OK)
@@ -181,7 +181,7 @@ You should always inform the user when achievements become active. The amount of
 
 Some games have logic that requires seeing the user at the title screen, and if the user starts the game before the achievements see that, the achievements will fail to work as expected.
 
-```
+```c
 static void show_game_placard(void)
 {
   char message[128], url[128];
@@ -243,7 +243,7 @@ Here are some examples of game placards:
 
 After getting the game loaded, the next thing you should do is show the achievement list.
 
-```
+```c
 void show_achievements_menu()
 {
   char url[128];
@@ -317,7 +317,7 @@ Now that we can see the achievement information, let's start processing them.
 
 First, we need to register an event handler with the client. The easiest place to do that is in the constructor code we wrote earlier. The event handler will just log the event for now.
 
-```
+```c
 static void event_handler(const rc_client_event_t* event)
 {
   printf("Event! (%d)\n", event->type);
@@ -338,7 +338,7 @@ void initialize_retroachievements_client()
 
 We also need to implement the read_memory function we stubbed in earlier.
 
-```
+```c
 static uint32_t read_memory(uint32_t address, uint8_t* buffer, uint32_t num_bytes, rc_client_t* client)
 {
   // RetroAchievements addresses start at $00000000, which normally represents the first physical byte
@@ -359,7 +359,7 @@ static uint32_t read_memory(uint32_t address, uint8_t* buffer, uint32_t num_byte
 
 Then, after each frame is rendered, we need to process achievements:
 
-```
+```c
   rc_client_do_frame(g_client);
 ```
 
@@ -371,7 +371,7 @@ Next, we need to start hooking up the UI.
 
 When an achievement is unlocked, the registered event handler will be called with a `RC_CLIENT_EVENT_ACHIEVEMENT_TRIGGERED` message. Here's the relevant expanded event_handler code and the unlock handler:
 
-```
+```c
 static void achievement_triggered(const rc_client_achievement_t* achievement)
 {
   char url[128];
@@ -431,7 +431,7 @@ Let's go ahead and hook up the started (`RC_CLIENT_EVENT_LEADERBOARD_STARTED`) a
 
 You can decide which of these messages you want to display, or add configuration toggles to let the user decide. The events will always be raised, it's up to you to decide how to handle them.
 
-```
+```c
 static void leaderboard_started(const rc_client_leaderboard_t* leaderboard)
 {
   show_message("Leaderboard attempt started: %s - %s", leaderboard->title, leaderboard->description);
@@ -470,7 +470,7 @@ static void event_handler(const rc_client_event_t* event)
 
 The first widget you should implement is the on-screen tracker for the leaderboard. There are three events associated to it.
 
-```
+```c
 static void leaderboard_tracker_update(const rc_client_leaderboard_tracker_t* tracker)
 {
   // Find the currently visible tracker by ID and update what's being displayed.
