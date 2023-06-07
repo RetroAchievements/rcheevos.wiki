@@ -421,7 +421,7 @@ Here are some examples of achievement unlock popups:
 
 **PCSX2**
 
-TODO
+![image](https://github.com/RetroAchievements/rcheevos/assets/32680403/232e29e9-352c-4f05-b504-17a0aac33f10)
 
 ### Submitting Leaderboard Entries
 
@@ -518,6 +518,16 @@ static void event_handler(const rc_client_event_t* event)
 }
 ```
 
+Here are some examples of achievement leaderboard trackers:
+
+**RALibretro**
+
+![image](https://github.com/RetroAchievements/rcheevos/assets/32680403/2d3a5952-19a0-4fdc-9c12-1eb02f573b21)
+
+**RetroArch**
+
+![image](https://github.com/RetroAchievements/rcheevos/assets/32680403/b8b1ff9d-b44c-45cc-bf0b-af4e81179e9d)
+
 ### Challenge Indicators
 
 The next widget is the challenge indicator. It normally appears as a small version of the unlocked icon.
@@ -562,6 +572,16 @@ static void event_handler(const rc_client_event_t* event)
 }
 ```
 
+Here are some examples of challenge indicators:
+
+**RALibretro**
+
+![image](https://github.com/RetroAchievements/rcheevos/assets/32680403/968c6856-799b-4784-a94c-a7754a586b01)
+
+**RetroArch**
+
+![image](https://github.com/RetroAchievements/rcheevos/assets/32680403/4104e022-f331-4452-bb6c-95caa2d1123b)
+
 ### Progress Indicator
 
 The next widget is the progress indicator. It normally appears as a small popup with the locked achievement icon and the progress text.
@@ -598,6 +618,16 @@ static void event_handler(const rc_client_event_t* event)
   }
 }
 ```
+
+Here are some examples of progress indicators:
+
+**RALibretro**
+
+![image](https://github.com/RetroAchievements/rcheevos/assets/32680403/a42afe08-51ba-4e4e-b5b2-c1ac29f8e661)
+
+**RetroArch**
+
+![image](https://github.com/RetroAchievements/rcheevos/assets/32680403/0b6a03cb-636e-4788-a13c-c27139a6d71a)
 
 ### Mastery notification
 
@@ -649,6 +679,16 @@ static void event_handler(const rc_client_event_t* event)
   }
 }
 ```
+
+Here are some examples of mastery notifications:
+
+**RALibretro**
+
+![image](https://github.com/RetroAchievements/rcheevos/assets/32680403/9cfbf93f-de2a-42b7-8e52-c43904f9f3c7)
+
+**RetroArch**
+
+![image](https://github.com/RetroAchievements/rcheevos/assets/32680403/9c7f9011-d7fb-4b2b-aee1-d4c83f65ad80)
 
 ## Resetting the emulator
 
