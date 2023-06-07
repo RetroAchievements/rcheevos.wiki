@@ -380,7 +380,7 @@ static void achievement_triggered(const rc_client_achievement_t* achievement)
   // the runtime already took care of dispatching the server request to notify the
   // server, we just have to tell the player.
 
-  if (rc_client_achievement_get_image_url(achievement, achievement->state, url, sizeof(url)) == RC_OK)
+  if (rc_client_achievement_get_image_url(achievement, RC_CLIENT_ACHIEVEMENT_STATE_UNLOCKED, url, sizeof(url)) == RC_OK)
   {
      // Generate a local filename to store the downloaded image.
      char achievement_badge[64];
@@ -512,6 +512,253 @@ static void event_handler(const rc_client_event_t* event)
       break;
     case RC_CLIENT_EVENT_LEADERBOARD_TRACKER_HIDE:
       leaderboard_tracker_hide(event->leaderboard_tracker);
+      break;
+    // ...
+  }
+}
+```
+
+### Challenge Indicators
+
+The next widget is the challenge indicator. It normally appears as a small version of the unlocked icon.
+
+```c
+static void challenge_indicator_show(const rc_client_achievement_t* achievement)
+{
+  char url[128];
+  async_image_data* image_data = NULL;
+
+  if (rc_client_achievement_get_image_url(achievement, RC_CLIENT_ACHIEVEMENT_STATE_UNLOCKED, url, sizeof(url)) == RC_OK)
+  {
+     // Generate a local filename to store the downloaded image.
+     char achievement_badge[64];
+     snprintf("ach_%s.png", achievement->badge_name);
+     image_data = download_and_cache_image(game_badge, url);
+  }
+
+  // Multiple challenge indicators may be shown, but only one per achievement, so key the list on the achievement ID
+  create_challenge_indicator(achievement->id, image_data);
+}
+
+static void challenge_indicator_hide(const rc_client_achievement_t* achievement)
+{
+  // This indicator is no longer needed
+  destroy_challenge_indicator(achievement->id);
+}
+
+static void event_handler(const rc_client_event_t* event)
+{
+  switch (event->type)
+  {
+    // ...
+    case RC_CLIENT_EVENT_ACHIEVEMENT_CHALLENGE_INDICATOR_SHOW:
+      challenge_indicator_show(event->achievement);
+      break;
+    case RC_CLIENT_EVENT_ACHIEVEMENT_CHALLENGE_INDICATOR_HIDE:
+      challenge_indicator_hide(event->achievement);
+      break;
+    // ...
+  }
+}
+```
+
+### Progress Indicator
+
+The next widget is the progress indicator. It normally appears as a small popup with the locked achievement icon and the progress text.
+
+```c
+static void progress_indicator_show(const rc_client_achievement_t* achievement)
+{
+  char url[128];
+  async_image_data* image_data = NULL;
+
+  if (rc_client_achievement_get_image_url(achievement, RC_CLIENT_ACHIEVEMENT_STATE_ACTIVE, url, sizeof(url)) == RC_OK)
+  {
+     // Generate a local filename to store the downloaded image.
+     char achievement_badge[64];
+     snprintf("ach_%s_lock.png", achievement->badge_name);
+     image_data = download_and_cache_image(game_badge, url);
+  }
+
+  // Only one progress indicator may be shown at any given time. If a progress indicator is already on screen,
+  // just update it and reset the timer. After two seconds, the progress indicator should be hidden. The runtime
+  // only sends a RC_CLIENT_EVENT_ACHIEVEMENT_PROGRESS_INDICATOR_SHOW event. There's no corresponding HIDE event.
+  update_progress_indicator(image_data, achievement->measured_progress);
+}
+
+static void event_handler(const rc_client_event_t* event)
+{
+  switch (event->type)
+  {
+    // ...
+    case RC_CLIENT_EVENT_ACHIEVEMENT_PROGRESS_INDICATOR_SHOW:
+      progress_indicator_show(event->achievement);
+      break;
+    // ...
+  }
+}
+```
+
+### Mastery notification
+
+The last widget is the mastery notification
+
+```c
+static void game_mastered()
+{
+  char message[128], submessage[128];
+  char url[128];
+  async_image_data* image_data = NULL;
+  const rc_client_game_t* game = rc_client_get_game_info(g_client);
+
+  if (rc_client_game_get_image_url(game, url, sizeof(url)) == RC_OK)
+  {
+    // Generate a local filename to store the downloaded image.
+    char game_badge[64];
+    snprintf("game_%s.png", game->badge_name);
+    image_data = download_and_cache_image(game_badge, url);
+  }
+
+  // The popup should say "Completed GameTitle" or "Mastered GameTitle",
+  // depending on whether or not hardcore is enabled.
+  snprintf(message, sizeof(message), "%s %s", 
+      rc_client_get_hardcore_enabled(g_client) ? "Mastered" : "Completed",
+      game->title);
+
+  // You should also display the name of the user (for personalized screenshots).
+  // If the emulator keeps track of the user's per-game playtime, it's nice to
+  // display that too.
+  snprintf(submessage, sizeof(submessage), "%s (%s)",
+      rc_client_get_user_info(g_client)->display_name,
+      format_total_playtime());
+
+  show_popup_message(image_data, message, submessage);
+
+  play_sound("mastery.wav");
+}
+
+static void event_handler(const rc_client_event_t* event)
+{
+  switch (event->type)
+  {
+    // ...
+    case RC_CLIENT_EVENT_GAME_COMPLETED:
+      game_mastered();
+      break;
+    // ...
+  }
+}
+```
+
+## Resetting the emulator
+
+Whenever the emulator is reset, the runtime should be as well. Just call [[rc_client_reset]]:
+```c
+ rc_client_reset(g_client);
+```
+
+## Managing save states
+
+Whenever a save state is created, the runtime state should be included. Similarly, when a save state is loaded, the runtime state should be restored. 
+
+This implementation is focused on save states written to disk, but you should also capture and restore the runtime state when making internal save states (such as for rewind or network synchronization).
+
+```c
+void capture_retroachievements_state(FILE* file)
+{
+  const uint32_t buffer_size = (uint32_t)rc_client_progress_size(g_client);
+  uint8_t* buffer = (uint8_t*)malloc(buffer_size);
+  if (rc_client_serialize_progress(g_client, buffer) == RC_OK) {
+    // write a marker, the buffer size, then the buffer contents
+    fwrite("RCHV", 1, 4, file);
+    fwrite(&buffer_size, 1, sizeof(buffer_size), file); 
+    fwrite(buffer, 1, buffer_size, file);
+  }
+  free(buffer);
+}
+
+int restore_retroachievements_state(FILE* file)
+{
+  char marker[4];
+  uint32_t buffer_size;
+  uint8_t* buffer;
+  int result = 0;
+   
+  if (fread(marker, 1, 4, file) != 4 || memcmp(marker, "RCHV") != 0)
+    return 0;
+
+  if (!fread(&buffer_size, 1, sizeof(buffer_size), file) != sizeof(buffer_size))
+    return 0;
+
+  buffer = (uint8_t*)malloc(buffer_size);
+  if (fread(buffer, 1, buffer_size, file) == buffer_size) {
+    if (rc_client_deserialize_progress(g_client, buffer) == RC_OK)
+      result = 1;
+  }
+  free(buffer);
+  return result;
+}
+```
+
+## Enabling hardcore
+
+Now that all the basic functionality is in place, it's time to support hardcore.
+
+First, remove the code that explicitly disables hardcore when initializing the client object. The runtime will start in hardcore mode.
+
+When in hardcore mode, you must limit any emulator features that could be seen as providing an advantage to the user. Common features that are hardcore-restricted are:
+* Loading save states (saving save states is okay)
+* Cheats that modify gameplay (i.e. GameGenie codes or widescreen enhancements) (upscaling is okay)
+* Rewind
+* Slowdown/frame advance (fast forward is okay)
+* Debugger windows (especially viewing memory)
+* Playing back recorded inputs (recording inputs is okay)
+
+To allow those functions in your emulator, you need to provide some way for the player to enable/disable hardcore mode. It can either be a full-time switch (remembered between games/sessions), or a temporary switch (reset after each game), or a combination of the two.
+
+To change the hardcore state, call [[rc_client_set_hardcore_enabled]]. When hardcore is enabled, the runtime will raise a `RC_CLIENT_EVENT_RESET` event requesting the emulator reset itself. The runtime will be disabled until [[rc_client_reset]] is called.
+
+```c
+static void event_handler(const rc_client_event_t* event)
+{
+  switch (event->type)
+  {
+    // ...
+    case RC_CLIENT_EVENT_RESET:
+      reset_emulator();
+      break;
+    // ...
+  }
+}
+```
+
+## Emulator Pause
+
+When the emulator is paused (for whatever reason), you should not be calling [[rc_client_do_frame]]. Instead, you should call [[rc_client_idle]] - preferably at least one a second. rc_client_idle manages routine communication with the server to ensure the player remains in the Active Players list. It's already called internally by rc_client_do_frame, so you only need to explicitly call it when you're not calling rc_client_do_frame.
+
+When the emulator is paused, the screen should be obscured - usually with a surface that is at least 70% opaque showing information about the emulator, game, or achievements. The minimizes the player's ability to analyze the screen while circumventing in-game time limitations.
+
+## Server Errors
+
+When a request times out, the server callback should be called with a NULL `response_body`. For client initiated functionality (like loading the game), the callback will be called with an error indicator. For things like achievement unlocks, the server will automatically queue up the request to happen again after a delay.
+
+For non-client initiated functinality, if the server response contains an actual error message, an RC_CLIENT_EVENT_SERVER_ERROR event will be raised. These should be reported to the player.
+
+```c
+static void server_error(const rc_client_server_error_t* error)
+{
+  char buffer[256];
+  snprintf(buffer, "%s: %s", error->api, error->error_message);
+  show_message(buffer);
+}
+
+static void event_handler(const rc_client_event_t* event)
+{
+  switch (event->type)
+  {
+    // ...
+    case RC_CLIENT_EVENT_SERVER_ERROR:
+      server_error(event->server_error);
       break;
     // ...
   }
