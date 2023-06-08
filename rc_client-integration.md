@@ -582,6 +582,10 @@ Here are some examples of challenge indicators:
 
 ![image](https://github.com/RetroAchievements/rcheevos/assets/32680403/4104e022-f331-4452-bb6c-95caa2d1123b)
 
+**PCSX2**
+
+![image](https://github.com/RetroAchievements/rcheevos/assets/32680403/87b123eb-3626-4c21-9a98-5478966d7997)
+
 ### Progress Indicator
 
 The next widget is the progress indicator. It normally appears as a small popup with the locked achievement icon and the progress text.
