@@ -315,7 +315,7 @@ Here are some examples of portions of achievement lists illustrating separation 
 
 Now that we can see the achievement information, let's start processing them.
 
-First, we need to register an event handler with the client. The easiest place to do that is in the constructor code we wrote earlier. The event handler will just log the event for now.
+First, we need to [register an event handler](rc_client_set_event_handler) with the client. The easiest place to do that is in the constructor code we wrote earlier. The event handler will just log the event for now.
 
 ```c
 static void event_handler(const rc_client_event_t* event)
