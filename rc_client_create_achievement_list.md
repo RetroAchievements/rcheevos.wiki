@@ -61,6 +61,7 @@ typedef struct rc_client_achievement_bucket_t {
   uint32_t num_achievements;
 
   const char* label;
+  uint32_t subset_id;
   uint8_t id;
 } rc_client_achievement_bucket_t;
 ```
@@ -75,7 +76,11 @@ The number of elements in the `achievements` array.
 
 `label`
 
-A label for the bucket.
+A label for the bucket. This is automatically generated and always in English. If you want to support other languages, you should build the label yourself using the `subset_id` and `id` fields.
+
+`subset_id`
+
+A unique identifier for a subset prefix. If `0`, no prefix should be used.
 
 `id`
 
