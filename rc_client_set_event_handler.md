@@ -45,7 +45,6 @@ typedef struct rc_client_event_t
   rc_client_achievement_t* achievement;
   rc_client_leaderboard_t* leaderboard;
   rc_client_leaderboard_tracker_t* leaderboard_tracker;
-  rc_client_game_t* game;
   rc_client_server_error_t* server_error;
 
   rc_client_t* client;
@@ -67,10 +66,6 @@ The leaderboard associated to the event (for leaderboard events).
 `leaderboard_tracker`
 
 The leaderboard tracker associated to the event (for leaderboard tracker events).
-
-`game`
-
-The game associated to the event (for game events).
 
 `server_error`
 
@@ -102,7 +97,7 @@ Only one progress indicator should be shown at a time. If a progress indicator i
 
 #### RC_CLIENT_EVENT_GAME_COMPLETED
 
-All achievements for `game` have been earned. The handler should notify the player that the game was completed (softcore) or mastered (hardcore), preferably with the user's name for screenshot purposes, and the user's total playtime.
+All achievements for the game have been earned. The handler should notify the player that the game was completed (softcore) or mastered (hardcore), preferably with the user's name for screenshot purposes, and the user's total playtime.
 
 #### RC_CLIENT_EVENT_LEADERBOARD_STARTED
 
