@@ -784,9 +784,9 @@ When the emulator is paused, the screen should be obscured - usually with a surf
 
 ## Server Errors
 
-When a request times out, the server callback should be called with a NULL `response_body`. For client initiated functionality (like loading the game), the callback will be called with an error indicator. For things like achievement unlocks, the server will automatically queue up the request to happen again after a delay.
+When a request times out, the server callback should be called with a NULL `response_body`. For client initiated functionality (like loading the game), the callback will be called with an error indicator. For things like achievement unlocks, the server will automatically queue up the request to happen again after a delay. Queued up retries will be dispatched to the server_call handler during the rc_client_do_frame or rc_client_idle calls.
 
-For non-client initiated functinality, if the server response contains an actual error message, an RC_CLIENT_EVENT_SERVER_ERROR event will be raised. These should be reported to the player.
+For non-client initiated functionality (like achievement unlocks), if the server response contains an actual error message, an RC_CLIENT_EVENT_SERVER_ERROR event will be raised. These should be reported to the player.
 
 ```c
 static void server_error(const rc_client_server_error_t* error)
