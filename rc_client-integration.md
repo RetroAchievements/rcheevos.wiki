@@ -2,7 +2,7 @@ This page should help guide you through integrating the RetroAchievements runtim
 
 If you're working on a system that is not yet supported by RetroAchievements, you'll need to [integrate with the toolkit](https://github.com/RetroAchievements/RAInterface/wiki/Creating-a-new-emulator), not just the runtime. The toolkit provides the additional functionality necessary to create achievements, but is currently Windows-only.
 
-The runtime documented here should work on any platform, but does not provide any capabilities for creating/editing achievements. Additionally, it does not provide any UI or networking code. The emulator is is being integrated into must provide those.
+The runtime documented here should work on any platform, but does not provide any capabilities for creating/editing achievements. Additionally, it does not provide any UI or networking code. The emulator it is being integrated into must provide those.
 
 ## Creating the client object
 
