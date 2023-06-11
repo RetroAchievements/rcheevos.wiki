@@ -352,7 +352,7 @@ static uint32_t read_memory(uint32_t address, uint8_t* buffer, uint32_t num_byte
   //
   // Sometimes an emulator only exposes a virtual BUS. In that case, it may be necessary to translate
   // the RetroAchievements address to a real address.
-  uint32_t real_address = convert_retroachievements_address_to_read_address;
+  uint32_t real_address = convert_retroachievements_address_to_real_address(address);
   return emulator_read_memory(real_address, buffer, num_bytes);
 }
 ```
@@ -363,7 +363,7 @@ Then, after each frame is rendered, we need to process achievements:
   rc_client_do_frame(g_client);
 ```
 
-At this point, the runtime should be fully functional. You should be able to unlock achievements, submit leaderboard entries, and track rich presence (though you'll only see a log message instead of any sort of on-screen message).
+At this point, the runtime should be fully functional. You should be able to unlock achievements and submit leaderboard entries (though you'll only see a log message instead of any sort of on-screen message). You should also be able to send updated rich presence to the server (first update after thirty seconds, then every two minutes).
 
 Next, we need to start hooking up the UI.
 
@@ -390,7 +390,7 @@ static void achievement_triggered(const rc_client_achievement_t* achievement)
 
   show_popup_message(image_data, "Achievement Unlocked", achievement->title);
 
-  // it's nice to also give an audio chime when an achievement is unlocked
+  // it's nice to also give an audio cue when an achievement is unlocked
   play_sound("unlock.wav");
 }
 
@@ -478,7 +478,8 @@ static void leaderboard_tracker_update(const rc_client_leaderboard_tracker_t* tr
   if (data)
   {
     // The display text buffer is guaranteed to live for as long as the game is loaded,
-    // but it may be updated in a non-thread safe manner within rc_client_do_frame.
+    // but it may be updated in a non-thread safe manner within rc_client_do_frame, so
+    // we create a copy for the rendering code to read.
     strcpy(data->value, tracker->display);
   }
 }
@@ -696,7 +697,7 @@ Here are some examples of mastery notifications:
 
 ## Resetting the emulator
 
-Whenever the emulator is reset, the runtime should be as well. Just call [[rc_client_reset]]:
+When the emulator is reset, the runtime should be as well. Just call [[rc_client_reset]]:
 ```c
  rc_client_reset(g_client);
 ```
@@ -786,7 +787,7 @@ When the emulator is paused, the screen should be obscured - usually with a surf
 
 When a request times out, the server callback should be called with a NULL `response_body`. For client initiated functionality (like loading the game), the callback will be called with an error indicator. For things like achievement unlocks, the server will automatically queue up the request to happen again after a delay. Queued up retries will be dispatched to the server_call handler during the rc_client_do_frame or rc_client_idle calls.
 
-For non-client initiated functionality (like achievement unlocks), if the server response contains an actual error message, an RC_CLIENT_EVENT_SERVER_ERROR event will be raised. These should be reported to the player.
+For non-client initiated functionality (like achievement unlocks), if the server response contains an actual error message, an RC_CLIENT_EVENT_SERVER_ERROR event will be raised. These should be reported to the player, as the request will not be requeued.
 
 ```c
 static void server_error(const rc_client_server_error_t* error)
