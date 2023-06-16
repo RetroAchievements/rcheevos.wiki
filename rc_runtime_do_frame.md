@@ -77,6 +77,7 @@ The type of event.
 | RC_RUNTIME_EVENT_ACHIEVEMENT_TRIGGERED | The requirements for the achievement have been met. |
 | RC_RUNTIME_EVENT_ACHIEVEMENT_PRIMED² | All non-trigger conditions on a challenge achievement have been met indicating the challenge has begun. A challenge indicator should be shown by the client |
 | RC_RUNTIME_EVENT_ACHIEVEMENT_UNPRIMED² | A challenge achievement is no longer about to trigger. The challenge indicator for the achievement should no longer be shown by the client |
+| RC_RUNTIME_EVENT_ACHIEVEMENT_PROGRESS_UPDATED | Progress has been made towards a measured achievement. An indicator should be shown for 2 seconds containing the achievement icon and progress. No event will be raised to hide the indicator. |
 | RC_RUNTIME_EVENT_ACHIEVEMENT_ACTIVATED¹ | The achievement is applicable to trigger. Raised when transitioning from "waiting" or "paused" to "active". |
 | RC_RUNTIME_EVENT_ACHIEVEMENT_PAUSED¹ | The core condition or all alt conditions of the achievement are paused. |
 | RC_RUNTIME_EVENT_ACHIEVEMENT_RESET¹ | One or more reset conditions has caused all hit counts on the achievement to be reset. |
