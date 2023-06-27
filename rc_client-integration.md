@@ -86,6 +86,8 @@ void shutdown_retroachievements_client()
 
 At this point, you should be able to create and destroy an `rc_client_t` instance, but it's not doing anything yet.
 
+Note: To pass custom data to the `server_call_function`, `read_memory_function`, or any other callback, you can attach a single object the `rc_client_t` instance via [[rc_client_set_userdata]]. That can then be retrieved in the callback by calling [[rc_client_get_userdata]].
+
 ## Login
 
 The first thing we need to do is [log in the user](rc_client_begin_login_with_password). This will trigger the `server_call` callback to make a server request and validate a full end-to-end server interaction.
