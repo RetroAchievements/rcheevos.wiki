@@ -3,7 +3,7 @@ Sets whether unofficial achievements will be activated (off by default).
 ### Syntax
 
 ```c
-void rc_client_set_test_unofficial(
+void rc_client_set_unofficial_enabled(
     rc_client_t* client,
     int enabled
 );
@@ -29,4 +29,4 @@ Changing this setting while a game is loaded has no effect.
 
 ### See also
 
-[[rc_client_get_test_unofficial]]
+[[rc_client_get_unofficial_enabled]]
