@@ -84,6 +84,8 @@ If successful, [[rc_client_get_game_info]] will return information about the gam
 
 If the game could not be identified, [[rc_client_get_game_info]] will return a dummy game object containing the hash that did not resolve.
 
+Processing goes through [[rc_hash_generate_from_buffer]] or [[rc_hash_generate_from_file]], so it supports providing custom filesystem hooks via [[rc_hash_init_custom_filereader]] and [[rc_hash_init_custom_cdreader]].
+
 *Minimum version*: 11.0.0
 
 ### See also
@@ -95,3 +97,7 @@ If the game could not be identified, [[rc_client_get_game_info]] will return a d
 [[rc_client_get_game_info]]
 
 [[rc_client_unload_game]]
+
+[[rc_hash_init_custom_cdreader]]
+
+[[rc_hash_init_custom_filereader]]
