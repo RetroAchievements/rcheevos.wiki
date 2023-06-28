@@ -96,7 +96,7 @@ The category of the achievement.
 | RC_CLIENT_ACHIEVEMENT_CATEGORY_CORE | The achievement has been published and is eligible to be earned by players. |
 | RC_CLIENT_ACHIEVEMENT_CATEGORY_UNOFFICIAL | The achievement is not currently eligible to be earned by players. |
 
-Unofficial achievements are only activated is [[rc_client_set_test_unofficial]] was called to enable them.
+Unofficial achievements are only activated is [[rc_client_set_unofficial_enabled]] was called to enable them.
 
 `bucket`
 
