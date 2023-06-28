@@ -98,7 +98,7 @@ The `rc_client_t` instance created by this function must be released by calling 
 
 [[rc_client_set_spectator_mode_enabled]]
 
-[[rc_client_set_test_unofficial]]
+[[rc_client_set_unofficial_enabled]]
 
 [[rc_client_set_userdata]]
 
