@@ -52,7 +52,7 @@ The hash that resolved to the game.
 
 `badge_name`
 
-The unique identifier of the image that should be shown when loading or completing the game. See also [[rc_client_game_get_badge_url]].
+The unique identifier of the image that should be shown when loading or completing the game. See also [[rc_client_game_get_image_url]].
 
 ### Remarks
 
@@ -64,7 +64,7 @@ The unique identifier of the image that should be shown when loading or completi
 
 [[rc_client_begin_load_game]]
 
-[[rc_client_game_get_badge_url]]
+[[rc_client_game_get_image_url]]
 
 [[rc_client_get_achievement_info]]
 
