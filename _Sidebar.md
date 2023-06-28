@@ -2,6 +2,60 @@
 * [[rc_console_memory_regions]]
 * [[rc_console_name]]
 * [[rc_error_str]]
+
+## rc_client
+[Integration guide](rc_client-integration)
+#### client
+* [[rc_client_create]]
+* [[rc_client_destroy]]
+* [[rc_client_enable_logging]]
+* [[rc_client_get_encore_mode_enabled]]
+* [[rc_client_get_hardcore_enabled]]
+* [[rc_client_get_spectator_mode_enabled]]
+* [[rc_client_get_test_unofficial]]
+* [[rc_client_get_userdata]]
+* [[rc_client_set_encore_mode_enabled]]
+* [[rc_client_set_hardcore_enabled]]
+* [[rc_client_set_host]]
+* [[rc_client_set_spectator_mode_enabled]]
+* [[rc_client_set_test_unofficial]]
+* [[rc_client_set_userdata]]
+
+#### user
+* [[rc_client_begin_login_with_password]]
+* [[rc_client_begin_login_with_token]]
+* [[rc_client_get_user_info]]
+* [[rc_client_get_user_game_summary]]
+* [[rc_client_user_get_image_url]]
+
+#### game
+* [[rc_client_achievement_get_image_url]]
+* [[rc_client_begin_change_media]]
+* [[rc_client_begin_identify_and_load_game]]
+* [[rc_client_begin_load_game]]
+* [[rc_client_create_achievement_list]]
+* [[rc_client_create_leaderboard_list]]
+* [[rc_client_destroy_achievement_list]]
+* [[rc_client_destroy_leaderboard_list]]
+* [[rc_client_game_get_image_url]]
+* [[rc_client_get_achievement_info]]
+* [[rc_client_get_game_info]]
+* [[rc_client_get_leaderboard_info]]
+* [[rc_client_get_rich_presence_message]]
+* [[rc_client_unload_game]]
+
+#### processing
+* [[rc_client_deserialize_progress]]
+* [[rc_client_do_frame]]
+* [[rc_client_idle]]
+* [[rc_client_is_processing_required]]
+* [[rc_client_progress_size]]
+* [[rc_client_reset]]
+* [[rc_client_serialize_progress]]
+* [[rc_client_set_event_handler]]
+* [[rc_client_set_read_memory_function]]
+
+## rc_runtime
 * [[rc_runtime_activate_achievement]]
 * [[rc_runtime_activate_lboard]]
 * [[rc_runtime_activate_richpresence]]
