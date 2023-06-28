@@ -30,11 +30,7 @@ typedef struct rc_client_game_t {
   uint32_t console_id;
   const char* title;
   const char* hash;
-  char badge_name[16];
-
-  uint32_t num_achievements;
-  uint32_t num_leaderboards;
-  uint8_t has_rich_presence;
+  const char* badge_name;
 } rc_client_game_t;
 ```
 
@@ -57,18 +53,6 @@ The hash that resolved to the game.
 `badge_name`
 
 The unique identifier of the image that should be shown when loading or completing the game. See also [[rc_client_game_get_badge_url]].
-
-`num_achievements`
-
-The number of unfiltered achievements associated to the game.
-
-`num_leaderboards`
-
-The number of leaderboards associated to the game.
-
-`has_rich_presence`
-
-1 if the game has a rich presence script, 0 if not.
 
 ### Remarks
 
