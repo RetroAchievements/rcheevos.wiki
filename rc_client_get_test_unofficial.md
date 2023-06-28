@@ -3,7 +3,7 @@ Gets whether unofficial achievements will be activated (off by default).
 ### Syntax
 
 ```c
-int rc_client_get_test_unofficial(
+int rc_client_get_unofficial_enabled(
     rc_client_t* client
 );
 ```
@@ -24,4 +24,4 @@ The `rc_client_t` to modify.
 
 ### See also
 
-[[rc_client_set_test_unofficial]]
+[[rc_client_set_unofficial_enabled]]
