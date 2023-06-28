@@ -40,7 +40,8 @@ The function that will actually perform the logging. This allows the caller to i
 
 ```c
 void (*rc_client_message_callback_t )(
-    const char* message
+    const char* message,
+    const rc_client_t* client
 );
 ```
 
@@ -48,9 +49,11 @@ void (*rc_client_message_callback_t )(
 
 The message to write to the log.
 
-### Remarks
+`client`
 
-The `rc_client_t` instance created by this function must be released by calling [[rc_client_destroy]].
+The `rc_client_t` that generated the message.
+
+### Remarks
 
 *Minimum version*: 11.0.0
 
