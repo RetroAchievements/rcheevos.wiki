@@ -87,9 +87,9 @@ A unique identifier for the bucket.
 
 | id | label | description |
 | -- | ----- | ----------- |
+| RC_CLIENT_LEADERBOARD_BUCKET_ALL | All | All leaderboards. |
 | RC_CLIENT_LEADERBOARD_BUCKET_INACTIVE | Inactive | Leaderboards that are not currently being attempted. |
 | RC_CLIENT_LEADERBOARD_BUCKET_ACTIVE | Active | Leaderboards that are currently being attempted. |
-| RC_CLIENT_LEADERBOARD_BUCKET_ALL | All | All leaderboards. |
 | RC_CLIENT_LEADERBOARD_BUCKET_UNSUPPORTED | Unsupported | Leaderboards that cannot be earned due to incompatibility with the current client. |
 
 ### Remarks
