@@ -12,13 +12,13 @@
 * [[rc_client_get_encore_mode_enabled]]
 * [[rc_client_get_hardcore_enabled]]
 * [[rc_client_get_spectator_mode_enabled]]
-* [[rc_client_get_test_unofficial]]
+* [[rc_client_get_unofficial_enabled]]
 * [[rc_client_get_userdata]]
 * [[rc_client_set_encore_mode_enabled]]
 * [[rc_client_set_hardcore_enabled]]
 * [[rc_client_set_host]]
 * [[rc_client_set_spectator_mode_enabled]]
-* [[rc_client_set_test_unofficial]]
+* [[rc_client_set_unofficial_enabled]]
 * [[rc_client_set_userdata]]
 
 #### user
