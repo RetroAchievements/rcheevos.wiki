@@ -3,7 +3,7 @@ Gets the URL for a game's badge image.
 ### Syntax
 
 ```c
-int rc_client_game_get_badge_url(
+int rc_client_game_get_image_url(
     const rc_client_game_t* game,
     char buffer[],
     size_t buffer_size
