@@ -30,6 +30,9 @@ typedef struct rc_client_user_game_summary_t
   uint32_t num_unofficial_achievements;
   uint32_t num_unlocked_achievements;
   uint32_t num_unsupported_achievements;
+
+  uint32_t points_core;
+  uint32_t points_unlocked;
 } rc_client_user_game_summary_t;
 ```
 
@@ -52,6 +55,18 @@ This value may be non-zero even if [[rc_client_set_encore_mode_enabled]] was cal
 `num_unsupported_achievements`
 
 The number of achievements that were disabled due to syntax not supported by this version of the client or because of failed attempts to read memory.
+
+`num_unsupported_achievements`
+
+The number of achievements that were disabled due to syntax not supported by this version of the client or because of failed attempts to read memory.
+
+`points_core`
+
+The number of points associated to core achievements in the game's set.
+
+`points_unlocked`
+
+The number of points associated to core achievements the user has unlocked.
 
 ### Remarks
 
