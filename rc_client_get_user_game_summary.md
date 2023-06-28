@@ -44,7 +44,7 @@ The number of core achievements in the game's set.
 
 The number of unofficial achievements in the game's set.
 
-This value may be non-zero even if [[rc_client_set_test_unofficial]] was not called. In that case, the unofficial achievements still exist, but won't be active.
+This value may be non-zero even if [[rc_client_set_unofficial_enabled]] was not called. In that case, the unofficial achievements still exist, but won't be active.
 
 `num_unlocked_achievements`
 
