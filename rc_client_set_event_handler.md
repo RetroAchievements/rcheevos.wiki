@@ -25,13 +25,18 @@ Function to call when various events happen during processing.
 
 ```c
 void (*rc_client_event_handler_t)(
-    const rc_client_event_t* event
+    const rc_client_event_t* event,
+    rc_client_t* client
 );
 ```
 
 `event`
 
 Information about the event that occurred.
+
+`client`
+
+The `rc_client_t` that spawned the event.
 
 -----
 
@@ -47,7 +52,6 @@ typedef struct rc_client_event_t
   rc_client_leaderboard_tracker_t* leaderboard_tracker;
   rc_client_server_error_t* server_error;
 
-  rc_client_t* client;
 } rc_client_event_t;
 ```
 
@@ -71,10 +75,6 @@ The leaderboard tracker associated to the event (for leaderboard tracker events)
 
 Additional information about the error.
 
-`client`
-
-The `rc_client_t` that spawned the event.
-
 -----
 
 #### RC_CLIENT_EVENT_ACHIEVEMENT_TRIGGERED
@@ -97,7 +97,7 @@ Only one progress indicator should be shown at a time. If a progress indicator i
 
 #### RC_CLIENT_EVENT_GAME_COMPLETED
 
-All achievements for the game have been earned. The handler should notify the player that the game was completed (softcore) or mastered (hardcore), preferably with the user's name for screenshot purposes, and the user's total playtime.
+All achievements for the game have been earned. The handler should notify the player that the game was completed (softcore) or mastered (hardcore), preferably with the user's display name for screenshot purposes, and the user's total playtime.
 
 #### RC_CLIENT_EVENT_LEADERBOARD_STARTED
 
