@@ -747,6 +747,36 @@ int restore_retroachievements_state(FILE* file)
 }
 ```
 
+## Handling multiple media
+
+Some systems support games that span multiple discs/disks. When switching, it is important to validate the additional media as well.
+
+```c
+static void media_changed_callback(int result, const char* error_message, rc_client_t* client)
+{
+  // on success, do nothing
+  if (result == RC_OK)
+    return;
+
+  if (result == RC_HARDCORE_DISABLED)
+  {
+    show_message("Hardcore disabled. Unrecognized media inserted.");
+  }
+  else
+  {
+    if (!error_message)
+      error_message = rc_error_str(result);
+
+    show_message("RetroAchievements media change failed: %s", error_message);
+  }
+}
+
+void media_changed(const char* new_media_path)
+{
+  rc_client_begin_change_media(g_client, new_media_path, NULL, 0, media_changed_callback);
+}
+```
+
 ## Enabling hardcore
 
 Now that all the basic functionality is in place, it's time to support hardcore.
