@@ -1,3 +1,5 @@
+_**NOTE: This functionality is currently unreleased and may change. Use at your own risk.**_
+
 This page should help guide you through integrating the RetroAchievements runtime into an emulator. It's not meant to provide a 100% solution.
 
 If you're working on a system that is not yet supported by RetroAchievements, you'll need to [integrate with the toolkit](https://github.com/RetroAchievements/RAInterface/wiki/Creating-a-new-emulator), not just the runtime. The toolkit provides the additional functionality necessary to create achievements, but is currently Windows-only.
@@ -55,7 +57,7 @@ static void server_call(const rc_api_request_t* request,
 }
 
 // Write log messages to the console
-static void log_message(const char* message)
+static void log_message(const char* message, const rc_client_t* client)
 {
   printf("%s\n", message);
 }
@@ -320,7 +322,7 @@ Now that we can see the achievement information, let's start processing them.
 First, we need to [register an event handler](rc_client_set_event_handler) with the client. The easiest place to do that is in the constructor code we wrote earlier. The event handler will just log the event for now.
 
 ```c
-static void event_handler(const rc_client_event_t* event)
+static void event_handler(const rc_client_event_t* event, rc_client_t* client)
 {
   printf("Event! (%d)\n", event->type);
 }
@@ -396,7 +398,7 @@ static void achievement_triggered(const rc_client_achievement_t* achievement)
   play_sound("unlock.wav");
 }
 
-static void event_handler(const rc_client_event_t* event)
+static void event_handler(const rc_client_event_t* event, rc_client_t* client)
 {
   switch (event->type)
   {
@@ -449,7 +451,7 @@ static void leaderboard_submitted(const rc_client_leaderboard_t* leaderboard)
   show_message("Submitted %s for %s", leaderboard->tracker_value, leaderboard->title);
 }
 
-static void event_handler(const rc_client_event_t* event)
+static void event_handler(const rc_client_event_t* event, rc_client_t* client)
 {
   switch (event->type)
   {
@@ -502,7 +504,7 @@ static void leaderboard_tracker_hide(const rc_client_leaderboard_tracker_t* trac
   destroy_tracker(tracker->id);
 }
 
-static void event_handler(const rc_client_event_t* event)
+static void event_handler(const rc_client_event_t* event, rc_client_t* client)
 {
   switch (event->type)
   {
@@ -559,7 +561,7 @@ static void challenge_indicator_hide(const rc_client_achievement_t* achievement)
   destroy_challenge_indicator(achievement->id);
 }
 
-static void event_handler(const rc_client_event_t* event)
+static void event_handler(const rc_client_event_t* event, rc_client_t* client)
 {
   switch (event->type)
   {
@@ -613,7 +615,7 @@ static void progress_indicator_show(const rc_client_achievement_t* achievement)
   update_progress_indicator(image_data, achievement->measured_progress);
 }
 
-static void event_handler(const rc_client_event_t* event)
+static void event_handler(const rc_client_event_t* event, rc_client_t* client)
 {
   switch (event->type)
   {
@@ -674,7 +676,7 @@ static void game_mastered()
   play_sound("mastery.wav");
 }
 
-static void event_handler(const rc_client_event_t* event)
+static void event_handler(const rc_client_event_t* event, rc_client_t* client)
 {
   switch (event->type)
   {
@@ -796,7 +798,7 @@ To allow those functions in your emulator, you need to provide some way for the 
 To change the hardcore state, call [[rc_client_set_hardcore_enabled]]. When hardcore is enabled, the runtime will raise a `RC_CLIENT_EVENT_RESET` event requesting the emulator reset itself. The runtime will be disabled until [[rc_client_reset]] is called.
 
 ```c
-static void event_handler(const rc_client_event_t* event)
+static void event_handler(const rc_client_event_t* event, rc_client_t* client)
 {
   switch (event->type)
   {
@@ -829,7 +831,7 @@ static void server_error(const rc_client_server_error_t* error)
   show_message(buffer);
 }
 
-static void event_handler(const rc_client_event_t* event)
+static void event_handler(const rc_client_event_t* event, rc_client_t* client)
 {
   switch (event->type)
   {
