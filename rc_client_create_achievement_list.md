@@ -31,6 +31,12 @@ How the achievements should be grouped within the list.
 | RC_CLIENT_ACHIEVEMENT_LIST_GROUPING_LOCK_STATE | Separates achievements into Locked, Unofficial, Unsupported, and Unlocked buckets. |
 | RC_CLIENT_ACHIEVEMENT_LIST_GROUPING_PROGRESS | Separates achievements into Active Challenges, Recently Unlocked, Almost There, Locked, Unofficial, Unsupported, and Unlocked buckets. |
 
+### Return value
+
+Pointer to a `rc_client_achievement_list_t` object containing the achievements for the game, grouped as requested.
+
+It must be released by calling [[rc_client_destroy_achievement_list]].
+
 -----
 
 ### rc_client_achievement_list_t
@@ -99,6 +105,8 @@ A unique identifier for the bucket.
 ### Remarks
 
 The `rc_client_achievement_list_t` instance created by this function must be released by calling [[rc_client_destroy_achievement_list]].
+
+The individual achievements in the list are owned by the loaded game and will be valid as long as the game remains loaded. They are the same pointers returned by [[rc_client_get_achievement_info]]. Most of the data in each achievement will be updated dynamically. See [rc_client_get_achievement_info](rc_client_get_achievement_info#remarks) for fields that are only updated on demand.
 
 *Minimum version*: 11.0.0
 
