@@ -26,14 +26,15 @@ static uint32_t read_memory(uint32_t address, uint8_t* buffer, uint32_t num_byte
 // This is the callback function for the asynchronous HTTP call (which is not provided in this example)
 static void http_callback(int status_code, const char* content, size_t content_size, void* userdata)
 {
-  // Get the rc_client callback and call it
-  async_callback_data* async_data = (async_callback_data*)userdata;
+  // Prepare a data object to pass the HTTP response to the callback
   rc_api_server_response_t server_response;
   memset(&server_response, 0, sizeof(server_response));
   server_response.body = content;
   server_response.body_length = content_size;
   server_response.http_status_code = status_code;
 
+  // Get the rc_client callback and call it
+  async_callback_data* async_data = (async_callback_data*)userdata;
   async_data->callback(&server_response, async_data->callback_data);
 
   // Release the captured rc_client callback data
