@@ -52,25 +52,22 @@ The `rc_client_t` that spawned the request.
 
 -----
 
-### rc_client_server_call_t
+### rc_client_server_callback_t
 
 ```c
 void (*rc_client_server_callback_t)(
-    const char* server_response_body,
-    int http_status_code,
+    const rc_api_server_response_t* server_response,
     void* callback_data
 );
 ```
 
-`server_response_body`
+`server_response`
 
-The response from the server (normally JSON).
+The response from the server (normally JSON). Includes the body, length, and HTTP status code.
 
-`http_status_code`
+The `server_response` object may be a stack variable. It only has to live through the call to the callback.
 
-The HTTP status code from the response (i.e. 200=OK, 403=Unauthorized)
-
-If the response fails (i.e. timeout), it is acceptable to pass NULL for `server_response_body` and 0 for `http_status_code`. Regardless of the server call outcome, the callback must be called.
+If the response fails (i.e. timeout), it is acceptable to pass NULL for `server_response.body` and 0 for `server_response.body_length` and `server_response.http_status_code`. Regardless of the server call outcome, the callback must be called.
 
 `callback_data`
 
