@@ -8,7 +8,7 @@ rc_client_async_handle_t* rc_client_begin_login_with_token(
     const char* username,
     const char* token,
     rc_client_callback_t callback,
-    void* callback_data
+    void* callback_userdata
 );
 ```
 
@@ -30,7 +30,7 @@ A token captured from a previous login.
 
 Function to call when the login process completes.
 
-`callback_data`
+`callback_userdata`
 
 Additional information to pass to the `callback` function.
 
