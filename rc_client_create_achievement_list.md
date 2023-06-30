@@ -68,7 +68,7 @@ typedef struct rc_client_achievement_bucket_t {
 
   const char* label;
   uint32_t subset_id;
-  uint8_t id;
+  uint8_t bucket_type;
 } rc_client_achievement_bucket_t;
 ```
 
@@ -88,7 +88,7 @@ A label for the bucket. This is automatically generated and always in English. I
 
 A unique identifier for a subset prefix. If `0`, no prefix should be used.
 
-`id`
+`bucket_type`
 
 A unique identifier for the bucket.
 
