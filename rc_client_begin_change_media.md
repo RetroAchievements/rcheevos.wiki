@@ -3,12 +3,13 @@ Switches the loaded media for the active game.
 ### Syntax
 
 ```c
-void rc_client_begin_change_media(
+rc_client_async_handle_t* rc_client_begin_change_media(
     rc_client_t* client,
     const char* file_path,
     const uint8_t* data,
     size_t data_size,
-    rc_client_callback_t callback
+    rc_client_callback_t callback,
+    void* callback_data
 );
 ```
 
@@ -35,6 +36,14 @@ The number of bytes pointed to by `data`.
 `callback`
 
 Function to call when the game load process completes.
+
+`callback_data`
+
+Additional information to pass to the `callback` function.
+
+### Returns
+
+Pointer to an `rc_client_async_handle_t` that can be passed to [[rc_client_abort_async]] to cancel the change media request. The `rc_client_async_handle_t` is invalid after `callback` has been called.
 
 -----
 
