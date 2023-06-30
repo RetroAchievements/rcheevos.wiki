@@ -9,7 +9,7 @@ rc_client_async_handle_t* rc_client_begin_change_media(
     const uint8_t* data,
     size_t data_size,
     rc_client_callback_t callback,
-    void* callback_data
+    void* callback_userdata
 );
 ```
 
@@ -37,7 +37,7 @@ The number of bytes pointed to by `data`.
 
 Function to call when the game load process completes.
 
-`callback_data`
+`callback_userdata`
 
 Additional information to pass to the `callback` function.
 
