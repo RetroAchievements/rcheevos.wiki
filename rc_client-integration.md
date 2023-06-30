@@ -102,7 +102,7 @@ Note: To pass custom data to the `server_call_function`, `read_memory_function`,
 The first thing we need to do is [log in the user](rc_client_begin_login_with_password). This will trigger the `server_call` callback to make a server request and validate a full end-to-end server interaction.
 
 ```c
-static void login_callback(int result, const char* error_message, rc_client_t* client)
+static void login_callback(int result, const char* error_message, rc_client_t* client, void* userdata)
 {
   // If not successful, just report the error and bail.
   if (result != RC_OK)
@@ -123,7 +123,7 @@ void login_retroachievements_user(const char* username, const char* password)
 {
   // This will generate an HTTP payload and call the server_call chain above.
   // Eventually, login_callback will be called to let us know if the login was successful.
-  rc_client_begin_login_with_password(g_client, username, password, login_callback);
+  rc_client_begin_login_with_password(g_client, username, password, login_callback, NULL);
 }
 
 void login_remembered_retroachievements_user(const char* username, const char* token)
@@ -131,7 +131,7 @@ void login_remembered_retroachievements_user(const char* username, const char* t
   // This is exactly the same functionality as rc_client_begin_login_with_password, but
   // uses the token captured from the first login instead of a password.
   // Note that it uses the same callback.
-  rc_client_begin_login_with_token(g_client, username, token, login_callback);
+  rc_client_begin_login_with_token(g_client, username, token, login_callback, NULL);
 }
 ```
 It's up to you how you want to show the user's information on successful login. Here are some examples:
@@ -153,7 +153,7 @@ PCSX2 does not announce the user login.
 Now that we have working server communication, we're ready to [start a game session](rc_client_begin_identify_and_load_game). Much like login, this process is asynchronous and will involve communicating with the server.
 
 ```c
-static void load_game_callback(int result, const char* error_message, rc_client_t* client)
+static void load_game_callback(int result, const char* error_message, rc_client_t* client, void* userdata)
 {
   if (result != RC_OK)
   {
@@ -173,7 +173,7 @@ void load_game(const uint8_t* rom, size_t rom_size)
   // for the user. By the time load_game_callback is called, the achievements for the game are
   // ready to be processed (unless an error occurs, like not being able to identify the game).
   rc_client_begin_identify_and_load_game(g_client, RC_CONSOLE_SUPER_NINTENDO, 
-      NULL, rom, rom_size, load_game_callback);
+      NULL, rom, rom_size, load_game_callback, NULL);
 }
 
 void load_game_from_file(const char* path)
@@ -182,7 +182,7 @@ void load_game_from_file(const char* path)
   // the system associated to the game from the filename and contents of the file. If the
   // console is known, it's always preferred to pass it in.
   rc_client_begin_identify_and_load_game(g_client, RC_CONSOLE_UNKNOWN, 
-      path, NULL, 0, load_game_callback);
+      path, NULL, 0, load_game_callback, NULL);
 }
 ```
 
@@ -761,7 +761,7 @@ int restore_retroachievements_state(FILE* file)
 Some systems support games that span multiple discs/disks. When switching, it is important to validate the additional media as well.
 
 ```c
-static void media_changed_callback(int result, const char* error_message, rc_client_t* client)
+static void media_changed_callback(int result, const char* error_message, rc_client_t* client, void* userdata)
 {
   // on success, do nothing
   if (result == RC_OK)
@@ -782,7 +782,7 @@ static void media_changed_callback(int result, const char* error_message, rc_cli
 
 void media_changed(const char* new_media_path)
 {
-  rc_client_begin_change_media(g_client, new_media_path, NULL, 0, media_changed_callback);
+  rc_client_begin_change_media(g_client, new_media_path, NULL, 0, media_changed_callback, NULL);
 }
 ```
 
