@@ -70,9 +70,69 @@ Pointer to a `rc_client_leaderboard_entry_list_t` object containing the requeste
 
 It must be released by calling [[rc_client_destroy_leaderboard_entry_list]].
 
+Will be NULL if an error occurred.
+
 `client`
 
 The `rc_client_t` that was handling the load game attempt.
+
+-----
+
+### rc_client_leaderboard_entry_list_t
+
+```c
+typedef struct rc_client_leaderboard_entry_list_t {
+  rc_client_leaderboard_entry_t* entries;
+  uint32_t num_entries;
+  int32_t user_index;
+} rc_client_achievement_list_t;
+```
+
+`entries`
+
+An array of leaderboard entries.
+
+`num_entries`
+
+The number of entries in the `entries` array.
+
+`user_index`
+
+The index within `entries` for the logged in user. `-1` if there if the logged in user doesn't appear in the list, or there is no logged in user.
+
+-----
+
+### rc_client_leaderboard_entry_t
+
+```c
+typedef struct rc_client_leaderboard_entry_t {
+  const char* user;
+  char display[24];
+  time_t submitted;
+  uint32_t rank;
+  uint32_t index;
+} rc_client_leaderboard_entry_t;
+```
+
+`user`
+
+The display name of the user associated to the entry.
+
+`display`
+
+The formatted value.
+
+`submitted`
+
+When the entry was submitted.
+
+`rank`
+
+The rank of the entry (may be shared if multiple entries have the same value).
+
+`index`
+
+The index of the value (will not be shared if multiple entries have the same value).
 
 ### Remarks
 
