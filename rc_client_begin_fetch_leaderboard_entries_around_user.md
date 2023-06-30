@@ -1,4 +1,4 @@
-Fetches a list of leaderboard entries from the server.
+Fetches a list of leaderboard entries from the server centered around the logged in user.
 
 ### Syntax
 
@@ -74,7 +74,7 @@ The `rc_client_t` that was handling the load game attempt.
 
 The `rc_client_leaderboard_list_t` instance created by this function must be released by calling [[rc_client_destroy_leaderboard_entry_list]].
 
-The user's entry should be centered in the returned list unless the user is very near the top or bottom of the list.
+The user's entry should be centered in the returned list unless the user is very near the top or bottom of the list. If 10 entries are requested, the user should be the fifth entry unless they are in the top five or bottom five users for the leaderboard.
 
 *Minimum version*: 11.0.0
 
