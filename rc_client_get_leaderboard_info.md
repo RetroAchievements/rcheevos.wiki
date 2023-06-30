@@ -25,7 +25,7 @@ A pointer to the leaderboard information, or NULL if not found.
 
 -----
 
-### rc_client_achievement_t
+### rc_client_leaderboard_t 
 
 ```c
 typedef struct rc_client_leaderboard_t {
@@ -75,6 +75,6 @@ Indicates whether lower scores/times are better.
 
 ### See also
 
-[[rc_client_get_achievement_info]]
+[[rc_client_get_leaderboard_info]]
 
 [[rc_client_get_game_info]]
