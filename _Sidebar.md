@@ -6,6 +6,7 @@
 ## rc_client
 [Integration guide](rc_client-integration)
 #### client
+* [[rc_client_abort_async]]
 * [[rc_client_create]]
 * [[rc_client_destroy]]
 * [[rc_client_enable_logging]]
