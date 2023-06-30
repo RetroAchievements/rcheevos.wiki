@@ -3,12 +3,13 @@ Fetches a list of leaderboard entries from the server.
 ### Syntax
 
 ```c
-void rc_client_begin_fetch_leaderboard_entries(
+rc_client_async_handle_t* rc_client_begin_fetch_leaderboard_entries(
     rc_client_t* client,
     uint32_t leaderboard_id,
     uint32_t first_entry, 
     uint32_t count,
-    rc_client_fetch_leaderboard_entries_callback_t callback
+    rc_client_fetch_leaderboard_entries_callback_t callback,
+    void* callback_userdata
 );
 ```
 
@@ -33,6 +34,14 @@ The number of entries to retrieve.
 `callback`
 
 Function to call when the list is available.
+
+`callback_userdata`
+
+Additional information to pass to the `callback` function.
+
+### Returns
+
+Pointer to an `rc_client_async_handle_t` that can be passed to [[rc_client_abort_async]] to cancel the leaderboard query request. The `rc_client_async_handle_t` is invalid after `callback` has been called.
 
 -----
 
