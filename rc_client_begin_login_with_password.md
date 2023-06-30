@@ -3,11 +3,12 @@ Starts the login process for a user.
 ### Syntax
 
 ```c
-void rc_client_begin_login_with_password(
+rc_client_async_handle_t* rc_client_begin_login_with_password(
     rc_client_t* client,
     const char* username,
     const char* password,
-    rc_client_callback_t callback
+    rc_client_callback_t callback,
+    void* callback_data
 );
 ```
 
@@ -28,6 +29,14 @@ The user's password.
 `callback`
 
 Function to call when the login process completes.
+
+`callback_data`
+
+Additional information to pass to the `callback` function.
+
+### Returns
+
+Pointer to an `rc_client_async_handle_t` that can be passed to [[rc_client_abort_async]] to cancel the login request. The `rc_client_async_handle_t` is invalid after `callback` has been called.
 
 -----
 
