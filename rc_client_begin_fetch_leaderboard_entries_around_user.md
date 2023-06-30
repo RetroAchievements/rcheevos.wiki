@@ -35,7 +35,7 @@ See [[rc_client_begin_fetch_leaderboard_entries]] for information about the data
 
 The `rc_client_leaderboard_list_t` instance created by this function must be released by calling [[rc_client_destroy_leaderboard_entry_list]].
 
-The user's entry should be centered in the returned list unless the user is very near the top or bottom of the list. If 10 entries are requested, the user should be the fifth entry unless they are in the top four or bottom five users for the leaderboard.
+The user's entry should be centered in the returned list unless the user is very near the top or bottom of the list. If 10 entries are requested, the user should be the fifth entry unless they are in the top four or bottom five users for the leaderboard. If the user isn't in the list at all, the top N entries will be returned.
 
 *Minimum version*: 11.0.0
 
