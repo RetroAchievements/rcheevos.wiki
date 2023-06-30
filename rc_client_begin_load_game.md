@@ -3,10 +3,11 @@ Starts loading a game from a previously generated hash.
 ### Syntax
 
 ```c
-void rc_client_begin_load_game(
+rc_client_async_handle_t* rc_client_begin_load_game(
     rc_client_t* client,
     const char* hash,
-    rc_client_callback_t callback
+    rc_client_callback_t callback,
+    void* callback_userdata
 );
 ```
 
@@ -23,6 +24,14 @@ The RetroAchievements hash that identifies the game to be loaded.
 `callback`
 
 Function to call when the game load process completes.
+
+`callback_userdata`
+
+Additional information to pass to the `callback` function.
+
+### Returns
+
+Pointer to an `rc_client_async_handle_t` that can be passed to [[rc_client_abort_async]] to cancel the load game request. The `rc_client_async_handle_t` is invalid after `callback` has been called.
 
 -----
 
