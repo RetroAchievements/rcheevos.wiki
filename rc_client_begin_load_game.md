@@ -41,7 +41,8 @@ Pointer to an `rc_client_async_handle_t` that can be passed to [[rc_client_abort
 void (*rc_client_callback_t)(
     int result,
     const char* error_message,
-    rc_client_t* client
+    rc_client_t* client,
+    void* userdata
 );
 ```
 
@@ -67,6 +68,10 @@ NULL on success, or a message related to a non-successful result.
 `client`
 
 The `rc_client_t` that was handling the load game attempt.
+
+`userdata`
+
+A client provided pointer passed to the begin function as `callback_userdata`.
 
 ### Remarks
 
