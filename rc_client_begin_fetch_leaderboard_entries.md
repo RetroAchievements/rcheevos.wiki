@@ -36,7 +36,7 @@ Function to call when the list is available.
 
 -----
 
-### rc_client_callback_t
+### rc_client_fetch_leaderboard_entries_callback_t 
 
 ```c
 void (*rc_client_fetch_leaderboard_entries_callback_t)(
@@ -53,7 +53,7 @@ RC_OK on success, or an error code indicating the failure.
 
 | result | problem |
 | ------ | ------- |
-| RC_OK | Game was successfully loaded. |
+| RC_OK | Leaderboard entries were successfully retrieved. |
 | RC_INVALID_STATE | Generic failure. See `error_message` for details. |
 | RC_INVALID_JSON | Server response could not be processed. |
 | RC_MISSING_VALUE | Server response was not complete. |
