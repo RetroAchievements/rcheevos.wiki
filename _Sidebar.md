@@ -31,17 +31,21 @@
 #### game
 * [[rc_client_achievement_get_image_url]]
 * [[rc_client_begin_change_media]]
+* [[rc_client_begin_fetch_leaderboard_entries]]
+* [[rc_client_begin_fetch_leaderboard_entries_around_user]]
 * [[rc_client_begin_identify_and_load_game]]
 * [[rc_client_begin_load_game]]
 * [[rc_client_create_achievement_list]]
 * [[rc_client_create_leaderboard_list]]
 * [[rc_client_destroy_achievement_list]]
+* [[rc_client_destroy_leaderboard_entry_list]]
 * [[rc_client_destroy_leaderboard_list]]
 * [[rc_client_game_get_image_url]]
 * [[rc_client_get_achievement_info]]
 * [[rc_client_get_game_info]]
 * [[rc_client_get_leaderboard_info]]
 * [[rc_client_get_rich_presence_message]]
+* [[rc_client_leaderboard_entry_get_user_image_url]]
 * [[rc_client_unload_game]]
 
 #### processing
