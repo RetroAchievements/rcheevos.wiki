@@ -91,7 +91,7 @@ The `rc_client_t` that was handling the load game attempt.
 
 If successful, [[rc_client_get_game_info]] will return information about the game.
 
-If the game could not be identified, [[rc_client_get_game_info]] will return a dummy game object containing the hash that did not resolve.
+If the game could not be identified, [[rc_client_get_game_info]] will return a dummy game object containing the hash that did not resolve. It's `id` will be 0.
 
 Processing goes through [[rc_hash_generate_from_buffer]] or [[rc_hash_generate_from_file]], so it supports providing custom filesystem hooks via [[rc_hash_init_custom_filereader]] and [[rc_hash_init_custom_cdreader]].
 
