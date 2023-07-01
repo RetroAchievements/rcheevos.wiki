@@ -27,6 +27,7 @@
 * [[rc_client_begin_login_with_token]]
 * [[rc_client_get_user_info]]
 * [[rc_client_get_user_game_summary]]
+* [[rc_client_logout]]
 * [[rc_client_user_get_image_url]]
 
 #### game
