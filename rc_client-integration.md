@@ -715,7 +715,9 @@ When the emulator is reset, the runtime should be as well. Just call [[rc_client
 
 ## Managing save states
 
-Whenever a save state is created, the runtime state should be included. Similarly, when a save state is loaded, the runtime state should be restored. 
+Whenever a save state is created, the runtime state should be included. Similarly, when a save state is loaded, the runtime state should be restored.
+
+When loading a save state that does not have runtime state information, [[rc_client_deserialize_progress]] should be called with NULL to reset the runtime state.
 
 This implementation is focused on save states written to disk, but you should also capture and restore the runtime state when making internal save states (such as for rewind or network synchronization).
 
@@ -737,21 +739,29 @@ int restore_retroachievements_state(FILE* file)
 {
   char marker[4];
   uint32_t buffer_size;
-  uint8_t* buffer;
+  uint8_t* buffer = NULL;
   int result = 0;
    
-  if (fread(marker, 1, 4, file) != 4 || memcmp(marker, "RCHV") != 0)
-    return 0;
+  if (fread(marker, 1, 4, file) == 4 && memcmp(marker, "RCHV") == 0) {
+    // found achievement data marker
+    if (fread(&buffer_size, 1, sizeof(buffer_size), file) == sizeof(buffer_size)) {
+      // allocate buffer
+      buffer = (uint8_t*)malloc(buffer_size);
+      if (buffer) {
+        if (fread(buffer, 1, buffer_size, file) != buffer_size) {
+          // failed to fill buffer, discard buffer
+          free(buffer);
+          buffer = NULL;
+        }
+      }
+    }
+  }      
 
-  if (!fread(&buffer_size, 1, sizeof(buffer_size), file) != sizeof(buffer_size))
-    return 0;
+  result = (rc_client_deserialize_progress(g_client, buffer) == RC_OK) ? 1 : 0;
 
-  buffer = (uint8_t*)malloc(buffer_size);
-  if (fread(buffer, 1, buffer_size, file) == buffer_size) {
-    if (rc_client_deserialize_progress(g_client, buffer) == RC_OK)
-      result = 1;
-  }
-  free(buffer);
+  if (buffer)
+    free(buffer);
+
   return result;
 }
 ```
