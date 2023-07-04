@@ -286,7 +286,7 @@ void show_achievements_menu()
          char achievement_badge[64];
          snprintf("ach_%s%s.png", achievement->badge_name, 
                   (state == RC_CLIENT_ACHIEVEMENT_STATE_UNLOCKED) ? "" : "_lock");
-         image_data = download_and_cache_image(game_badge, url);
+         image_data = download_and_cache_image(achievement_badge, url);
       } 
 
       // Determine the "progress" of the achievement. This can also be used to show
@@ -396,7 +396,7 @@ static void achievement_triggered(const rc_client_achievement_t* achievement)
      // Generate a local filename to store the downloaded image.
      char achievement_badge[64];
      snprintf("ach_%s.png", achievement->badge_name);
-     image_data = download_and_cache_image(game_badge, url);
+     image_data = download_and_cache_image(achievement_badge, url);
   }
 
   show_popup_message(image_data, "Achievement Unlocked", achievement->title);
@@ -555,7 +555,7 @@ static void challenge_indicator_show(const rc_client_achievement_t* achievement)
      // Generate a local filename to store the downloaded image.
      char achievement_badge[64];
      snprintf("ach_%s.png", achievement->badge_name);
-     image_data = download_and_cache_image(game_badge, url);
+     image_data = download_and_cache_image(achievement_badge, url);
   }
 
   // Multiple challenge indicators may be shown, but only one per achievement, so key the list on the achievement ID
@@ -613,7 +613,7 @@ static void progress_indicator_show(const rc_client_achievement_t* achievement)
      // Generate a local filename to store the downloaded image.
      char achievement_badge[64];
      snprintf("ach_%s_lock.png", achievement->badge_name);
-     image_data = download_and_cache_image(game_badge, url);
+     image_data = download_and_cache_image(achievement_badge, url);
   }
 
   // Only one progress indicator may be shown at any given time. If a progress indicator is already on screen,
