@@ -1,5 +1,3 @@
-_**NOTE: This functionality is currently unreleased and may change. Use at your own risk.**_
-
 This page should help guide you through integrating the RetroAchievements runtime into an emulator. It's not meant to provide a 100% solution.
 
 If you're working on a system that is not yet supported by RetroAchievements, you'll need to [integrate with the toolkit](https://github.com/RetroAchievements/RAInterface/wiki/Creating-a-new-emulator), not just the runtime. The toolkit provides the additional functionality necessary to create achievements, but is currently Windows-only.
