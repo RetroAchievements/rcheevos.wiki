@@ -67,7 +67,7 @@ static void log_message(const char* message, const rc_client_t* client)
   printf("%s\n", message);
 }
 
-void initialize_retroachievements_client()
+void initialize_retroachievements_client(void)
 {
   // Create the client instance (using a global variable simplifies this example)
   g_client = rc_client_create(read_memory, server_call);
@@ -80,7 +80,7 @@ void initialize_retroachievements_client()
   rc_client_set_hardcore_enabled(g_client, 0);
 }
 
-void shutdown_retroachievements_client()
+void shutdown_retroachievements_client(void)
 {
   if (g_client)
   {
@@ -253,7 +253,7 @@ Here are some examples of game placards:
 After getting the game loaded, the next thing you should do is show the achievement list.
 
 ```c
-void show_achievements_menu()
+void show_achievements_menu(void)
 {
   char url[128];
   const char* progress;
@@ -332,7 +332,7 @@ static void event_handler(const rc_client_event_t* event, rc_client_t* client)
   printf("Event! (%d)\n", event->type);
 }
 
-void initialize_retroachievements_client()
+void initialize_retroachievements_client(void)
 {
   g_client = rc_client_create(read_memory, server_call);
 
@@ -600,8 +600,10 @@ Here are some examples of challenge indicators:
 
 The next widget is the progress indicator. It normally appears as a small popup with the locked achievement icon and the progress text.
 
+Only one progress indicator should be shown at a time. The runtime will raise events whenever a measured achievement gains progress. If multiple achievements gain progress in the same frame, only the closest to completion will raise an event.
+
 ```c
-static void progress_indicator_show(const rc_client_achievement_t* achievement)
+static void progress_indicator_update(const rc_client_achievement_t* achievement)
 {
   char url[128];
   async_image_data* image_data = NULL;
@@ -614,10 +616,22 @@ static void progress_indicator_show(const rc_client_achievement_t* achievement)
      image_data = download_and_cache_image(achievement_badge, url);
   }
 
-  // Only one progress indicator may be shown at any given time. If a progress indicator is already on screen,
-  // just update it and reset the timer. After two seconds, the progress indicator should be hidden. The runtime
-  // only sends a RC_CLIENT_EVENT_ACHIEVEMENT_PROGRESS_INDICATOR_SHOW event. There's no corresponding HIDE event.
+  // The UPDATE event assumes the indicator is already visible, and just asks us to update the image/text.
   update_progress_indicator(image_data, achievement->measured_progress);
+}
+
+static void progress_indicator_show(const rc_client_achievement_t* achievement)
+{
+  // The SHOW event tells us the indicator was not visible, but should be now.
+  // To reduce duplicate code, we just update the non-visible indicator, then show it.
+  progress_indicator_update(achievement);
+  show_progress_indicator();
+}
+
+static void progress_indicator_hide(void)
+{
+  // The HIDE event indicates the indicator should no longer be visible.
+  hide_progress_indicator();
 }
 
 static void event_handler(const rc_client_event_t* event, rc_client_t* client)
@@ -627,6 +641,12 @@ static void event_handler(const rc_client_event_t* event, rc_client_t* client)
     // ...
     case RC_CLIENT_EVENT_ACHIEVEMENT_PROGRESS_INDICATOR_SHOW:
       progress_indicator_show(event->achievement);
+      break;
+    case RC_CLIENT_EVENT_ACHIEVEMENT_PROGRESS_INDICATOR_UPDATE:
+      progress_indicator_update(event->achievement);
+      break;
+    case RC_CLIENT_EVENT_ACHIEVEMENT_PROGRESS_INDICATOR_HIDE:
+      progress_indicator_hide();
       break;
     // ...
   }
@@ -648,7 +668,7 @@ Here are some examples of progress indicators:
 The last widget is the mastery notification
 
 ```c
-static void game_mastered()
+static void game_mastered(void)
 {
   char message[128], submessage[128];
   char url[128];
