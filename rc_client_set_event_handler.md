@@ -125,6 +125,10 @@ The `leaderboard_tracker` value has been updated. The handler should update the 
 
 A `leaderboard_tracker` has become inactive. The handler should hide the tracker text from the screen.
 
+#### RC_CLIENT_EVENT_LEADERBOARD_SCOREBOARD
+
+A `leaderboard` entry has been successfully submitted and the server returned information about the player's rank and the top entries for the `leaderboard_scoreboard`.
+
 #### RC_CLIENT_EVENT_RESET
 
 The runtime is requesting that the emulator be reset. As part of the reset progress, the emulator should call [[rc_client_reset]] to inform the runtime that the reset occurred.
@@ -134,6 +138,14 @@ The runtime is requesting that the emulator be reset. As part of the reset progr
 Called when a server error should be reported to the player. The handler should display the error.
 
 This is only raised for errors that occur as the result of the runtime making server calls outside of rc_client_begin_ interactions (such as unlocking an achievement).
+
+#### RC_CLIENT_EVENT_DISCONNECTED
+
+An request to update the user's state on the server failed in a non-fatal manner and has been queued to be attempted again. The handler can place an indicator on the screen to show the user that their state is not synchronized.
+
+#### RC_CLIENT_EVENT_RECONNECTED
+
+All pending updates to the user's state have been completed. The handler can remove any indicator shown by the `RC_CLIENT_EVENT_DISCONNECTED` event.
 
 ### Remarks
 
