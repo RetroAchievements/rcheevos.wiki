@@ -37,3 +37,5 @@ The number of characters written to buffer.
 [[rc_client_get_achievement_info]]
 
 [[rc_client_get_game_info]]
+
+[[rc_client_has_rich_presence]]
