@@ -105,3 +105,5 @@ The individual leaderboards in the list are owned by the loaded game and will be
 [[rc_client_get_leaderboard_info]]
 
 [[rc_client_destroy_leaderboard_list]]
+
+[[rc_client_has_leaderboards]]
