@@ -115,3 +115,5 @@ The individual achievements in the list are owned by the loaded game and will be
 [[rc_client_get_achievement_info]]
 
 [[rc_client_destroy_achievement_list]]
+
+[[rc_client_has_achievements]]
