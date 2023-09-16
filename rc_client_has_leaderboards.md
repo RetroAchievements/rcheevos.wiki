@@ -20,7 +20,7 @@ Non-zero if a game is loaded and has leaderboards. Zero if not.
 
 ### Remarks
 
-Allows the client to toggle the visibility of the leaderboard list based on whether or not achievements exist for the game.
+Allows the client to toggle the visibility of the leaderboard list based on whether or not leaderboards exist for the game.
 
 *Minimum version*: 11.0.0
 
