@@ -1,4 +1,4 @@
-Gets whether or not the loaded game has acheivements.
+Gets whether or not the loaded game has achievements.
 
 ### Syntax
 
