@@ -34,6 +34,7 @@ typedef struct rc_client_leaderboard_t {
   const char* tracker_value;
   uint32_t id;
   uint8_t state;
+  uint8_t format;
   uint8_t lower_is_better;
 } rc_client_leaderboard_t;
 ```
@@ -64,6 +65,16 @@ The current state of the leaderboard.
 | RC_CLIENT_LEADERBOARD_STATE_ACTIVE | The leaderboard is eligible to start. |
 | RC_CLIENT_LEADERBOARD_STATE_TRACKING | An attempt is in progress for the leaderboard. |
 | RC_CLIENT_LEADERBOARD_STATE_DISABLED | The leaderboard is not supported by this version of the runtime, or references a memory address that failed to be read. |
+
+`format`
+
+The general format of the leaderboard values. Can be used by the client to add a label or header to a leaderboard value.
+
+| format | description |
+| ------ | ----------- |
+| RC_CLIENT_LEADERBOARD_FORMAT_TIME | Values in the leaderboard represent an elapsed amount of time |
+| RC_CLIENT_LEADERBOARD_FORMAT_SCORE | Values in the leaderboard are zero-padded scores |
+| RC_CLIENT_LEADERBOARD_FORMAT_VALUE | Values in the leaderboard are generic numbers that could represent counts or money or something else |
 
 `lower_is_better`
 
