@@ -47,6 +47,9 @@
 * [[rc_client_get_game_info]]
 * [[rc_client_get_leaderboard_info]]
 * [[rc_client_get_rich_presence_message]]
+* [[rc_client_has_achievements]]
+* [[rc_client_has_leaderboards]]
+* [[rc_client_has_rich_presence]]
 * [[rc_client_leaderboard_entry_get_user_image_url]]
 * [[rc_client_unload_game]]
 
