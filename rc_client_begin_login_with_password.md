@@ -57,6 +57,9 @@ RC_OK on success, or an error code indicating the failure.
 | result | problem |
 | ------ | ------- |
 | RC_OK | User was successfully logged in. |
+| RC_INVALID_CREDENTIALS | The provided credentials were not recognized. |
+| RC_EXPIRED_TOKEN | The provided token has expired. The user should re-enter their credentials to generate a new token. |
+| RC_ACCESS_DENIED | Valid credentials were provided, but the user has not registered their email or has been banned. |
 | RC_INVALID_STATE | Generic failure. See `error_message` for details. |
 | RC_INVALID_JSON | Server response could not be processed. |
 | RC_MISSING_VALUE | Server response was not complete. |
