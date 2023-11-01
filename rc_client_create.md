@@ -67,7 +67,7 @@ The response from the server (normally JSON). Includes the body, length, and HTT
 
 The `server_response` object may be a stack variable. It only has to live through the call to the callback.
 
-If the response fails (i.e. timeout), it is acceptable to pass NULL for `server_response.body` and 0 for `server_response.body_length` and `server_response.http_status_code`. Regardless of the server call outcome, the callback must be called.
+Regardless of the server call outcome, the callback must be called. You may pass non-HTTP errors through the callback by setting `body` to the error message (i.e. "Request timed out.") and `RC_API_SERVER_RESPONSE_CLIENT_ERROR` or `RC_API_SERVER_RESPONSE_RETRYABLE_CLIENT_ERROR` as the status code. If the server callback sees `RC_API_SERVER_RESPONSE_CLIENT_ERROR` it will immediately pass the error on to the original function's callback. If the server callback sees `RC_API_SERVER_RESPONSE_RETRYABLE_CLIENT_ERROR`, it may choose to retry the server call, or pass the error on to the original function's callback.
 
 `callback_data`
 
