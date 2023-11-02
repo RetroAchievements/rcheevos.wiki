@@ -61,16 +61,17 @@ Common server-provided response information. Contains a `succeeded` flag, and an
 
 If the function succeeds, the return value is `RC_OK`. Otherwise, the error code can be converted to a string using [[rc_error_str]].
 
-* `RC_INVALID_JSON` - the response was not valid JSON.
-* `RC_MISSING_VALUE` - one or more required fields was not found in the response.
-
-### Remarks
+* `RC_INVALID_CREDENTIALS` - The provided credentials were not recognized.
+* `RC_EXPIRED_TOKEN` - The provided token has expired. The user should re-enter their credentials to generate a new token.
+* `RC_ACCESS_DENIED` - Valid credentials were provided, but the user has not registered their email or has been banned.
+* `RC_INVALID_JSON` - The response was not valid JSON.
+* `RC_MISSING_VALUE` - One or more required fields was not found in the response.
 
 **NOTE**: It is important to capture the case-corrected username as returned by this API. Some API calls will fail if passed an incorrectly cased username.
 
 The `rc_api_login_response_t` must be destroyed by [[rc_api_destroy_login_response]] when the caller is done with it.
 
-*Minimum version*: 10.0.0
+*Minimum version*: 10.0.0 (11.0.0 for `RC_INVALID_CREDENTIALS`, `RC_EXPIRED_TOKEN`, and `RC_ACCESS_DENIED`)
 
 ### See also
 
