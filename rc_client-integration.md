@@ -232,7 +232,7 @@ static void show_game_placard(void)
   {
     // Generate a local filename to store the downloaded image.
     char game_badge[64];
-    snprintf("game_%s.png", game->badge_name);
+    snprintf(game_badge, sizeof(game_badge), "game_%s.png", game->badge_name);
 
     // This function will download and cache the game image. It is up to the emulator
     // to implement this logic. Similarly, the emulator has to use image_data to
