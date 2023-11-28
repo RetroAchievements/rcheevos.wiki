@@ -840,6 +840,8 @@ When in hardcore mode, you must limit any emulator features that could be seen a
 
 To allow those functions in your emulator, you need to provide some way for the player to enable/disable hardcore mode. It can either be a full-time switch (remembered between games/sessions), or a temporary switch (reset after each game), or a combination of the two.
 
+> **NOTE**: Hardcore should be on by default. Players who opt-in to hardcore are usually already mostly abiding by hardcore restrictions, and are disappointed when they find out they have to replay everything again to get the hardcore unlocks. Whereas if we opt-in for them, they'll find the functionality restricted (usually with a warning to disable hardcore) and can naturally make the decision themselves.
+
 To change the hardcore state, call [[rc_client_set_hardcore_enabled]]. When hardcore is enabled, the runtime will raise a `RC_CLIENT_EVENT_RESET` event requesting the emulator reset itself. The runtime will be disabled until [[rc_client_reset]] is called.
 
 ```c
