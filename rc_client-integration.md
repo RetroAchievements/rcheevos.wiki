@@ -858,6 +858,12 @@ static void event_handler(const rc_client_event_t* event, rc_client_t* client)
 }
 ```
 
+### Automatically disable hardcore for games without achievements
+
+If a game doesn't have any RetroAchievements functionality (achievements, leaderboards, or rich presence), it is recommended to disable hardcore while the game is loaded. To see if the game has RetroAchievements functionality, call [[rc_client_is_processing_required]].
+
+> **IMPORTANT**: If you do automatically disable hardcore for a game without achievements, you should re-enable it when the game is unloaded (or at least before loading the next game).
+
 ## Emulator Pause
 
 When the emulator is paused (for whatever reason), you should not be calling [[rc_client_do_frame]]. Instead, you should call [[rc_client_idle]] - preferably at least one a second. rc_client_idle manages routine communication with the server to ensure the player remains in the Active Players list. It's already called internally by rc_client_do_frame, so you only need to explicitly call it when you're not calling rc_client_do_frame.
