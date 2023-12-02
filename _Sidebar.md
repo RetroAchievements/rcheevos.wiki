@@ -54,6 +54,7 @@
 * [[rc_client_unload_game]]
 
 #### processing
+* [[rc_client_can_pause]]
 * [[rc_client_deserialize_progress]]
 * [[rc_client_do_frame]]
 * [[rc_client_idle]]
