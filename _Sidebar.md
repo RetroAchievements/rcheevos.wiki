@@ -14,6 +14,7 @@
 * [[rc_client_get_hardcore_enabled]]
 * [[rc_client_get_spectator_mode_enabled]]
 * [[rc_client_get_unofficial_enabled]]
+* [[rc_client_get_user_agent_clause]]
 * [[rc_client_get_userdata]]
 * [[rc_client_set_encore_mode_enabled]]
 * [[rc_client_set_hardcore_enabled]]
