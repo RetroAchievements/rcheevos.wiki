@@ -2,6 +2,8 @@
 * [[rc_console_memory_regions]]
 * [[rc_console_name]]
 * [[rc_error_str]]
+* [[rc_version]]
+* [[rc_version_string]]
 
 ## rc_client
 [Integration guide](rc_client-integration)
