@@ -60,11 +60,11 @@ void shutdown_retroachievements_client(void)
   }  
 }
 ```
-Notice the use of `#ifdef RC_CLIENT_SUPPORTS_RAINTEGRATION`? This ensures the code can still be built on non-Windows platforms where the DLL cannot be supported. Conversely, you must define `RC_CLIENT_SUPPORTS_RAINTEGRATION` when building the code (both the client code and the rcheevos code).
+Notice the use of `#ifdef RC_CLIENT_SUPPORTS_RAINTEGRATION`? This ensures the code can still be built on non-Windows platforms where the DLL cannot be supported. As such, you must define `RC_CLIENT_SUPPORTS_RAINTEGRATION` when building the code (both the client code and the rcheevos code). Note that the DLL is currently very heavily tied to Windows, so you should only define `RC_CLIENT_SUPPORTS_RAINTEGRATION` in Windows builds.
 
 ## Hooking up the menu
 
-Once you've got the DLL loading, you need to add the RetroAchievements menu somewhere in the program. If you're using the WINAPI to build your Window, there's a (handy helper function) [rc_client_raintegration_rebuild_submenu] you can use.
+Once you've got the DLL loading, you need to add the RetroAchievements menu somewhere in the program. If you're using the WINAPI to build your Window, there's a [handy helper function](rc_client_raintegration_rebuild_submenu) that you can use.
 ```
 static void load_integration_callback(int result, const char* error_message, rc_client_t* client, void* userdata)
 {
@@ -97,7 +97,7 @@ At this point, you should be able to open the tool windows from the menu.
 
 ## Handling RAIntegration-specific Events
 
-Lastly, there are a few events specific to the DLL that the client needs to handle. 
+Lastly, there are a few events specific to the DLL that the client [needs to handle](rc_client_raintegration_set_event_handler). 
 ```
 static void raintegration_event_handler(const rc_client_raintegration_event_t* event, rc_client_t* client)
 {
@@ -139,7 +139,7 @@ static void load_integration_callback(int result, const char* error_message, rc_
 
 ## Memory Modification
 
-The last thing we need to do is to allow the toolkit to directly modify memory. This works in a very similar manner to reading memory.
+The last thing we need to do is to [allow the toolkit to directly modify memory](rc_client_raintegration_set_write_memory_function). This works in a very similar manner to reading memory.
 ```
 static void raintegration_write_memory_handler(uint32_t address, uint8_t* buffer,
                                                uint32_t num_bytes, rc_client_t* client)
@@ -164,7 +164,7 @@ static void load_integration_callback(int result, const char* error_message, rc_
 
 ## Handling Unrecognized Games
 
-When a user loads a game that the server doesn't recognize, the toolkit will present them with a dialog that allows them to select the game from the supported games list and play the game in a compatibility testing mode. This dialog asks the frontend for a description of the game to help the user find an appropriate match. The description is usually just the filename without the path or extension.
+When a user loads a game that the server doesn't recognize, the toolkit will present them with a dialog that allows them to select the game from the supported games list and play the game in a compatibility testing mode. This dialog asks the frontend [for a description of the game](rc_client_raintegration_set_get_game_name_function) to help the user find an appropriate match. The description is usually just the filename without the path or extension.
 ```
 static void raintegration_get_game_name_handler(char* buffer, uint32_t buffer_size, rc_client_t* client)
 {
@@ -189,7 +189,7 @@ static void load_integration_callback(int result, const char* error_message, rc_
 
 ## Preventing Loss of Changes
 
-Before unloading a game, the client should check for modifications and prompt the user whether or not to proceed with unloading the game.
+Before unloading a game, the client should [check for modifications](rc_client_raintegration_has_modifications) and prompt the user whether or not to proceed with unloading the game.
 ```
 int raintegration_confirm_unload_game()
 {
