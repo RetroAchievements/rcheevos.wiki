@@ -162,6 +162,48 @@ static void load_integration_callback(int result, const char* error_message, rc_
 }
 ```
 
+## Handling Unrecognized Games
+
+When a user loads a game that the server doesn't recognize, the toolkit will present them with a dialog that allows them to select the game from the supported games list and play the game in a compatibility testing mode. This dialog asks the frontend for a description of the game to help the user find an appropriate match. The description is usually just the filename without the path or extension.
+```
+static void raintegration_get_game_name_handler(char* buffer, uint32_t buffer_size, rc_client_t* client)
+{
+   snprintf(buffer, buffer_size, get_filename(g_loaded_game));
+   remove_extension(buffer);
+}
+
+static void load_integration_callback(int result, const char* error_message, rc_client_t* client, void* userdata)
+{
+  ...
+
+    // DLL was loaded.
+    rc_client_raintegration_set_event_handler(g_client, raintegration_event_handler);
+    rc_client_raintegration_set_write_memory_function(g_client, raintegration_write_memory_handler);
+    rc_client_raintegration_set_get_game_name_function(g_client, raintegration_get_game_name_handler);
+    rc_client_raintegration_rebuild_submenu(g_client, GetMenu(g_hWnd));
+  }
+
+  ...
+}
+```
+
+## Preventing Loss of Changes
+
+Before unloading a game, the client should check for modifications and prompt the user whether or not to proceed with unloading the game.
+```
+int raintegration_confirm_unload_game()
+{
+  if (rc_client_raintegration_has_modifications(g_client)) {
+    if (!confirm("Are you sure you want to close this game? Uncommitted modifications will be lost."))
+      return 0;
+  }
+
+  rc_client_unload_game(g_client);
+  return 1;
+}
+```
+
+
 ## Other Things to Consider
 
 If, for whatever reason, you destroy the main window and create a new one, you should let the DLL know by calling [[rc_client_raintegration_update_main_window_handle]].
