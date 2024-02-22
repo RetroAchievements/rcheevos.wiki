@@ -97,7 +97,7 @@ At this point, you should be able to open the tool windows from the menu.
 
 ## Handling RAIntegration-specific Events
 
-Lastly, there are a few events specific to the DLL that the client [needs to handle](rc_client_raintegration_set_event_handler). 
+There are a few events specific to the DLL that the client [needs to handle](rc_client_raintegration_set_event_handler). 
 ```
 static void raintegration_event_handler(const rc_client_raintegration_event_t* event, rc_client_t* client)
 {
@@ -139,7 +139,7 @@ static void load_integration_callback(int result, const char* error_message, rc_
 
 ## Memory Modification
 
-The last thing we need to do is to [allow the toolkit to directly modify memory](rc_client_raintegration_set_write_memory_function). This works in a very similar manner to reading memory.
+We also need to [allow the toolkit to directly modify memory](rc_client_raintegration_set_write_memory_function). This works in a very similar manner to reading memory.
 ```
 static void raintegration_write_memory_handler(uint32_t address, uint8_t* buffer,
                                                uint32_t num_bytes, rc_client_t* client)
