@@ -92,7 +92,7 @@ In an x64 build, the code will look for an "RA_Integration-x64.dll" in the speci
 
 In a non-x64 build, the code will only look for "RA_Integration.dll" in the specified directory. It must not be an x64 version of the DLL.
 
-*Minimum version*: 11.1.0
+*Minimum version*: 11.2.0
 
 ### See also
 
