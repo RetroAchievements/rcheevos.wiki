@@ -1,6 +1,6 @@
 This page should help guide you through integrating the RetroAchievements runtime into an emulator. It's not meant to provide a 100% solution.
 
-If you're working on a system that is not yet supported by RetroAchievements, you'll need to [integrate with the toolkit](https://github.com/RetroAchievements/RAInterface/wiki/Creating-a-new-emulator), not just the runtime. The toolkit provides the additional functionality necessary to create achievements, but is currently Windows-only.
+If you're working on a system that is not yet supported by RetroAchievements, you'll need to [integrate with the toolkit](rc_client_raintegration), not just the runtime. The toolkit provides the additional functionality necessary to create achievements, but is currently Windows-only.
 
 The runtime documented here should work on any platform, but does not provide any capabilities for creating/editing achievements. Additionally, it does not provide any UI or networking code. The emulator it is being integrated into must provide those.
 
