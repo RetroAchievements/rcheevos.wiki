@@ -68,6 +68,20 @@
 * [[rc_client_set_event_handler]]
 * [[rc_client_set_read_memory_function]]
 
+#### rc_client_raintegration
+[Integration guide](rc_client_raintegration)
+* [[rc_client_begin_load_raintegration]]
+* [[rc_client_raintegration_activate_menu_item]]
+* [[rc_client_raintegration_get_menu]]
+* [[rc_client_raintegration_has_modifications]]
+* [[rc_client_raintegration_rebuild_submenu]]
+* [[rc_client_raintegration_set_event_handler]]
+* [[rc_client_raintegration_set_get_game_name_function]]
+* [[rc_client_raintegration_set_write_memory_function]]
+* [[rc_client_raintegration_update_main_window_handle]]
+* [[rc_client_raintegration_update_menu_item]]
+* [[rc_client_unload_raintegration]]
+
 ## rc_runtime
 * [[rc_runtime_activate_achievement]]
 * [[rc_runtime_activate_lboard]]
