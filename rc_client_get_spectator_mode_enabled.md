@@ -12,7 +12,7 @@ int rc_client_get_spectator_mode_enabled(
 
 `client`
 
-The `rc_client_t` to modify.
+The `rc_client_t` to query.
 
 ### Returns
 
