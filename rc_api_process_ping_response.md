@@ -4,7 +4,7 @@ Parses the response for keeping the game session active.
 
 ```c
 // 11.0+
-int rc_api_process_ping_response(
+int rc_api_process_ping_server_response(
     rc_api_ping_response_t* response,
     const rc_api_server_response_t* server_response
 );
