@@ -4,7 +4,7 @@ Parses the response for determining which achievements a user has previously unl
 
 ```c
 // 11.0+
-int rc_api_process_fetch_user_unlocks_response(
+int rc_api_process_fetch_user_unlocks_server_response(
     rc_api_fetch_user_unlocks_response_t* response,
     const rc_api_server_response_t* server_response
 );
