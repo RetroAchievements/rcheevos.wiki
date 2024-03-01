@@ -4,7 +4,7 @@ Parses the response for identifying the game associated to a hash.
 
 ```c
 // 11.0+
-int rc_api_process_resolve_hash_response(
+int rc_api_process_resolve_hash_server_response(
     rc_api_resolve_hash_response_t* response,
     const rc_api_server_response_t* server_response
 );
