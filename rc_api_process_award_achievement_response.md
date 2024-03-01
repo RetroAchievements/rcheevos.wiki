@@ -3,6 +3,13 @@ Parses the response for awarding an achievement to a user.
 ### Syntax
 
 ```c
+// 11.0+
+int rc_api_process_award_achievement_response(
+    rc_api_award_achievement_response_t* response,
+    const rc_api_server_response_t* server_response
+);
+
+// [deprecated]
 int rc_api_process_award_achievement_response(
     rc_api_award_achievement_response_t* response,
     const char* server_response
