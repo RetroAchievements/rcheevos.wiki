@@ -4,7 +4,7 @@ Parses the response for submitting a leaderboard entry for a user.
 
 ```c
 // 11.0+
-int rc_api_process_submit_lboard_entry_response(
+int rc_api_process_submit_lboard_entry_server_response(
     rc_api_submit_lboard_entry_response_t* response,
     const rc_api_server_response_t* server_response
 );
