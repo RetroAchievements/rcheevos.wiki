@@ -3,6 +3,14 @@ Serializes the current state of the runtime into a buffer.
 ### Syntax
 
 ```c
+// 11.2+
+int rc_client_serialize_progress_sized(
+    rc_client_t* client,
+    uint8_t* buffer,
+    size_t buffer_size
+);
+
+// [deprecated]
 int rc_client_serialize_progress(
     rc_client_t* client,
     uint8_t* buffer
@@ -19,6 +27,10 @@ The `rc_client_t` containing a loaded game.
 
 The buffer to write the serialized data into. It must hold at least as many bytes as specified by the return value of [[rc_client_progress_size]].
 
+`buffer_size`
+
+The actual size of `buffer` (in bytes).
+
 ### Return value
 
 RC_OK on success, or an error code indicating failure.
@@ -28,6 +40,7 @@ RC_OK on success, or an error code indicating failure.
 | RC_OK | The runtime data was successfully serialized into `buffer`. |
 | RC_NO_GAME_LOADED | No game is loaded. |
 | RC_INVALID_STATE | No buffer was provided. |
+| RC_INSUFFICIENT_BUFFER | The provided buffer was not large enough. |
 
 ### Remarks
 
