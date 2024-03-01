@@ -4,7 +4,7 @@ Parses the response for logging a user into the RetroAchievements API.
 
 ```c
 // 11.0+
-int rc_api_process_login_response(
+int rc_api_process_login_server_response(
     rc_api_login_response_t* response,
     const rc_api_server_response_t* server_response
 );
