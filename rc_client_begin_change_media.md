@@ -84,6 +84,8 @@ The `rc_client_t` that was handling the load game attempt.
 
 If a hash cannot be generated for the new media, it is assumed to not be able to affect the loaded game (i.e. an audio CD for a rhythm game). If the hash does resolve to a known hash, it will be allowed as either a valid media for the loaded game, or something that won't affect the loaded game. If the hash does not resolve to a known hash, hardcore will be disabled and RC_HARDCORE_DISABLED will be passed to the callback.
 
+Requires `RC_CLIENT_SUPPORTS_HASH` to be defined on 11.2+
+
 *Minimum version*: 11.0.0
 
 ### See also
