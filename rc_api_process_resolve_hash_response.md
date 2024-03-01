@@ -3,6 +3,13 @@ Parses the response for identifying the game associated to a hash.
 ### Syntax
 
 ```c
+// 11.0+
+int rc_api_process_resolve_hash_response(
+    rc_api_resolve_hash_response_t* response,
+    const rc_api_server_response_t* server_response
+);
+
+// [deprecated]
 int rc_api_process_resolve_hash_response(
     rc_api_resolve_hash_response_t* response,
     const char* server_response
