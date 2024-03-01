@@ -4,7 +4,7 @@ Parses the response for fetching the games associated to a console.
 
 ```c
 // 11.0+
-int rc_api_process_fetch_games_list_response(
+int rc_api_process_fetch_games_list_server_response(
     rc_api_fetch_games_list_response_t* response,
     const rc_api_server_response_t* server_response
 );
