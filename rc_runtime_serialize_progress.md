@@ -3,6 +3,15 @@ Captures the current state of the runtime.
 ### Syntax
 
 ```c
+// 11.2+
+int rc_runtime_serialize_progress_sized(
+    uint8_t* buffer,
+    uint32_t buffer_size
+    const rc_runtime_t* runtime,
+    lua_State* L
+);
+
+// [deprecated]
 int rc_runtime_serialize_progress(
     void* buffer,
     const rc_runtime_t* runtime,
@@ -15,6 +24,10 @@ int rc_runtime_serialize_progress(
 `buffer`
 
 A block of memory where the serialized state should be written. Call [[rc_runtime_progress_size]] to determine how large the block of memory must be. Using a block that is not large enough will result in memory corruption.
+
+`buffer_size`
+
+The actual size of `buffer` (in bytes).
 
 `runtime`
 
