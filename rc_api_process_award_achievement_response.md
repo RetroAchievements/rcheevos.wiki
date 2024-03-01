@@ -4,7 +4,7 @@ Parses the response for awarding an achievement to a user.
 
 ```c
 // 11.0+
-int rc_api_process_award_achievement_response(
+int rc_api_process_award_achievement_server_response(
     rc_api_award_achievement_response_t* response,
     const rc_api_server_response_t* server_response
 );
