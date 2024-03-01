@@ -3,6 +3,13 @@ Parses the response for starting a game session.
 ### Syntax
 
 ```c
+// 11.0+
+int rc_api_process_start_session_response(
+    rc_api_start_session_response_t* response,
+    const rc_api_server_response_t* server_response
+);
+
+// [deprecated]
 int rc_api_process_start_session_response(
     rc_api_start_session_response_t* response,
     const char* server_response
