@@ -3,9 +3,18 @@ Restores the current state of the runtime.
 ### Syntax
 
 ```c
+// 11.2+
+int rc_runtime_deserialize_progress_sized(
+    const rc_runtime_t* runtime,
+    const uint8_t* serialized,
+    uint32_t serialized_size,
+    lua_State* L
+);
+
+// [deprecated]
 int rc_runtime_deserialize_progress(
     const rc_runtime_t* runtime,
-    const unsigned char* serialized,
+    const uint8_t* serialized,
     lua_State* L
 );
 ```
@@ -19,6 +28,10 @@ Pointer to the runtime state object that will have its progress captured.
 `serialized`
 
 A block of memory where the serialized state will be read from. This block should have been previously created by [[rc_runtime_serialize_progress]].
+
+`serialized_size`
+
+The number of bytes in `serialized`.
 
 `L` (**NOT USED**)
 
