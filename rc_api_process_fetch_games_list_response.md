@@ -3,6 +3,13 @@ Parses the response for fetching the games associated to a console.
 ### Syntax
 
 ```c
+// 11.0+
+int rc_api_process_fetch_games_list_response(
+    rc_api_fetch_games_list_response_t* response,
+    const rc_api_server_response_t* server_response
+);
+
+// [deprecated]
 int rc_api_process_fetch_games_list_response(
     rc_api_fetch_games_list_response_t* response,
     const char* server_response
