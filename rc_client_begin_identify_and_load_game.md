@@ -95,6 +95,8 @@ If the game could not be identified, [[rc_client_get_game_info]] will return a d
 
 Processing goes through [[rc_hash_generate_from_buffer]] or [[rc_hash_generate_from_file]], so it supports providing custom filesystem hooks via [[rc_hash_init_custom_filereader]] and [[rc_hash_init_custom_cdreader]].
 
+Requires `RC_CLIENT_SUPPORTS_HASH` to be defined in 11.2+
+
 *Minimum version*: 11.0.0
 
 ### See also
