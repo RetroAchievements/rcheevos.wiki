@@ -4,7 +4,7 @@ Parses the response for starting a game session.
 
 ```c
 // 11.0+
-int rc_api_process_start_session_response(
+int rc_api_process_start_session_server_response(
     rc_api_start_session_response_t* response,
     const rc_api_server_response_t* server_response
 );
