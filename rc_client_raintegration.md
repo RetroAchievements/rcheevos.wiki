@@ -36,31 +36,20 @@ void initialize_retroachievements_client(void)
 
 #ifdef RC_CLIENT_SUPPORTS_RAINTEGRATION
   // attempt to load the integration DLL from the directory containing the main client executable
+  // in x64 build, will look for RA_Integration-x64.dll, then RA_Integration.dll.
+  // in non-x64 build, will only look for RA_Integration.dll
   {
-    wchar_t szFileName[MAX_PATH];
-    GetModuleFileNameW(NULL, szFileName, MAX_PATH);
-    PathRemoveFileSpecW(szFileName);
+    wchar_t szFilePath[MAX_PATH];
+    GetModuleFileNameW(NULL, szFilePath, MAX_PATH);
+    PathRemoveFileSpecW(szFilePath);
 
-    rc_client_begin_load_raintegration(g_client, szFileName, g_hWnd,
+    rc_client_begin_load_raintegration(g_client, szFilePath, g_hWnd,
         "MyClient", "1.0", load_integration_callback, NULL);
   }
 #endif
 }
-
-void shutdown_retroachievements_client(void)
-{
-  if (g_client)
-  {
-    // Release resources associated to the client instance
-#ifdef RC_CLIENT_SUPPORTS_RAINTEGRATION
-    rc_client_unload_raintegration(g_client); // <-- unload the DLL
-#endif
-    rc_client_destroy(g_client);
-    g_client = NULL;
-  }  
-}
 ```
-Notice the use of `#ifdef RC_CLIENT_SUPPORTS_RAINTEGRATION`? This ensures the code can still be built on non-Windows platforms where the DLL cannot be supported. As such, you must define `RC_CLIENT_SUPPORTS_RAINTEGRATION` when building the code (both the client code and the rcheevos code). Note that the DLL is currently very heavily tied to Windows, so you should only define `RC_CLIENT_SUPPORTS_RAINTEGRATION` in Windows builds.
+Notice the use of `#ifdef RC_CLIENT_SUPPORTS_RAINTEGRATION`? This ensures the code can still be built on non-Windows platforms where the DLL cannot be supported. As such, you must define `RC_CLIENT_SUPPORTS_RAINTEGRATION` when building the code (both the client code and the rcheevos code) to enable the functionality. The DLL is currently very heavily tied to Windows, so you should only define `RC_CLIENT_SUPPORTS_RAINTEGRATION` in Windows builds.
 
 ## Hooking up the menu
 
@@ -105,7 +94,7 @@ static void raintegration_event_handler(const rc_client_raintegration_event_t* e
    {
       case RC_CLIENT_RAINTEGRATION_EVENT_MENUITEM_CHECKED_CHANGED:
          // The checked state of one of the menu items has changed and should be reflected in the UI.
-         // Call the handy helper function for a direct Windows implementation.
+         // Call the handy helper function if the menu was created by rc_client_raintegration_rebuild_submenu.
          rc_client_raintegration_update_menu_item(client, event->menu_item);
          break;
       case RC_CLIENT_RAINTEGRATION_EVENT_PAUSE:
@@ -115,7 +104,7 @@ static void raintegration_event_handler(const rc_client_raintegration_event_t* e
       case RC_CLIENT_RAINTEGRATION_EVENT_HARDCORE_CHANGED:
          // Hardcore mode has been changed (either directly by the user, or disabled through the use of the tools).
          // The frontend doesn't necessarily need to know that this value changed, they can still query it whenever
-         // it's appropriate, but the event lets the frontend do things like enabled/disable rewind or cheats.
+         // it's appropriate, but the event lets the frontend do things like enable/disable rewind or cheats.
          handle_hardcore_changed();
          break;
       default:
