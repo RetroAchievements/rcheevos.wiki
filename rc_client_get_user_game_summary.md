@@ -48,7 +48,7 @@ This value may be non-zero even if [[rc_client_set_unofficial_enabled]] was not 
 
 `num_unlocked_achievements`
 
-The number of core achievements the user has unlocked.
+The number of core achievements the user has unlocked in the current [hardcore mode](rc_client_get_hardcore_enabled).
 
 This value may be non-zero even if [[rc_client_set_encore_mode_enabled]] was called. In that case, the unlocked achievements will still be active.
 
@@ -66,7 +66,7 @@ The number of points associated to core achievements in the game's set.
 
 `points_unlocked`
 
-The number of points associated to core achievements the user has unlocked.
+The number of points associated to core achievements the user has unlocked in the current hardcore mode.
 
 ### Remarks
 
