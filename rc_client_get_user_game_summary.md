@@ -1,4 +1,4 @@
-Gets a breakdown of the number of achievements in a game, and how many the user has unlocked.
+Gets a breakdown of the number of achievements in a game, and how many the user has unlocked in the current [hardcore mode](rc_client_get_hardcore_enabled).
 
 ### Syntax
 
@@ -48,7 +48,7 @@ This value may be non-zero even if [[rc_client_set_unofficial_enabled]] was not 
 
 `num_unlocked_achievements`
 
-The number of core achievements the user has unlocked in the current [hardcore mode](rc_client_get_hardcore_enabled).
+The number of core achievements the user has unlocked in the current hardcore mode.
 
 This value may be non-zero even if [[rc_client_set_encore_mode_enabled]] was called. In that case, the unlocked achievements will still be active.
 
