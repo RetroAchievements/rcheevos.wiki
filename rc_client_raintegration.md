@@ -10,23 +10,24 @@ RAIntegration is provided via a DLL that can be loaded at runtime. The first thi
 #ifdef RC_CLIENT_SUPPORTS_RAINTEGRATION
 static void load_integration_callback(int result, const char* error_message, rc_client_t* client, void* userdata)
 {
-  // If DLL not present, do nothing. User can still play without the toolkit.
+  // If the DLL is not present (RC_MISSING_VALUE), do nothing. The user can still play without the toolkit.
   if (result != RC_MISSING_VALUE)
   {
     // If not successful, just report the error and bail.
     if (result != RC_OK)
     {
-      show_message("Login failed: %s", message);
+      show_message("Login failed: %s", error_message);
       return;
     }
 
-    // DLL was loaded.
+    // DLL was loaded (RC_OK).
     // TODO: hook up menu and dll event handler
   }
 
-  // Things are ready to load a game. If the DLL was initialized, calling rc_client_begin_load_game will be redirected
-  // through the DLL so the toolkit has access to the game data. Similarly, things like rc_create_leaderboard_list will
-  // be redirected through the DLL to reflect any local changes made by the user.
+  // Things are ready to load a game. If the DLL was initialized, calling rc_client_begin_login_with_token and 
+  // rc_client_begin_load_game will be redirected through the DLL so the toolkit has access to the user and game
+  // data. If the DLL was not initialized, they'll be handled by rc_client directly. Similarly, things like 
+  // rc_create_leaderboard_list will be redirected through the DLL to reflect any local changes made by the user.
 }
 #endif
 
