@@ -135,7 +135,7 @@ static void raintegration_write_memory_handler(uint32_t address, uint8_t* buffer
                                                uint32_t num_bytes, rc_client_t* client)
 {
   uint32_t real_address = convert_retroachievements_address_to_real_address(address);
-  return emulator_write_memory(real_address, buffer, num_bytes);
+  emulator_write_memory(real_address, buffer, num_bytes);
 }
 
 static void load_integration_callback(int result, const char* error_message, rc_client_t* client, void* userdata)
