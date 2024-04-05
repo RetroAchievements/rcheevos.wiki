@@ -23,7 +23,7 @@ static void load_integration_callback(int result, const char* error_message, rc_
 
     default:
       // If not successful, just report the error and bail.
-      show_message("Login failed: %s", error_message);
+      show_message("DLL load failed: %s", error_message);
       return;
   }
 
