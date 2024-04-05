@@ -10,18 +10,21 @@ RAIntegration is provided via a DLL that can be loaded at runtime. The first thi
 #ifdef RC_CLIENT_SUPPORTS_RAINTEGRATION
 static void load_integration_callback(int result, const char* error_message, rc_client_t* client, void* userdata)
 {
-  // If the DLL is not present (RC_MISSING_VALUE), do nothing. The user can still play without the toolkit.
-  if (result != RC_MISSING_VALUE)
+  switch (result)
   {
-    // If not successful, just report the error and bail.
-    if (result != RC_OK)
-    {
+    case RC_OK:
+      // DLL was loaded.
+      // TODO: hook up menu and dll event handlers
+      break;
+
+    case RC_MISSING_VALUE:
+      // DLL is not present. Do nothing. The user can still play without the toolkit.
+      break;
+
+    default:
+      // If not successful, just report the error and bail.
       show_message("Login failed: %s", error_message);
       return;
-    }
-
-    // DLL was loaded (RC_OK).
-    // TODO: hook up menu and dll event handler
   }
 
   // Things are ready to load a game. If the DLL was initialized, calling rc_client_begin_login_with_token and 
@@ -60,10 +63,11 @@ static void load_integration_callback(int result, const char* error_message, rc_
 {
   ...
 
-    // DLL was loaded.
-    // TODO: hook up dll event handler
-    rc_client_raintegration_rebuild_submenu(g_client, GetMenu(g_hWnd));
-  }
+    case RC_OK:
+      // DLL was loaded.
+      // TODO: hook up menu and dll event handlers
+      rc_client_raintegration_rebuild_submenu(g_client, GetMenu(g_hWnd));
+      break;
 
   ...
 }
@@ -118,10 +122,11 @@ static void load_integration_callback(int result, const char* error_message, rc_
 {
   ...
 
-    // DLL was loaded.
-    rc_client_raintegration_set_event_handler(g_client, raintegration_event_handler);
-    rc_client_raintegration_rebuild_submenu(g_client, GetMenu(g_hWnd));
-  }
+    case RC_OK:
+      // DLL was loaded.
+      rc_client_raintegration_set_event_handler(g_client, raintegration_event_handler);
+      rc_client_raintegration_rebuild_submenu(g_client, GetMenu(g_hWnd));
+      break;
 
   ...
 }
@@ -142,11 +147,12 @@ static void load_integration_callback(int result, const char* error_message, rc_
 {
   ...
 
-    // DLL was loaded.
-    rc_client_raintegration_set_event_handler(g_client, raintegration_event_handler);
-    rc_client_raintegration_set_write_memory_function(g_client, raintegration_write_memory_handler);
-    rc_client_raintegration_rebuild_submenu(g_client, GetMenu(g_hWnd));
-  }
+    case RC_OK:
+      // DLL was loaded.
+      rc_client_raintegration_set_event_handler(g_client, raintegration_event_handler);
+      rc_client_raintegration_set_write_memory_function(g_client, raintegration_write_memory_handler);
+      rc_client_raintegration_rebuild_submenu(g_client, GetMenu(g_hWnd));
+      break;
 
   ...
 }
@@ -166,12 +172,13 @@ static void load_integration_callback(int result, const char* error_message, rc_
 {
   ...
 
-    // DLL was loaded.
-    rc_client_raintegration_set_event_handler(g_client, raintegration_event_handler);
-    rc_client_raintegration_set_write_memory_function(g_client, raintegration_write_memory_handler);
-    rc_client_raintegration_set_get_game_name_function(g_client, raintegration_get_game_name_handler);
-    rc_client_raintegration_rebuild_submenu(g_client, GetMenu(g_hWnd));
-  }
+    case RC_OK:
+      // DLL was loaded.
+      rc_client_raintegration_set_event_handler(g_client, raintegration_event_handler);
+      rc_client_raintegration_set_write_memory_function(g_client, raintegration_write_memory_handler);
+      rc_client_raintegration_set_get_game_name_function(g_client, raintegration_get_game_name_handler);
+      rc_client_raintegration_rebuild_submenu(g_client, GetMenu(g_hWnd));
+      break;
 
   ...
 }
