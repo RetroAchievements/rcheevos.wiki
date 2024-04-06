@@ -158,6 +158,53 @@ static void load_integration_callback(int result, const char* error_message, rc_
 }
 ```
 
+## Unlocking Local Achievements
+
+RAIntegration allows creating local achievements, and modifying published achievements. To better differentiate the achievement being unlocked, you should change the popup messaging slightly.
+
+```
+static void achievement_triggered(const rc_client_achievement_t* achievement)
+{
+  ...
+
+  if (achievement->category == RC_CLIENT_ACHIEVEMENT_CATEGORY_UNOFFICIAL)
+     message = "Unofficial Achievement Unlocked";
+#ifdef RC_CLIENT_SUPPORTS_RAINTEGRATION
+  else
+  {
+    switch (rc_client_raintegration_get_achievement_state(g_client, achievement->id))
+    {
+      case RC_CLIENT_RAINTEGRATION_ACHIEVEMENT_STATE_LOCAL:
+        // This achievement only exists on the user's local machine.
+        message = "Local Achievement Unlocked";
+        break;
+      case RC_CLIENT_RAINTEGRATION_ACHIEVEMENT_STATE_MODIFIED:
+        // This achievement differs from the published version.
+        // Indicate the achievement was only unlocked locally,
+        // and specify it's because of the modifications.
+        message = "Modified Achievement Unlocked Locally";
+        break;
+      case RC_CLIENT_RAINTEGRATION_ACHIEVEMENT_STATE_INSECURE:
+        // The user has done something that we consider cheating
+        // like modifying the RAM while playing. Just indicate
+        // that the achievement was only unlocked locally, but
+        // don't clarify why.
+        message = "Achievement Unlocked Locally";
+        break;
+      default:
+        // Unmodified published achievement (RC_CLIENT_RAINTEGRATION_ACHIEVEMENT_STATE_PUBLISHED)
+        // or some state we're not familiar with - just show "Achievement Unlocked"
+        break;
+    }
+  }
+#endif
+
+  show_popup_message(image_data, message, achievement->title);
+
+  ...
+}
+```
+
 ## Handling Unrecognized Games
 
 When a user loads a game that the server doesn't recognize, the toolkit will present them with a dialog that allows them to select the game from the supported games list and play the game in a compatibility testing mode. This dialog asks the frontend [for a description of the game](rc_client_raintegration_set_get_game_name_function) to help the user find an appropriate match. The description is usually just the filename without the path or extension.
