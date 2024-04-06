@@ -394,6 +394,7 @@ When an achievement is unlocked, the registered event handler will be called wit
 static void achievement_triggered(const rc_client_achievement_t* achievement)
 {
   char url[128];
+  const char* message = "Achievement Unlocked";
   async_image_data* image_data = NULL;
 
   // the runtime already took care of dispatching the server request to notify the
@@ -407,7 +408,10 @@ static void achievement_triggered(const rc_client_achievement_t* achievement)
      image_data = download_and_cache_image(achievement_badge, url);
   }
 
-  show_popup_message(image_data, "Achievement Unlocked", achievement->title);
+  if (achievement->category == RC_CLIENT_ACHIEVEMENT_CATEGORY_UNOFFICIAL)
+     message = "Unofficial Achievement Unlocked";
+
+  show_popup_message(image_data, message, achievement->title);
 
   // it's nice to also give an audio cue when an achievement is unlocked
   play_sound("unlock.wav");
