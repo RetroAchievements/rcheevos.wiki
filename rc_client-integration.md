@@ -874,6 +874,20 @@ When the emulator is paused (for whatever reason), you should not be calling [[r
 
 When the emulator is paused, the screen should be obscured - usually with a surface that is at least 70% opaque showing information about the emulator, game, or achievements. The minimizes the player's ability to analyze the screen while circumventing in-game time limitations.
 
+### Preventing Pause spam
+
+To prevent a user from mimicking slow motion by spamming the emulator pause button, we introduce a delay between successive pauses in hardcore mode. The runtime provides a [helper function](rc_client_can_pause) that counts how many times rc_client_do_frame is called between calls to the helper function. It should be called just before any time that the emulator tries to pause. If it returns false, the emulator should not allow the pause.
+
+```
+static void emulator_pause()
+{
+  if (!rc_client_can_pause(g_client, NULL))
+    return;
+
+  // actual emulator pausing code goes here.
+}
+```
+
 ## Server Errors
 
 When a request times out, the server callback should be called with a NULL `response_body`. For client initiated functionality (like loading the game), the callback will be called with an error indicator. For things like achievement unlocks, the server will automatically queue up the request to happen again after a delay. Queued up retries will be dispatched to the server_call handler during the rc_client_do_frame or rc_client_idle calls.
