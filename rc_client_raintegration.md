@@ -231,6 +231,15 @@ static void load_integration_callback(int result, const char* error_message, rc_
 }
 ```
 
+If calling [[rc_client_begin_load_game]] instead of [[rc_client_begin_identify_and_load_game]], you must also explicitly set the console so the appropriate list of games will appear in the dialog.
+```
+void load_game(const char* hash)
+{
+  rc_client_raintegration_set_console_id(g_client, RC_CONSOLE_SUPER_NINTENDO);
+  rc_client_begin_load_game(g_client, hash, load_game_callback, NULL);
+}
+```
+
 ## Preventing Loss of Changes
 
 Before unloading a game, the client should [check for modifications](rc_client_raintegration_has_modifications) and prompt the user whether or not to proceed with unloading the game.
