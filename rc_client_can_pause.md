@@ -25,7 +25,7 @@ The value can be used to display an on-screen message by dividing by the framera
 
 If the user has paused very recently, the function returns zero, and `frames_remaining` is set to the number of frames that must be processed before pause will be allowed again.
 
-Otherwise, the function returns non-zero, and the delay for the next pause is increased. This continues to compound until the delay reaches 5 seconds between pauses. The delay to the next pause decays if [[rc_client_do_frame]] is called enough times between calls to `rc_client_can_pause`.
+Otherwise, the function returns non-zero, and the delay for the next pause is increased. This continues to compound until the delay reaches 300 frames (5 seconds at 60fps) between pauses. The delay to the next pause decays if [[rc_client_do_frame]] is called enough times between calls to `rc_client_can_pause`.
 
 ### Remarks
 
