@@ -872,7 +872,7 @@ If a game doesn't have any RetroAchievements functionality (achievements, leader
 
 When the emulator is paused (for whatever reason), you should not be calling [[rc_client_do_frame]]. Instead, you should call [[rc_client_idle]] - preferably at least one a second. rc_client_idle manages routine communication with the server to ensure the player remains in the Active Players list. It's already called internally by rc_client_do_frame, so you only need to explicitly call it when you're not calling rc_client_do_frame.
 
-When the emulator is paused, the screen should be obscured - usually with a surface that is at least 70% opaque showing information about the emulator, game, or achievements. The minimizes the player's ability to analyze the screen while circumventing in-game time limitations.
+When the emulator is paused, the screen _should_ be obscured - usually with a surface that is at least 70% opaque showing information about the emulator, game, or achievements. The minimizes the player's ability to analyze the screen while circumventing in-game time limitations. This is not a hard requirement because the player can just take a screenshot before pausing and still analyze things while the emulator is paused.
 
 ### Preventing Pause spam
 
