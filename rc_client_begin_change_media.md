@@ -90,6 +90,8 @@ Requires `RC_CLIENT_SUPPORTS_HASH` to be defined on 11.2+
 
 ### See also
 
+[[rc_client_begin_change_media_from_hash]]
+
 [[rc_client_begin_identify_and_load_game]]
 
 [[rc_client_begin_load_game]]
