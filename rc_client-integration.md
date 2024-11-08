@@ -412,6 +412,8 @@ Then, after each frame is rendered, we need to process achievements:
   rc_client_do_frame(g_client);
 ```
 
+> **NOTE**: `rc_client_do_frame` should be called for every frame, whether or not the emulator actually displays them. Frames not shown due to fast-forwarding or the emulator struggling to keep up still need to be processed by the achievements code.
+
 At this point, the runtime should be fully functional. You should be able to unlock achievements and submit leaderboard entries (though you'll only see a log message instead of any sort of on-screen message). You should also be able to send updated rich presence to the server (first update after thirty seconds, then every two minutes).
 
 Next, we need to start hooking up the UI.
