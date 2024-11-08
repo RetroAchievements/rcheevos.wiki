@@ -105,6 +105,36 @@ At this point, you should be able to create and destroy an `rc_client_t` instanc
 
 Note: To pass custom data to the `server_call_function`, `read_memory_function`, or any other callback, you can attach a single object the `rc_client_t` instance via [[rc_client_set_userdata]]. That can then be retrieved in the callback by calling [[rc_client_get_userdata]].
 
+### User-Agent Header
+
+The RetroAchievements server uses the User-Agent header for version negotiation. The expected format for an rc_client integration request User-Agent header is:
+```
+<product>/<product-version> (<system-information>) <extensions>
+```
+* `<product>` must uniquely identify the client and should contain no spaces.
+* `<product-version>` must be numeric and increase via [semantic versioning](https://en.wikipedia.org/wiki/Software_versioning#Semantic_versioning) logic. 
+  - Version parts may be separated by periods or hyphens.
+  - A date does increase as long as it's padded and ordered year-month-day.
+  - Other descriptors like a git tag, branch name, or the fact that it's a debug build may be appended after the main part of the version, and will be treated as a value greater than 0 when doing version comparisons.
+  - Git tags by themselves do not increase, and cannot solely be used to identify the product version.
+* `<system-information>` specifies information about where the client is running. Typically, it's the OS and OS version. This field is optional.
+* `<extensions>` allow more dependency information to be provided, such as the [rcheevos version](https://github.com/RetroAchievements/rcheevos/wiki/rc_client_get_user_agent_clause) or plugin/core versions). This field is optional.
+
+Some examples of valid User-Agents:
+```
+MyClient/1.0
+MyClient/1.2.1 (Windows 8 x64 Build 9200 6.2) picodrive_libretro/1.99-462f305
+MyClient/1.2.1 (Linux 6.1)
+MyClient/1.2.2-debug
+MyClient/1.2.2-x64
+MyClient/1.2.2-05a94e4
+MyClient/1.2.2-branch_name
+MyClient/1.2.2 branch:branch_name
+MyClient/241016 rcheevos/11.5
+```
+
+If a User-Agent header is not provided, not recognized, or a numeric version cannot be extracted from the User-Agent header, the server will turn hardcore unlock requests into softcore unlock requests. Please [contact RAdmin](https://retroachievements.org/messages/create?to=RAdmin) to have your client validated for hardcore support.
+
 ## Login
 
 The first thing we need to do is [log in the user](rc_client_begin_login_with_password). This will trigger the `server_call` callback to make a server request and validate a full end-to-end server interaction.
@@ -861,6 +891,8 @@ static void event_handler(const rc_client_event_t* event, rc_client_t* client)
   }
 }
 ```
+
+> **NOTE**: The server may demote hardcore unlocks to softcore if the User-Agent is not recognized. See [User-Agent Header](#user-agent-header) section for more details on how to get your client validated.
 
 ### Automatically disable hardcore for games without achievements
 
