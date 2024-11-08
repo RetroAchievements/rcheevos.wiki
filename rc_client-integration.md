@@ -118,7 +118,7 @@ The RetroAchievements server uses the User-Agent header for version negotiation.
   - Other descriptors like a git tag, branch name, or the fact that it's a debug build may be appended after the main part of the version, and will be treated as a value greater than 0 when doing version comparisons.
   - Git tags by themselves do not increase, and cannot solely be used to identify the product version.
 * `<system-information>` specifies information about where the client is running. Typically, it's the OS and OS version. This field is optional.
-* `<extensions>` allow more dependency information to be provided, such as the [rcheevos version](https://github.com/RetroAchievements/rcheevos/wiki/rc_client_get_user_agent_clause) or plugin/core versions). This field is optional.
+* `<extensions>` allow more dependency information to be provided, such as the [rcheevos version](https://github.com/RetroAchievements/rcheevos/wiki/rc_client_get_user_agent_clause) or plugin/core versions. This field is optional.
 
 Some examples of valid User-Agents:
 ```
@@ -902,7 +902,7 @@ If a game doesn't have any RetroAchievements functionality (achievements, leader
 
 ## Emulator Pause
 
-When the emulator is paused (for whatever reason), you should not be calling [[rc_client_do_frame]]. Instead, you should call [[rc_client_idle]] - preferably at least one a second. rc_client_idle manages routine communication with the server to ensure the player remains in the Active Players list. It's already called internally by rc_client_do_frame, so you only need to explicitly call it when you're not calling rc_client_do_frame.
+When the emulator is paused (for whatever reason), you should not be calling [[rc_client_do_frame]]. Instead, you should call [[rc_client_idle]] - preferably at least once a second. rc_client_idle manages routine communication with the server to ensure the player remains in the Active Players list. It's already called internally by rc_client_do_frame, so you only need to explicitly call it when you're not calling rc_client_do_frame.
 
 When the emulator is paused, the screen _should_ be obscured - usually with a surface that is at least 70% opaque showing information about the emulator, game, or achievements. The minimizes the player's ability to analyze the screen while circumventing in-game time limitations. This is not a hard requirement because the player can just take a screenshot before pausing and still analyze things while the emulator is paused.
 
