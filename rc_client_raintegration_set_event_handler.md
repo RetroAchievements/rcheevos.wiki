@@ -66,6 +66,12 @@ The menu item associated to the event (for menu item events).
 
 The `checked` state of the `menu_item` has changed.
 
+#### RC_CLIENT_RAINTEGRATION_EVENT_MENU_CHANGED 
+
+One or more items has been added to or removed from the menu and it should be [rebuilt](rc_client_raintegration_rebuild_submenu).
+
+(*Minimum version*: 11.5.0)
+
 #### RC_CLIENT_RAINTEGRATION_EVENT_HARDCORE_CHANGED
 
 [Hardcore mode](rc_client_get_hardcore_enabled) has changed.
