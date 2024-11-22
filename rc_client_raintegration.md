@@ -97,11 +97,6 @@ static void raintegration_event_handler(const rc_client_raintegration_event_t* e
 {
    switch (event->type)
    {
-      case RC_CLIENT_RAINTEGRATION_EVENT_MENUITEM_CHECKED_CHANGED:
-         // The checked state of one of the menu items has changed and should be reflected in the UI.
-         // Call the handy helper function if the menu was created by rc_client_raintegration_rebuild_submenu.
-         rc_client_raintegration_update_menu_item(client, event->menu_item);
-         break;
       case RC_CLIENT_RAINTEGRATION_EVENT_PAUSE:
          // The toolkit has hit a breakpoint and wants to pause the emulator. Do so.
          pause_emulator();
@@ -111,6 +106,16 @@ static void raintegration_event_handler(const rc_client_raintegration_event_t* e
          // The frontend doesn't necessarily need to know that this value changed, they can still query it whenever
          // it's appropriate, but the event lets the frontend do things like enable/disable rewind or cheats.
          handle_hardcore_changed();
+         break;
+      case RC_CLIENT_RAINTEGRATION_EVENT_MENU_CHANGED:
+         // One or more items have been added to or removed from the integration menu. Update the UI.
+         // If the menu was created by rc_client_raintegration_rebuild_submenu, call it again to rebuild the submenu.
+         rc_client_raintegration_rebuild_submenu(client, GetMenu(g_hWnd));
+         break;
+      case RC_CLIENT_RAINTEGRATION_EVENT_MENUITEM_CHECKED_CHANGED:
+         // The checked state of one of the menu items has changed and should be reflected in the UI.
+         // Call the handy helper function if the menu was created by rc_client_raintegration_rebuild_submenu.
+         rc_client_raintegration_update_menu_item(client, event->menu_item);
          break;
       default:
          log_message("Unsupported raintegration event %u\n", event->type);
