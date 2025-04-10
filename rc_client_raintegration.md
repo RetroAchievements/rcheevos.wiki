@@ -264,4 +264,6 @@ int raintegration_confirm_unload_game()
 
 ## Other Things to Consider
 
+In addition to the memory reads/writes occurring within the [[rc_client_do_frame]] call, memory read/writes can also occur as the result of user interface actions. For example, changing the current address or performing a search in the Memory Viewer will read a bunch of memory from the emulator. Editing the memory in the Memory Viewer will write memory to the emulator. If you're not calling `rc_client_do_frame` on the same thread that is processing the UI events, you may want to add thread-safety functionality to the read/write functions.
+
 If, for whatever reason, you destroy the main window and create a new one, you should let the DLL know by calling [[rc_client_raintegration_update_main_window_handle]].
