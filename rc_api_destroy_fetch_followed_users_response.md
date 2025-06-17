@@ -16,7 +16,7 @@ The `rc_api_fetch_followed_users_response_t` to destroy.
 
 ### Remarks
 
-`rc_api_fetch_followed_users_response_t` objects are initialized by the [[rc_api_process_fetch_followed_users_response]] function.
+`rc_api_fetch_followed_users_response_t` objects are initialized by the [[rc_api_process_fetch_followed_users_server_response]] function.
 
 *Minimum version*: 12.0.0
 
@@ -24,4 +24,4 @@ The `rc_api_fetch_followed_users_response_t` to destroy.
 
 [[rc_api_init_fetch_followed_users_request]]
 
-[[rc_api_process_fetch_followed_users_response]]
+[[rc_api_process_fetch_followed_users_server_response]]
