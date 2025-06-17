@@ -1,5 +1,7 @@
 Specifies the host to use for rapi image requests.
 
+_**Deprecated**_: Use `avatar_url` and `badge_url` fields of API responses.
+
 ### Syntax
 
 ```c
