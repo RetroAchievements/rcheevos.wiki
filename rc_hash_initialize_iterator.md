@@ -4,7 +4,7 @@ Initializes an iterator object for use with the [[rc_hash_iterate]] function.
 
 ```c
 void rc_hash_initialize_iterator(
-    struct rc_hash_iterator* iterator, 
+    rc_hash_iterator_t* iterator, 
     const char* path, 
     uint8_t* buffer, 
     size_t buffer_size
@@ -29,6 +29,47 @@ Pointer to the data to be hashed (usually an in-memory copy of the game file). I
 
 The number of bytes pointed to by the `buffer` parameter. Ignored if `buffer` is NULL.
 
+---
+
+### rc_hash_iterator_t
+
+```c
+typedef struct rc_hash_iterator {
+  const uint8_t* buffer;
+  size_t buffer_size;
+  uint8_t consoles[12];
+  int index;
+  const char* path;
+
+  rc_hash_callbacks_t callbacks;
+} rc_hash_iterator_t;
+```
+
+The first five fields are used for iterating/generating hashes and should not be modified by the caller.
+
+`callbacks` (Minimum version: 12.0.0)
+
+A set of functions that can be provided for additional information about the hashing process. These should be set _after_ initializing the iterator.
+
+---
+
+### rc_hash_callbacks_t
+
+```c
+typedef struct rc_hash_callbacks {
+  rc_hash_message_callback verbose_message;
+  rc_hash_message_callback error_message;
+} rc_hash_callbacks_t;
+```
+
+`verbose_message`
+
+Specifies a function to be called for detailed information about the hashing process.
+
+`error_message`
+
+Specifies a function to be called when an error occurs.
+
 ### Remarks
 
 If `buffer` is provided, `path` may be a filename (without an actual path). As rcheevos does not natively support compressed files, this could be the name of the file extracted from the archive, where `buffer` is the data extracted from the archive.
@@ -36,6 +77,8 @@ If `buffer` is provided, `path` may be a filename (without an actual path). As r
 *Minimum version*: 9.0.0
 
 ### See also
+
+[[rc_hash_generate]]
 
 [[rc_hash_iterate]]
 
