@@ -36,6 +36,7 @@ struct rc_api_login_response_t
   unsigned score;
   unsigned num_unread_messages;
   const char* display_name;
+  const char* avatar_url;
   rc_api_response_t response;
 };
 ```
@@ -59,6 +60,10 @@ The number of unread messages in the player's inbox on the website.
 `display_name`(Minimum version: 10.3.3)
 
 The preferred display name of the user that was logged in. This should be used whenever the user's name is shown by the client.
+
+`avatar_url`(Minimum version: 12.0.0)
+
+A URL to the user's avatar image.
 
 `response`
 
