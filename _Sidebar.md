@@ -119,12 +119,15 @@
 #### common
 * [[rc_api_destroy_request]]
 #### user
+* [[rc_api_destroy_fetch_followed_users_response]]
 * [[rc_api_destroy_fetch_user_unlocks_response]]
 * [[rc_api_destroy_login_response]]
 * [[rc_api_destroy_start_session_response]]
+* [[rc_api_init_fetch_followed_users_request]]
 * [[rc_api_init_fetch_user_unlocks_request]]
 * [[rc_api_init_login_request]]
 * [[rc_api_init_start_session_request]]
+* [[rc_api_process_fetch_followed_users_server_response]]
 * [[rc_api_process_fetch_user_unlocks_response]]
 * [[rc_api_process_login_response]]
 * [[rc_api_process_start_session_response]]
