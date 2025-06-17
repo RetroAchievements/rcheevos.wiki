@@ -116,9 +116,7 @@ struct rc_api_lboard_info_entry_t
 
 The name of the user associated to the entry.
 
-`avatar_url`
-
-*Minimum version*: 12.0.0
+`avatar_url`(Minimum version: 12.0.0)
 
 A URL to the user's avatar image.
 
