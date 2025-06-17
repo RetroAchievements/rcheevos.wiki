@@ -41,6 +41,11 @@ typedef struct rc_client_achievement_t {
   uint8_t category;
   uint8_t bucket;
   uint8_t unlocked;
+  float rarity;
+  float rarity_hardcore;
+  uint8_t type;
+  const char* badge_url;
+  const char* badge_locked_url;
 } rc_client_achievement_t;
 ```
 
@@ -108,9 +113,40 @@ Bitflags representing whether the user has unlocked the achievement in hardcore 
 
 To detect if the user has unlocked the achievement for the currently specified hardcore state (see [[rc_client_set_hardcore_enabled]]), check for `state == RC_CLIENT_ACHIEVEMENT_STATE_UNLOCKED`.
 
+`rarity`(Minimum version: 11.7.0)
+
+The percentage of players who have earned this achievement (0.0-100.0).
+
+`rarity_hardcore`(Minimum version: 11.7.0)
+
+The percentage of players who have earned this achievement in hardcore (0.0-100.0).
+
+`type`(Minimum version: 11.7.0)
+
+The type of the achievement
+
+| type| description |
+| --- | ----------- |
+| RC_CLIENT_ACHIEVEMENT_TYPE_STANDARD | No special marking |
+| RC_CLIENT_ACHIEVEMENT_TYPE_MISSABLE | The achievement cannot be earned after some point in the playthrough and would require another playthrough if missed |
+| RC_CLIENT_ACHIEVEMENT_TYPE_PROGRESSION | The achievement is required to beat the game |
+| RC_CLIENT_ACHIEVEMENT_TYPE_WIN | The achievement indicates the game has been beaten |
+
+In order to earn a beaten badge, the player must earn all PROGRESSION achievements and at least one WIN achievement. To master the game, the player must earn all achievements.
+
+`badge_url`(Minimum version: 12.0.0)
+
+A URL to the achievement's badge image.
+
+`badge_locked_url`(Minimum version: 12.0.0)
+
+A URL to the locked version of the achievement's badge image. Typically, this is just a slightly-blurred greyscale version of the badge image.
+
 ### Remarks
 
 `measured_progress`, `measured_percent`, and `bucket` are recalculated on demand (when [[rc_client_get_achievement_info]] or [[rc_client_create_achievement_list]] is called, or when the achievement is passed to an event handler). If you store a reference to the `rc_client_achievement_t`, those fields may become stale.
+
+`rarity` and `rarity_hardcore` are calculated assuming the player has earned the achievement so the rarity can be displayed in the achievement unlocked popup. Anything with less than a 10% earn rate is considered rare and the client can choose to mark them as such and/or have a special unlock sound.
 
 *Minimum version*: 11.0.0
 
