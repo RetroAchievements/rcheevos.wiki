@@ -30,6 +30,7 @@ typedef struct rc_client_user_t {
   uint32_t score;
   uint32_t score_softcore;
   uint32_t num_unread_messages;
+  const char* avatar_url;
 } rc_client_user_t;
 ```
 
@@ -56,6 +57,10 @@ The number of softcore points that the user has earned.
 `num_unread_messages`
 
 The number of unread messages that are waiting for the user on the server.
+
+`avatar_url`(Minimum version: 12.0.0)
+
+A URL to the user's avatar image.
 
 ### Remarks
 
