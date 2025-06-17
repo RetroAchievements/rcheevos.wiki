@@ -64,6 +64,6 @@ The `rc_api_request_t` must be destroyed by [[rc_api_destroy_request]] after the
 
 [[rc_api_destroy_request]]
 
-[[rc_api_process_fetch_followed_users_response]]
+[[rc_api_process_fetch_followed_users_server_response]]
 
 [[rc_api_destroy_fetch_followed_users_response]]
