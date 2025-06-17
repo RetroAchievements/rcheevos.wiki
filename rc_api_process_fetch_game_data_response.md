@@ -102,6 +102,11 @@ struct rc_api_achievement_definition_t
   const char* badge_name;
   time_t created;
   time_t updated;
+  uint32_t type;
+  float rarity;
+  float rarity_hardcore;
+  const char* badge_url;
+  const char* badge_locked_url;
 }
 ```
 
@@ -144,6 +149,26 @@ When the achievement was first created.
 `updated`
 
 When the achievement was last updated.
+
+`type` (Minimum version: 11.7.0)
+
+The achievement type (win/progression/missable).
+
+`rarity` (Minimum version: 11.7.0)
+
+The approximate rarity of the achievement (X% of users have earned the achievement).
+
+`rarity_hardcore` (Minimum version: 11.7.0)
+
+The approximate rarity of the achievement in hardcore (X% of users have earned the achievement in hardcore).
+
+`badge_url` (Minimum version: 12.0.0)
+
+The URL for the achievement badge.
+
+`badge_locked_url` (Minimum version: 12.0.0)
+
+The URL for the locked achievement badge.
 
 -----
 
