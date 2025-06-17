@@ -150,7 +150,7 @@
 * [[rc_api_init_submit_lboard_entry_request]]
 * [[rc_api_process_award_achievement_response]]
 * [[rc_api_process_fetch_game_data_response]]
-* [[rc_api_process_fetch_game_sets_response]]
+* [[rc_api_process_fetch_game_sets_server_response]]
 * [[rc_api_process_ping_response]]
 * [[rc_api_process_resolve_hash_response]]
 * [[rc_api_process_submit_lboard_entry_response]]
