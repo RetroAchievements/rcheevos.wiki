@@ -77,6 +77,7 @@ Common server-provided response information. Contains a `succeeded` flag, and an
 struct rc_api_achievement_awarded_entry_t
 {
   const char* username;
+  const char* avatar_url;
   time_t awarded;
 }
 ```
@@ -85,7 +86,13 @@ struct rc_api_achievement_awarded_entry_t
 
 The name of the user associated to the entry.
 
-`submitted`
+`avatar_url`
+
+*Minimum version*: 12.0.0
+
+A URL to the user's avatar image.
+
+`awarded`
 
 When the user was awarded the achievement.
 
