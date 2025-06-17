@@ -3,7 +3,7 @@ Switches the loaded media for the active game.
 ### Syntax
 
 ```c
-rc_client_async_handle_t* rc_client_begin_change_media(
+rc_client_async_handle_t* rc_client_begin_identify_and_change_media(
     rc_client_t* client,
     const char* file_path,
     const uint8_t* data,
@@ -86,11 +86,11 @@ If a hash cannot be generated for the new media, it is assumed to not be able to
 
 Requires `RC_CLIENT_SUPPORTS_HASH` to be defined on 11.2+
 
-*Minimum version*: 11.0.0
+*Minimum version*: 11.0.0 (renamed from `rc_client_begin_change_media` in 12.0.0)
 
 ### See also
 
-[[rc_client_begin_change_media_from_hash]]
+[[rc_client_begin_change_media]]
 
 [[rc_client_begin_identify_and_load_game]]
 
