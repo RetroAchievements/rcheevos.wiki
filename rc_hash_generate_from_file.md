@@ -1,5 +1,7 @@
 Generates a RetroAchievements hash from a file.
 
+_**Deprecated**_: Use [[rc_hash_generate]] instead.
+
 ### Syntax
 
 ```c
@@ -39,6 +41,8 @@ If the file has already been loaded into memory, consider using [[rc_hash_genera
 Additional details about the hashing process can be captured by [[rc_hash_init_verbose_message_callback]].
 
 *Minimum version*: 9.0.0
+
+*Deprecated version*: 12.0.0
 
 ### See also
 
