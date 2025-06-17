@@ -104,6 +104,7 @@ Common server-provided response information. Contains a `succeeded` flag, and an
 struct rc_api_lboard_info_entry_t
 {
   const char* username;
+  const char* avatar_url
   unsigned rank;
   unsigned index;
   int score;
@@ -114,6 +115,12 @@ struct rc_api_lboard_info_entry_t
 `username`
 
 The name of the user associated to the entry.
+
+`avatar_url`
+
+*Minimum version*: 12.0.0
+
+A URL to the user's avatar image.
 
 `rank`
 
