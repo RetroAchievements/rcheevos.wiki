@@ -5,7 +5,7 @@ Generates the next hash associated to an `rc_hash_iterator`.
 ```c
 int rc_hash_iterate(
     char hash[33], 
-    struct rc_hash_iterator* iterator
+    rc_hash_iterator_t* iterator
 );
 ```
 
@@ -25,13 +25,13 @@ If a hash was generated, the return value is non-zero and `hash` will be populat
 
 If no hash was generated, the return value is zero. This usually means there are no more applicable hashes for the provided content. 
 
-If no has was generated as the result of a failure, the failure could be captured by registering a handler with [[rc_hash_init_error_message_callback]].
+If no has was generated as the result of a failure, the failure could be captured by registering a handler in the iterator callbacks.
 
 ### Remarks
 
-This function is normally called when the console associate to the content is not known. If the console is known, it's preferable to call [[rc_hash_generate_from_file]] or [[rc_hash_generate_from_buffer]].
+This function is normally called when the console associate to the content is not known. If the console is known, it's preferable to call [[rc_hash_generate]].
 
-Additional details about the hashing process can be captured by [[rc_hash_init_verbose_message_callback]].
+Additional details about the hashing process can be captured by registering a handler in the iterator callbacks.
 
 *Minimum version*: 9.0.0
 
@@ -41,10 +41,4 @@ Additional details about the hashing process can be captured by [[rc_hash_init_v
 
 [[rc_hash_destroy_iterator]]
 
-[[rc_hash_generate_from_file]]
-
-[[rc_hash_generate_from_buffer]]
-
-[[rc_hash_init_error_message_callback]]
-
-[[rc_hash_init_verbose_message_callback]]
+[[rc_hash_generate]]
