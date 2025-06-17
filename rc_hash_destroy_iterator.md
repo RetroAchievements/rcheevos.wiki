@@ -20,6 +20,8 @@ Pointer to the `rc_hash_iterator` object to be destroyed.
 
 ### See also
 
+[[rc_hash_generate]]
+
 [[rc_hash_initialize_iterator]]
 
 [[rc_hash_iterate]]
