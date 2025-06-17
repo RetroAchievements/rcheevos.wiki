@@ -4,7 +4,7 @@ Releases resources allocated by [[rc_hash_initialize_iterator]].
 
 ```c
 void rc_hash_destroy_iterator(
-    struct rc_hash_iterator* iterator
+    rc_hash_iterator_t* iterator
 );
 ```
 
