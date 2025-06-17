@@ -1,5 +1,7 @@
 Generates a RetroAchievements hash from a block of memory.
 
+_**Deprecated**_: use [[rc_hash_generate]] instead.
+
 ### Syntax
 
 ```c
@@ -44,6 +46,8 @@ This function is normally called when the game has already been loaded into memo
 Additional details about the hashing process can be captured by [[rc_hash_init_verbose_message_callback]].
 
 *Minimum version*: 9.0.0
+
+*Deprecated version*: 12.0.0
 
 ### See also
 
