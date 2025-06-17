@@ -1,5 +1,7 @@
 Specifies a function to be called for detailed information about the hashing process.
 
+_**Deprecated**_: Set callbacks in the `rc_hash_iterator_t` structure after calling [[rc_hash_initialize_iterator]] instead.
+
 ### Syntax
 
 ```c
@@ -17,6 +19,8 @@ A function to call for capturing detailed information about the hashing process.
 ### Remarks
 
 *Minimum version*: 9.0.0
+
+*Deprecated in*: 12.0.0
 
 ### See also
 
