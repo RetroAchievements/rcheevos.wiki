@@ -7,6 +7,13 @@ int rc_api_init_start_session_request(
     rc_api_request_t* request,
     const rc_api_start_session_request_t* api_params
 );
+
+// 12.0+ (alternate)
+int rc_api_init_start_session_request_hosted(
+    rc_api_request_t* request,
+    const rc_api_start_session_request_t* api_params,
+    const rc_api_host_t* host
+);
 ```
 
 ### Parameters
@@ -18,6 +25,10 @@ The `rc_api_request_t` to construct.
 `api_params`
 
 Pointer to a `rc_api_start_session_request_t` object containing the parameters for the new game session.
+
+`host` (Minimum version: 12.0.0)
+
+Pointer to a `rc_api_host_t` object containing custom host information.
 
 -----
 
