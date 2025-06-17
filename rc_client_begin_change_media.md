@@ -76,7 +76,7 @@ If a hash cannot be generated for the new media, it is assumed to not be able to
 
 ### See also
 
-[[rc_client_begin_change_media]]
+[[rc_client_begin_identify_and_change_media]]
 
 [[rc_client_begin_identify_and_load_game]]
 
