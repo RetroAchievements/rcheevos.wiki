@@ -118,8 +118,6 @@
 ## rapi
 #### common
 * [[rc_api_destroy_request]]
-* [[rc_api_set_host]]
-* [[rc_api_set_image_host]]
 #### user
 * [[rc_api_destroy_fetch_user_unlocks_response]]
 * [[rc_api_destroy_login_response]]
