@@ -1,5 +1,7 @@
 Allows the caller to provide their own functionality for reading files.
 
+_**Deprecated**_: Set callbacks in the `rc_hash_iterator_t` structure after calling [[rc_hash_initialize_iterator]] instead.
+
 ### Syntax
 
 ```c
