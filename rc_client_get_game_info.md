@@ -31,6 +31,7 @@ typedef struct rc_client_game_t {
   const char* title;
   const char* hash;
   const char* badge_name;
+  const char* badge_url;
 } rc_client_game_t;
 ```
 
@@ -53,6 +54,10 @@ The hash that resolved to the game.
 `badge_name`
 
 The unique identifier of the image that should be shown when loading or completing the game. See also [[rc_client_game_get_image_url]].
+
+`badge_url`(Minimum version: 12.0.0)
+
+A URL to the game's badge image.
 
 ### Remarks
 
