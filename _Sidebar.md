@@ -38,9 +38,9 @@
 #### game
 * [[rc_client_achievement_get_image_url]]
 * [[rc_client_begin_change_media]]
-* [[rc_client_begin_change_media_from_hash]]
 * [[rc_client_begin_fetch_leaderboard_entries]]
 * [[rc_client_begin_fetch_leaderboard_entries_around_user]]
+* [[rc_client_begin_identify_and_change_media]]
 * [[rc_client_begin_identify_and_load_game]]
 * [[rc_client_begin_load_game]]
 * [[rc_client_create_achievement_list]]
