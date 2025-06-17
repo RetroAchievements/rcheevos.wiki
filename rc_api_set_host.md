@@ -1,5 +1,7 @@
 Specifies the host to use for rapi requests.
 
+_**Deprecated**_: call `_hosted` version of `rc_api_init_` functions
+
 ### Syntax
 
 ```c
@@ -19,6 +21,8 @@ The base URL for rapi requests. Default is `https://retroachievements.org`.
 Primarily used to disable SSL by passing `http://retroachievements.org` as the new value, but can also be passed addresses for test sites.
 
 *Minimum version*: 10.0.0
+
+*Deprecated version*: 12.0.0
 
 ### See also
 
