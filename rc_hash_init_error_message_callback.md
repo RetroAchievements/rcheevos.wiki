@@ -1,5 +1,7 @@
 Specifies a function to be called when an error occurs.
 
+_**Deprecated**_: Set callbacks in the `rc_hash_iterator_t` structure after calling [[rc_hash_initialize_iterator]] instead.
+
 ### Syntax
 
 ```c
@@ -17,6 +19,8 @@ A function to call when an error occurs. The function will be passed a `const ch
 ### Remarks
 
 *Minimum version*: 9.0.0
+
+*Deprecated version*: 12.0.0
 
 ### See also
 
