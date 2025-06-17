@@ -43,3 +43,5 @@ Additional details about the hashing process can be captured by setting the `ver
 [[rc_hash_initialize_iterator]]
 
 [[rc_hash_iterate]]
+
+[[rc_hash_destroy_iterator]]
