@@ -59,6 +59,9 @@ A set of functions that can be provided for additional information about the has
 typedef struct rc_hash_callbacks {
   rc_hash_message_callback verbose_message;
   rc_hash_message_callback error_message;
+
+  rc_hash_filereader_t filereader;
+  rc_hash_cdreader_t cdreader;
 } rc_hash_callbacks_t;
 ```
 
@@ -69,6 +72,14 @@ Specifies a function to be called for detailed information about the hashing pro
 `error_message`
 
 Specifies a function to be called when an error occurs.
+
+`filereader`
+
+A set of functions for reading files (see [[rc_hash_init_custom_filereader]]).
+
+`cdreader`
+
+A set of functions for reading CD files (see [[rc_hash_init_custom_cdreader]]).
 
 ### Remarks
 
