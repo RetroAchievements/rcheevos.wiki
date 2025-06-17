@@ -7,6 +7,13 @@ int rc_api_init_resolve_hash_request(
     rc_api_request_t* request,
     const rc_api_resolve_hash_request_t* api_params
 );
+
+// 12.0+ (alternate)
+int rc_api_init_resolve_hash_request_hosted(
+    rc_api_request_t* request,
+    const rc_api_resolve_hash_request_t* api_params,
+    const rc_api_host_t* host
+);
 ```
 
 ### Parameters
@@ -18,6 +25,10 @@ The `rc_api_request_t` to construct.
 `api_params`
 
 Pointer to a `rc_api_resolve_hash_request_t` object containing the parameters for identifying the game associated to a hash.
+
+`host` (Minimum version: 12.0.0)
+
+Pointer to a `rc_api_host_t` object containing custom host information.
 
 -----
 
@@ -63,4 +74,4 @@ The `rc_api_request_t` must be destroyed by [[rc_api_destroy_request]] after the
 
 [[rc_api_destroy_resolve_hash_response]]
 
-[[rc_hash_generate_from_file]]
+[[rc_hash_generate]]
