@@ -1,4 +1,4 @@
-Allows the `rc_client_t` to communicate with a RetroAchievements host other than `https://retroachievements.org`.
+Allows the `rc_client_t` to provide custom functions for interacting with the file system or support custom media formats.
 
 ### Syntax
 
