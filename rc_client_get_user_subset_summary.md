@@ -1,4 +1,4 @@
-Gets a breakdown of the number of achievements in a game, and how many the user has unlocked in the current [hardcore mode](rc_client_get_hardcore_enabled).
+Gets a breakdown of the number of achievements in a loaded subset, and how many the user has unlocked in the current [hardcore mode](rc_client_get_hardcore_enabled).
 
 ### Syntax
 
