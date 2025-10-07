@@ -33,6 +33,9 @@ typedef struct rc_client_user_game_summary_t
 
   uint32_t points_core;
   uint32_t points_unlocked;
+
+  time_t beaten_time;
+  time_t completed_time;
 } rc_client_user_game_summary_t;
 ```
 
@@ -67,6 +70,14 @@ The number of points associated to core achievements in the game's set.
 `points_unlocked`
 
 The number of points associated to core achievements the user has unlocked in the current hardcore mode.
+
+`beaten_time` (Minimum version: 12.1.0)
+
+The timestamp when the user earned all progression-related achievements for the game in the current hardcore mode. (0 if not yet done).
+
+`completed_time` (Minimum version: 12.1.0)
+
+The timestamp when the user earned all achievements for the game in the current hardcore mode. (0 if not yet done).
 
 ### Remarks
 
