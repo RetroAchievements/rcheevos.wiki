@@ -61,6 +61,7 @@
   * [[rc_client_get_leaderboard_info]]
   * [[rc_client_get_load_game_state]]
   * [[rc_client_get_rich_presence_message]]
+  * [[rc_client_get_subset_info]]
   * [[rc_client_has_achievements]]
   * [[rc_client_has_leaderboards]]
   * [[rc_client_has_rich_presence]]
