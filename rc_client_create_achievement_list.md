@@ -86,7 +86,7 @@ A label for the bucket. This is automatically generated and always in English. I
 
 `subset_id`
 
-A unique identifier for a subset prefix. If `0`, no prefix should be used.
+A unique identifier for a subset prefix. If `0`, no prefix should be used. Use [[rc_client_get_subset_info]] to get the title of the subset.
 
 `bucket_type`
 
