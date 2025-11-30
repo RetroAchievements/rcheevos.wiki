@@ -20,7 +20,7 @@ Non-zero if a game is loaded and has achievements, leaderboards, or rich presenc
 
 ### Remarks
 
-Allows the client to automatically enable hard-core restricted functionality when playing a game without achievements. This is typically done by temporarily disabling hardcore while the game is loaded. If you do this, make sure to re-enable hardcore before loading the next game!
+Allows the client to automatically enable functionality normally restricted in hardcore mode when playing a game without achievements. This is typically done by temporarily disabling hardcore while the game is loaded. If you do this, make sure to re-enable hardcore before loading the next game!
 
 *Minimum version*: 11.0.0
 
