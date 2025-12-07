@@ -21,8 +21,8 @@ How the leaderboards should be grouped within the list.
 
 | grouping | description |
 | -------- | ----------- |
-| RC_CLIENT_LEADERBOARD_LIST_GROUPING_NONE | Separates achievements into All and Unsupported buckets. |
-| RC_CLIENT_LEADERBOARD_LIST_GROUPING_TRACKING| Separates achievements into Active, Inactive, and Unsupported buckets. |
+| RC_CLIENT_LEADERBOARD_LIST_GROUPING_NONE | Separates leaderboards into All and Unsupported buckets. |
+| RC_CLIENT_LEADERBOARD_LIST_GROUPING_TRACKING| Separates leaderboards into Active, Inactive, and Unsupported buckets. |
 
 ### Return value
 
@@ -79,7 +79,7 @@ A label for the bucket. This is automatically generated and always in English. I
 
 `subset_id`
 
-A unique identifier for a subset prefix. If `0`, no prefix should be used.
+A unique identifier for a subset prefix. If `0`, no prefix should be used. Use [[rc_client_get_subset_info]] to get the title of the subset.
 
 `id`
 
