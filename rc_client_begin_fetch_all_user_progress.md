@@ -6,7 +6,7 @@ Fetches a list of games for a console and the user's progress for each.
 rc_client_async_handle_t* rc_client_begin_fetch_all_user_progress(
     rc_client_t* client,
     uint32_t console_id,
-    rc_client_fetch_all_user_progress_callback_tcallback,
+    rc_client_fetch_all_user_progress_callback_t callback,
     void* callback_userdata
 );
 ```
