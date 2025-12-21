@@ -34,8 +34,10 @@
   * [[rc_client_set_userdata]]
 
   #### user
+  * [[rc_client_begin_fetch_all_user_progress]]
   * [[rc_client_begin_login_with_password]]
   * [[rc_client_begin_login_with_token]]
+  * [[rc_client_destroy_all_user_progress]]
   * [[rc_client_get_user_info]]
   * [[rc_client_get_user_game_summary]]
   * [[rc_client_get_user_subset_summary]]
@@ -80,6 +82,13 @@
   * [[rc_client_serialize_progress]]
   * [[rc_client_set_event_handler]]
   * [[rc_client_set_read_memory_function]]
+
+  #### additional data
+
+  * [[rc_client_begin_fetch_game_titles]]
+  * [[rc_client_begin_fetch_hash_library]]
+  * [[rc_client_destroy_game_title_list]]
+  * [[rc_client_destroy_hash_library]]
 
   #### rc_client_raintegration
   [Integration guide](rc_client_raintegration)
