@@ -1,4 +1,4 @@
-Releases resources associated to a `rc_client_game_title_list_t` object (including the `rc_client_game_title_list_t` object) created by [[rc_client_fetch_game_titles_callback_t]].
+Releases resources associated to a `rc_client_game_title_list_t` object (including the `rc_client_game_title_list_t` object) created by [[rc_client_begin_fetch_game_titles]].
 
 ### Syntax
 
@@ -20,4 +20,4 @@ The `rc_client_game_title_list_t` instance to destroy.
 
 ### See also
 
-[[rc_client_fetch_game_titles_callback_t]]
+[[rc_client_begin_fetch_game_titles]]
