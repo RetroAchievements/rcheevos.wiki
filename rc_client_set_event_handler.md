@@ -51,6 +51,7 @@ typedef struct rc_client_event_t
   rc_client_leaderboard_t* leaderboard;
   rc_client_leaderboard_tracker_t* leaderboard_tracker;
   rc_client_server_error_t* server_error;
+  rc_client_subset_t* subset;
 
 } rc_client_event_t;
 ```
@@ -103,7 +104,7 @@ All achievements for the game have been earned. The handler should notify the pl
 
 *Minimum version*: 12.0.0
 
-All achievements for a subset have been earned. The handler should notify the player that the subset was completed (softcore) or mastered (hardcore), preferably with the user's display name for screenshot purposes, and the user's total playtime.
+All achievements for a `subset` have been earned. The handler should notify the player that the subset was completed (softcore) or mastered (hardcore), preferably with the user's display name for screenshot purposes, and the user's total playtime.
 
 #### RC_CLIENT_EVENT_LEADERBOARD_STARTED
 
