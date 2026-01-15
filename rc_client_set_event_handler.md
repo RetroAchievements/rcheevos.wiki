@@ -106,6 +106,8 @@ All achievements for the game have been earned. The handler should notify the pl
 
 All achievements for a `subset` have been earned. The handler should notify the player that the subset was completed (softcore) or mastered (hardcore), preferably with the user's display name for screenshot purposes, and the user's total playtime.
 
+This should effectively use the same popup as the `RC_CLIENT_EVENT_GAME_COMPLETED`, but using the subset's title and badge.
+
 #### RC_CLIENT_EVENT_LEADERBOARD_STARTED
 
 A `leaderboard` attempt has started. The handler may show a message with the leaderboard title and/or description indicating the attempt started.
