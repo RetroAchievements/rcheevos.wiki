@@ -16,7 +16,7 @@ The `rc_api_fetch_game_sets_response_t` to destroy.
 
 ### Remarks
 
-`rc_api_fetch_game_sets_response_t` objects are initialized by the [[rc_api_process_fetch_game_set_server_response]] function.
+`rc_api_fetch_game_sets_response_t` objects are initialized by the [[rc_api_process_fetch_game_sets_server_response]] function.
 
 *Minimum version*: 12.0.0
 
