@@ -761,7 +761,7 @@ static void subset_completed(const rc_client_subset_t* subset)
 
   // Generate a local filename to store the downloaded image.
   snprintf(subset_badge, sizeof(subset_badge), "subset_%s.png", subset->badge_name);
-  image_data = download_and_cache_image(subset_badge, game->badge_url);
+  image_data = download_and_cache_image(subset_badge, subset->badge_url);
 
   // The popup should say "Completed SubsetTitle" or "Mastered SubsetTitle",
   // depending on whether or not hardcore is enabled.
