@@ -233,10 +233,12 @@ Some games have logic that requires seeing the user at the title screen, and if 
 ```c
 static void show_game_placard(void)
 {
-  char message[128], url[128];
+  char message[128];
   async_image_data* image_data = NULL;
   const rc_client_game_t* game = rc_client_get_game_info(g_client);
   rc_client_user_game_summary_t summary;
+  char game_badge[64];
+
   rc_client_get_user_game_summary(g_client, &summary);
 
   // Construct a message indicating the number of achievements unlocked by the user.
@@ -256,20 +258,15 @@ static void show_game_placard(void)
         summary.num_unlocked_achievements, summary.num_core_achievements);
   }
 
-  // The emulator is responsible for managing images. This uses rc_client to build
-  // the URL where the image should be downloaded from.
-  if (rc_client_game_get_image_url(game, url, sizeof(url)) == RC_OK)
-  {
-    // Generate a local filename to store the downloaded image.
-    char game_badge[64];
-    snprintf(game_badge, sizeof(game_badge), "game_%s.png", game->badge_name);
+  // The emulator is responsible for managing images.
+  // Generate a local filename to store the downloaded image.
+  snprintf(game_badge, sizeof(game_badge), "game_%s.png", game->badge_name);
 
-    // This function will download and cache the game image. It is up to the emulator
-    // to implement this logic. Similarly, the emulator has to use image_data to
-    // display the game badge in the placard, or a placeholder until the image is
-    // downloaded. None of that logic is provided in this example.
-    image_data = download_and_cache_image(game_badge, url);
-  } 
+  // This function will download and cache the game image. It is up to the emulator
+  // to implement this logic. Similarly, the emulator has to use image_data to
+  // display the game badge in the placard, or a placeholder until the image is
+  // downloaded. None of that logic is provided in this example.
+  image_data = download_and_cache_image(game_badge, game->badge_url);
 
   show_popup_message(image_data, game->title, message);
 }
@@ -295,7 +292,6 @@ After getting the game loaded, the next thing you should do is show the achievem
 ```c
 void show_achievements_menu(void)
 {
-  char url[128];
   const char* progress;
 
   // This will return a list of lists. Each top-level item is an achievement category
@@ -317,15 +313,13 @@ void show_achievements_menu(void)
     {
       const rc_client_achievement_t* achievement = list->buckets[i].achievements[j];
       async_image_data* image_data = NULL;
+      char achievement_badge[64];
 
-      if (rc_client_achievement_get_image_url(achievement, achievement->state, url, sizeof(url)) == RC_OK)
-      {
-         // Generate a local filename to store the downloaded image.
-         char achievement_badge[64];
-         snprintf("ach_%s%s.png", achievement->badge_name, 
-                  (state == RC_CLIENT_ACHIEVEMENT_STATE_UNLOCKED) ? "" : "_lock");
-         image_data = download_and_cache_image(achievement_badge, url);
-      } 
+      // Generate a local filename to store the downloaded image.
+      snprintf(achievement_badge, sizeof(achievement_badge), "ach_%s%s.png", achievement->badge_name, 
+               (state == RC_CLIENT_ACHIEVEMENT_STATE_UNLOCKED) ? "" : "_lock");
+      image_data = download_and_cache_image(achievement_badge, 
+               (state == RC_CLIENT_ACHIEVEMENT_STATE_UNLOCKED) ? achievement->badge_url : achievement->badge_locked_url);
 
       // Determine the "progress" of the achievement. This can also be used to show
       // locked/unlocked icons and progress bars.
@@ -425,20 +419,16 @@ When an achievement is unlocked, the registered event handler will be called wit
 ```c
 static void achievement_triggered(const rc_client_achievement_t* achievement)
 {
-  char url[128];
   const char* message = "Achievement Unlocked";
   async_image_data* image_data = NULL;
+  char achievement_badge[64];
 
   // the runtime already took care of dispatching the server request to notify the
   // server, we just have to tell the player.
 
-  if (rc_client_achievement_get_image_url(achievement, RC_CLIENT_ACHIEVEMENT_STATE_UNLOCKED, url, sizeof(url)) == RC_OK)
-  {
-     // Generate a local filename to store the downloaded image.
-     char achievement_badge[64];
-     snprintf("ach_%s.png", achievement->badge_name);
-     image_data = download_and_cache_image(achievement_badge, url);
-  }
+  // Generate a local filename to store the downloaded image.
+  snprintf(achievement_badge, sizeof(achievement_badge), "ach_%s.png", achievement->badge_name);
+  image_data = download_and_cache_image(achievement_badge, achievement->badge_url);
 
   if (achievement->category == RC_CLIENT_ACHIEVEMENT_CATEGORY_UNOFFICIAL)
      message = "Unofficial Achievement Unlocked";
@@ -591,16 +581,12 @@ The next widget is the challenge indicator. It normally appears as a small versi
 ```c
 static void challenge_indicator_show(const rc_client_achievement_t* achievement)
 {
-  char url[128];
   async_image_data* image_data = NULL;
+  char achievement_badge[64];
 
-  if (rc_client_achievement_get_image_url(achievement, RC_CLIENT_ACHIEVEMENT_STATE_UNLOCKED, url, sizeof(url)) == RC_OK)
-  {
-     // Generate a local filename to store the downloaded image.
-     char achievement_badge[64];
-     snprintf("ach_%s.png", achievement->badge_name);
-     image_data = download_and_cache_image(achievement_badge, url);
-  }
+  // Generate a local filename to store the downloaded image.
+  snprintf(achievement_badge, sizeof(achievement_badge), "ach_%s.png", achievement->badge_name);
+  image_data = download_and_cache_image(achievement_badge, achievement->badge_url);
 
   // Multiple challenge indicators may be shown, but only one per achievement, so key the list on the achievement ID
   create_challenge_indicator(achievement->id, image_data);
@@ -651,16 +637,12 @@ Only one progress indicator should be shown at a time. The runtime will raise ev
 ```c
 static void progress_indicator_update(const rc_client_achievement_t* achievement)
 {
-  char url[128];
   async_image_data* image_data = NULL;
+  char achievement_badge[64];
 
-  if (rc_client_achievement_get_image_url(achievement, RC_CLIENT_ACHIEVEMENT_STATE_ACTIVE, url, sizeof(url)) == RC_OK)
-  {
-     // Generate a local filename to store the downloaded image.
-     char achievement_badge[64];
-     snprintf("ach_%s_lock.png", achievement->badge_name);
-     image_data = download_and_cache_image(achievement_badge, url);
-  }
+  // Generate a local filename to store the downloaded image.
+  snprintf(achievement_badge, sizeof(achievement_badge), "ach_%s_lock.png", achievement->badge_name);
+  image_data = download_and_cache_image(achievement_badge, achievement->badge_locked_url);
 
   // The UPDATE event assumes the indicator is already visible, and just asks us to update the image/text.
   update_progress_indicator(image_data, achievement->measured_progress);
@@ -717,17 +699,13 @@ The last widget is the mastery notification
 static void game_mastered(void)
 {
   char message[128], submessage[128];
-  char url[128];
-  async_image_data* image_data = NULL;
   const rc_client_game_t* game = rc_client_get_game_info(g_client);
+  char game_badge[64];
+  async_image_data* image_data;
 
-  if (rc_client_game_get_image_url(game, url, sizeof(url)) == RC_OK)
-  {
-    // Generate a local filename to store the downloaded image.
-    char game_badge[64];
-    snprintf("game_%s.png", game->badge_name);
-    image_data = download_and_cache_image(game_badge, url);
-  }
+  // Generate a local filename to store the downloaded image.
+  snprintf(game_badge, sizeof(game_badge), "game_%s.png", game->badge_name);
+  image_data = download_and_cache_image(game_badge, game->badge_url);
 
   // The popup should say "Completed GameTitle" or "Mastered GameTitle",
   // depending on whether or not hardcore is enabled.
@@ -769,6 +747,54 @@ Here are some examples of mastery notifications:
 **RetroArch**
 
 ![image](https://github.com/RetroAchievements/rcheevos/assets/32680403/9c7f9011-d7fb-4b2b-aee1-d4c83f65ad80)
+
+### Subset completion notification
+
+This is just a different flavor of the mastery dialog.
+
+```c
+static void subset_completed(const rc_client_subset_t* subset)
+{
+  char message[128], submessage[128];
+  char subset_badge[64];
+  async_image_data* image_data;
+
+  // Generate a local filename to store the downloaded image.
+  snprintf(subset_badge, sizeof(subset_badge), "subset_%s.png", subset->badge_name);
+  image_data = download_and_cache_image(subset_badge, game->badge_url);
+
+  // The popup should say "Completed SubsetTitle" or "Mastered SubsetTitle",
+  // depending on whether or not hardcore is enabled.
+  snprintf(message, sizeof(message), "%s %s", 
+      rc_client_get_hardcore_enabled(g_client) ? "Mastered" : "Completed",
+      subset->title);
+
+  // You should also display the name of the user (for personalized screenshots).
+  // If the emulator keeps track of the user's per-game playtime, it's nice to
+  // display that too. Note that the total time is likely for the game, not the 
+  // specific subset, which is fine.
+  snprintf(submessage, sizeof(submessage), "%s (%s)",
+      rc_client_get_user_info(g_client)->display_name,
+      format_total_playtime());
+
+  show_popup_message(image_data, message, submessage);
+
+  play_sound("mastery.wav");
+}
+
+static void event_handler(const rc_client_event_t* event, rc_client_t* client)
+{
+  switch (event->type)
+  {
+    // ...
+    case RC_CLIENT_EVENT_SUBSET_COMPLETED:
+      subset_completed(event->subset);
+      break;
+    // ...
+  }
+}
+```
+
 
 ## Resetting the emulator
 
