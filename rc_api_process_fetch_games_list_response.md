@@ -55,8 +55,17 @@ Common server-provided response information. Contains a `succeeded` flag, and an
 ```c
 struct rc_api_game_list_entry_t
 {
-  unsigned id;
+  uint32_t id;
+  uint32_t num_achievements;
+  uint32_t num_leaderboards;
+  uint32_t points;
   const char* name;
+  const char* image_name;
+  const char* image_url;
+  const char** supported_hashes;
+  const char** unsupported_hashes;
+  uint32_t num_supported_hashes;
+  uint32_t num_unsupported_hashes;
 };
 ```
 
@@ -64,9 +73,45 @@ struct rc_api_game_list_entry_t
 
 The unique identifier of the game.
 
+`num_achievements` (Minimum version: 12.4)
+
+The number of promoted achievements for the game.
+
+`num_leaderboards` (Minimum version: 12.4)
+
+The number of promoted achievements for the game.
+
+`points` (Minimum version: 12.4)
+
+The number of points the player can earn for completing all of the achievements for the game.
+
 `name`
 
 The title of the game.
+
+`image_name` (Minimum version: 12.4)
+
+The image name to pass to [rc_api_init_fetch_image_request](https://github.com/RetroAchievements/rcheevos/wiki/rc_api_init_fetch_image_request) for the game.
+
+`image_url` (Minimum version: 12.4)
+
+The URL to download the game image from.
+
+`supported_hashes` (Minim version: 12.4)
+
+An array of RetroAchievement hashes that can be used to load and earn the achievements for the game.
+
+`unsupported_hashes` (Minim version: 12.4)
+
+An array of RetroAchievement hashes that are associated to the game, but cannot be used to load and earn the achievements for the game.
+
+`num_supported_hashes` (Minim version: 12.4)
+
+The number of items in the `supported_hashes` array.
+
+`num_unsupported_hashes` (Minim version: 12.4)
+
+The number of items in the `unsupported_hashes` array.
 
 ### Return value
 
