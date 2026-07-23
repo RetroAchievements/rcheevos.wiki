@@ -86,8 +86,10 @@
 
   #### additional data
 
+  * [[rc_client_begin_fetch_game_list]]
   * [[rc_client_begin_fetch_game_titles]]
   * [[rc_client_begin_fetch_hash_library]]
+  * [[rc_client_destroy_game_list]]
   * [[rc_client_destroy_game_title_list]]
   * [[rc_client_destroy_hash_library]]
 
