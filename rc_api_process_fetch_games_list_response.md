@@ -97,19 +97,19 @@ The image name to pass to [rc_api_init_fetch_image_request](https://github.com/R
 
 The URL to download the game image from.
 
-`supported_hashes` (Minim version: 12.4)
+`supported_hashes` (Minimum version: 12.4)
 
 An array of RetroAchievement hashes that can be used to load and earn the achievements for the game.
 
-`unsupported_hashes` (Minim version: 12.4)
+`unsupported_hashes` (Minimum version: 12.4)
 
 An array of RetroAchievement hashes that are associated to the game, but cannot be used to load and earn the achievements for the game.
 
-`num_supported_hashes` (Minim version: 12.4)
+`num_supported_hashes` (Minimum version: 12.4)
 
 The number of items in the `supported_hashes` array.
 
-`num_unsupported_hashes` (Minim version: 12.4)
+`num_unsupported_hashes` (Minimum version: 12.4)
 
 The number of items in the `unsupported_hashes` array.
 
