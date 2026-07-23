@@ -31,6 +31,7 @@ typedef struct rc_client_user_t {
   uint32_t score_softcore;
   uint32_t num_unread_messages;
   const char* avatar_url;
+  time_t avatar_last_updated;
 } rc_client_user_t;
 ```
 
@@ -58,9 +59,13 @@ The number of softcore points that the user has earned.
 
 The number of unread messages that are waiting for the user on the server.
 
-`avatar_url`(Minimum version: 12.0.0)
+`avatar_url` (Minimum version: 12.0.0)
 
 A URL to the user's avatar image.
+
+`avatar_last_updated` (Minimum version: 12.4.0)
+
+The timestamp when the user last changed their avatar. If newer than the timestamp of a locally cached avatar, the avatar should be refetched from the server.
 
 ### Remarks
 
