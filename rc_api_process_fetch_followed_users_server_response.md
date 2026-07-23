@@ -49,6 +49,7 @@ struct rc_api_followed_user_t
 {
   const char* display_name;
   const char* avatar_url;
+  time_t avatar_last_updated;
   rc_api_followed_user_activity_t recent_activity;
   uint32_t score;
 };
@@ -58,9 +59,13 @@ struct rc_api_followed_user_t
 
 The followed user's display name.
 
-`avatar_url`
+`avatar_url` (Minimum version: 12.0.0)
 
 A URL to the followed user's avatar image.
+
+`avatar_last_updated` (Minimum version: 12.4.0)
+
+The timestamp when the user last changed their avatar. If newer than the timestamp of a locally cached avatar, the avatar should be refetched from the server.
 
 `recent_activity`
 
