@@ -37,6 +37,7 @@ struct rc_api_login_response_t
   unsigned num_unread_messages;
   const char* display_name;
   const char* avatar_url;
+  time_t avatar_last_updated;
   rc_api_response_t response;
 };
 ```
@@ -64,6 +65,10 @@ The preferred display name of the user that was logged in. This should be used w
 `avatar_url`(Minimum version: 12.0.0)
 
 A URL to the user's avatar image.
+
+`avatar_last_updated` (Minimum version: 12.4.0)
+
+The timestamp when the user last changed their avatar. If newer than the timestamp of a locally cached avatar, the avatar should be refetched from the server.
 
 `response`
 
