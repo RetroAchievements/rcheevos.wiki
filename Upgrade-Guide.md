@@ -1,0 +1,58 @@
+# 13.0
+
+### Renamed/relocated files
+
+| Before | After |
+| ------ | ----- |
+| `src/rapi/*` | `src/api/*` |
+| `src/rc_client.c` | `src/client/rc_client.c` |
+| `src/compat.c` | `src/common/rc_compat.c` |
+| `src/rc_util.c` | `src/common/rc_util.c` |
+| `src/rc_version.c` | `src/common/rc_version.c` |
+| `src/rhash/*` | `src/hash/*` |
+| `src/rc_libretro.c` | `src/libretro/rc_libretro.c` |
+| `src/rcheevos/*` | `src/runtime/*` |
+
+### Renamed functions
+
+| Before | After |
+| ------ | ------|
+| `rc_client_get_unofficial_enabled` | `rc_client_get_unpromoted_enabled` |
+| `rc_client_set_unofficial_enabled` | `rc_client_set_unpromoted_enabled` |
+
+### Renamed structures and enums
+
+| Before | After |
+| ------ | ----- |
+| `rc_api_award_achievement_response_t.new_player_score_softcore` | `rc_api_award_achievement_response_t.new_player_score_casual` |
+| `rc_api_login_response_t.score_softcore` | `rc_api_login_response_t.score_casual` |
+| `rc_client_external_t.get_unofficial_enabled` | `rc_client_external_t.get_unpromoted_enabled` |
+| `rc_client_external_t.set_unofficial_enabled` | `rc_client_external_t.set_unpromoted_enabled` |
+| `rc_client_user_game_summary_t.num_core_achievements` | `rc_client_user_game_summary_t.num_promoted_achievements` |
+| `rc_client_user_game_summary_t.num_unofficial_achievements` | `rc_client_user_game_summary_t.num_unpromoted_achievements` |
+| `rc_client_user_game_summary_t.points_core` | `rc_client_user_game_summary_t.points_available` |
+| `rc_client_user_t.score_softcore` | `rc_client_user_t.score_casual` |
+| `RC_ACHIEVEMENT_CATEGORY_CORE` | `RC_ACHIEVEMENT_CATEGORY_PROMOTED` |
+| `RC_ACHIEVEMENT_CATEGORY_UNOFFICIAL` | `RC_ACHIEVEMENT_CATEGORY_UNPROMOTED` |
+| `RC_CLIENT_ACHIEVEMENT_BUCKET_UNOFFICIAL` | `RC_CLIENT_ACHIEVEMENT_BUCKET_UNPROMOTED` |
+| `RC_CLIENT_ACHIEVEMENT_CATEGORY_CORE` | `RC_CLIENT_ACHIEVEMENT_CATEGORY_PROMOTED` |
+| `RC_CLIENT_ACHIEVEMENT_CATEGORY_CORE_AND_UNOFFICIAL` | `RC_CLIENT_ACHIEVEMENT_CATEGORY_PROMOTED_AND_UNPROMOTED` |
+| `RC_CLIENT_ACHIEVEMENT_CATEGORY_UNOFFICIAL` | `RC_CLIENT_ACHIEVEMENT_CATEGORY_UNPROMOTED` |
+| `RC_CLIENT_ACHIEVEMENT_UNLOCKED_SOFTCORE` | `RC_CLIENT_ACHIEVEMENT_UNLOCKED_CASUAL` |
+
+### Replacements more complicated than just a rename
+
+| Before | After | Change |
+| ------ | ----- | ------ |
+| `rc_peek_t` | `rc_read_memory_func_t` | Callback is passed a buffer to fill and returns the number of bytes read instead of returning a single 32-bit value |
+| `rc_runtime_peek_t` | `rc_runtime_read_memory_func_t` | Callback is passed a buffer to fill and returns the number of bytes read instead of returning a single 32-bit value |
+
+
+### Rebranding
+
+If any of these terms appear in your UI, you should update them.
+
+| Before | After |
+| ------ | ----- |
+| Core/Unofficial | Promoted/Unpromoted |
+| Softcore | Casual Mode |
