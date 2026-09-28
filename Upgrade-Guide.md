@@ -5,13 +5,14 @@
 | Before | After |
 | ------ | ----- |
 | `src/rapi/*` | `src/api/*` |
-| `src/rc_client.c` | `src/client/rc_client.c` |
-| `src/compat.c` | `src/common/rc_compat.c` |
-| `src/rc_util.c` | `src/common/rc_util.c` |
-| `src/rc_version.c` | `src/common/rc_version.c` |
-| `src/rhash/*` | `src/hash/*` |
+| `src/rc_client*` | `src/client/rc_client*` |
+| `src/compat.c` | `src/util/rc_compat.c` |
+| `src/rc_util.c` | `src/util/rc_util.c` |
+| `src/rc_version.c` | `src/util/rc_version.c` |
+| `src/rhash/md5.c` | `src/util/md5.c` |
+| `src/rhash/*` | `src/hash/rc_*` |
 | `src/rc_libretro.c` | `src/libretro/rc_libretro.c` |
-| `src/rcheevos/*` | `src/runtime/*` |
+| `src/rcheevos/*` | `src/runtime/rc_*` |
 
 ### Renamed functions
 
