@@ -47,6 +47,7 @@
 | ------ | ----- | ------ |
 | `rc_peek_t` | `rc_read_memory_func_t` | Callback is passed a buffer to fill and returns the number of bytes read instead of returning a single 32-bit value |
 | `rc_runtime_peek_t` | `rc_runtime_read_memory_func_t` | Callback is passed a buffer to fill and returns the number of bytes read instead of returning a single 32-bit value |
+| `rc_runtime_types.h` | [multiple files] | Runtime types have been made internal. Clients should not be using them directly. If a valid need still exists, there are type-specific header files in the `src/runtime` folder |
 
 
 ### Rebranding
