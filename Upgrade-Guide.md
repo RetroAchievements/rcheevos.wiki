@@ -4,6 +4,7 @@
 
 | Before | After |
 | ------ | ----- |
+| `include/rc_consoles.h` | `include/rc_systems.h` |
 | `src/rapi/*` | `src/api/*` |
 | `src/rc_client*` | `src/client/rc_client*` |
 | `src/compat.c` | `src/util/rc_compat.c` |
@@ -12,6 +13,7 @@
 | `src/rhash/md5.c` | `src/util/md5.c` |
 | `src/rhash/*` | `src/hash/rc_*` |
 | `src/rc_libretro.c` | `src/libretro/rc_libretro.c` |
+| `src/rcheevos/consoleinfo.c` | `src/runtime/rc_system_names.c` and `src/runtime/rc_system_memory.c` |
 | `src/rcheevos/*` | `src/runtime/rc_*` |
 
 ### Renamed functions
@@ -20,12 +22,20 @@
 | ------ | ------|
 | `rc_client_get_unofficial_enabled` | `rc_client_get_unpromoted_enabled` |
 | `rc_client_set_unofficial_enabled` | `rc_client_set_unpromoted_enabled` |
+| `rc_client_raintegration_set_console_id` | `rc_client_raintegration_set_system_id` |
+| `rc_console_name` | `rc_system_name` |
+| `rc_console_memory_regions` | `rc_system_memory_regions` |
 
 ### Renamed structures and enums
 
 | Before | After |
 | ------ | ----- |
 | `rc_api_award_achievement_response_t.new_player_score_softcore` | `rc_api_award_achievement_response_t.new_player_score_casual` |
+| `rc_api_fetch_all_user_progress_request_t.console_id` | `rc_api_fetch_all_user_progress_request_t.system_id` |
+| `rc_api_fetch_game_data_response_t.console_id` | `rc_api_fetch_game_data_response_t.system_id` |
+| `rc_api_fetch_game_sets_response_t.console_id` | `rc_api_fetch_game_sets_response_t.system_id` |
+| `rc_api_fetch_games_list_request_t.console_id` | `rc_api_fetch_games_list_request_t.system_id` |
+| `rc_api_fetch_hash_library_request_t.console_id` | `rc_api_fetch_hash_library_request_t.system_id` |
 | `rc_api_login_response_t.score_softcore` | `rc_api_login_response_t.score_casual` |
 | `rc_client_external_t.get_unofficial_enabled` | `rc_client_external_t.get_unpromoted_enabled` |
 | `rc_client_external_t.set_unofficial_enabled` | `rc_client_external_t.set_unpromoted_enabled` |
@@ -54,9 +64,10 @@
 
 ### Rebranding
 
-If any of these terms appear in your UI, you should update them.
+If any of these terms appear in your UI related to achievements, you should update them.
 
 | Before | After |
 | ------ | ----- |
 | Core/Unofficial | Promoted/Unpromoted |
 | Softcore | Casual Mode |
+| Console | System |
